@@ -11,8 +11,8 @@ from langchain.agents.structured_output import ToolStrategy
 from langchain_core.tools import tool as create_tool
 from pydantic import BaseModel, Field
 
-from semigraph_sdk.agents.nodes import synthesize_node
-from semigraph_sdk.agents.runtime import AgentRuntime
+from graphen_sdk.agents.nodes import synthesize_node
+from graphen_sdk.agents.runtime import AgentRuntime
 
 logger = logging.getLogger(__name__)
 

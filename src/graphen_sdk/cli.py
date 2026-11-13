@@ -36,14 +36,14 @@ def init_workspace(workspace: str | Path, *, http_port: int = 17474, bolt_port: 
     if http_port == bolt_port:
         raise CLIError("HTTP and Bolt ports must differ")
     path = Path(workspace).expanduser().resolve()
-    outputs = ("semigraph.yaml", "compose.yaml", ".env", ".gitignore")
+    outputs = ("graphen.yaml", "compose.yaml", ".env", ".gitignore")
     conflicts = [name for name in outputs if (path / name).exists()]
     if conflicts:
         raise CLIError(f"Workspace files already exist; refusing to overwrite: {conflicts}")
     if path.exists() and not path.is_dir():
         raise CLIError(f"Workspace is not a directory: {path}")
     path.mkdir(parents=True, exist_ok=True)
-    workspace_id = f"semigraphsdk-{secrets.token_hex(6)}"
+    workspace_id = f"graphensdk-{secrets.token_hex(6)}"
     password = secrets.token_urlsafe(32)
     config = {
         "workspace_id": workspace_id,
@@ -62,11 +62,11 @@ def init_workspace(workspace: str | Path, *, http_port: int = 17474, bolt_port: 
         },
         "secrets_file": ".env",
     }
-    compose = files("semigraph_sdk").joinpath("deployment/compose.yaml").read_text(
+    compose = files("graphen_sdk").joinpath("deployment/compose.yaml").read_text(
         encoding="utf-8"
     )
     contents = {
-        "semigraph.yaml": yaml.safe_dump(config, sort_keys=False, allow_unicode=True),
+        "graphen.yaml": yaml.safe_dump(config, sort_keys=False, allow_unicode=True),
         "compose.yaml": compose,
         ".env": (
             f"COMPOSE_PROJECT_NAME={workspace_id}\n"
@@ -126,13 +126,13 @@ def _assert_port_available(port: int) -> None:
         except OSError as exc:
             raise CLIError(
                 f"Local port {port} is occupied; choose new --http-port/--bolt-port "
-                "in a new workspace, or edit both .env and semigraph.yaml"
+                "in a new workspace, or edit both .env and graphen.yaml"
             ) from exc
 
 
 def db_up(workspace: str | Path):
     path = Path(workspace).expanduser().resolve()
-    config = SDKConfig.from_file(path / "semigraph.yaml")
+    config = SDKConfig.from_file(path / "graphen.yaml")
     command = _compose(config)
     # A generated workspace always points to its own local Bolt mapping.
     secrets_lines = config.secrets_file.read_text(encoding="utf-8").splitlines()
@@ -161,12 +161,12 @@ def db_up(workspace: str | Path):
 
 def db_down(workspace: str | Path) -> None:
     path = Path(workspace).expanduser().resolve()
-    config = SDKConfig.from_file(path / "semigraph.yaml")
+    config = SDKConfig.from_file(path / "graphen.yaml")
     _docker(_compose(config) + ["down"], cwd=path)
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="semigraph-sdk")
+    parser = argparse.ArgumentParser(prog="graphen")
     commands = parser.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init", help="Create an isolated database workspace")
     init.add_argument("workspace")
@@ -187,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.workspace, http_port=args.http_port, bolt_port=args.bolt_port
             )
             print(f"Created SDK workspace: {path}")
-            print(f"Next: semigraph-sdk db up --workspace {path}")
+            print(f"Next: graphen db up --workspace {path}")
             return 0
         if args.db_command == "up":
             report = db_up(args.workspace)

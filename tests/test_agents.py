@@ -10,8 +10,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from semigraph_sdk.agents import AgentConfig, AgentRuntime, run_agent
-from semigraph_sdk.agents.nodes import plan_route_node
+from graphen_sdk.agents import AgentConfig, AgentRuntime, run_agent
+from graphen_sdk.agents.nodes import plan_route_node
 
 
 CHUNK = {"chunk_id": "text-001", "text": "ปั๊ม P7 ใช้ซีลเซรามิก", "score": 0.8}
@@ -164,7 +164,7 @@ def test_library_import_does_not_load_original_package_or_env():
     env["PYTHONPATH"] = library_src
     script = '''
 import os, sys
-import semigraph_sdk.agents
+import graphen_sdk.agents
 assert not any(m == "semigraph" or m.startswith("semigraph.") for m in sys.modules)
 assert not any(k in os.environ for k in (
     "NEO4J_URI", "NEO4J_PASSWORD", "OPENROUTER_API_KEY", "OPENAI_API_KEY",

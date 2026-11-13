@@ -9,7 +9,7 @@ from .triple_cache import TripleVectorCache
 
 
 _ENTITY_QUERY = """
-CALL db.index.vector.queryNodes('sg_entity_embedding', $top_k, $query_vector)
+CALL db.index.vector.queryNodes('graphen_entity_embedding', $top_k, $query_vector)
 YIELD node, score
 WHERE node:Entity AND ($min_score IS NULL OR score >= $min_score)
 RETURN node.name AS name, node.type AS type, score
@@ -19,7 +19,7 @@ LIMIT $top_k
 
 
 _CHUNK_QUERY = """
-CALL db.index.vector.queryNodes('sg_chunk_embedding', $top_k, $query_vector)
+CALL db.index.vector.queryNodes('graphen_chunk_embedding', $top_k, $query_vector)
 YIELD node, score
 WHERE node:Chunk AND ($min_score IS NULL OR score >= $min_score)
 RETURN node.chunk_id AS chunk_id, score

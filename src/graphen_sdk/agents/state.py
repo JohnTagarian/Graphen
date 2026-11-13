@@ -2,8 +2,8 @@
 from operator import add
 from typing import Annotated, TypedDict
 
-from semigraph_sdk.agents.contracts import AttemptRecord, RetryStrategy
-from semigraph_sdk.agents.contracts import PlannedTask
+from graphen_sdk.agents.contracts import AttemptRecord, RetryStrategy
+from graphen_sdk.agents.contracts import PlannedTask
 
 
 class AgentState(TypedDict, total=False):

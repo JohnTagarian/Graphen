@@ -1,3 +1,5 @@
+> Historical document: references to `library/` describe the SDK location before it became a separate repository.
+
 # Plan — staged delivery of the library
 
 Each stage begins with its Spec/Plan, then code and focused verification. New files stay under `library/`; existing project code, configuration, databases and untracked work are preserved.

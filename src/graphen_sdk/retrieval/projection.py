@@ -38,7 +38,7 @@ class ProjectionError(RuntimeError):
 
 def projection_name(workspace_id: str) -> str:
     digest = hashlib.sha256(workspace_id.encode("utf-8")).hexdigest()[:20]
-    return f"semigraph_sdk_{digest}"
+    return f"graphen_sdk_{digest}"
 
 
 def _exists(session, name: str) -> bool:

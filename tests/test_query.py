@@ -10,8 +10,8 @@ import sys
 
 import pytest
 
-from semigraph_sdk.config import SDKConfig
-from semigraph_sdk.retrieval.models import (
+from graphen_sdk.config import SDKConfig
+from graphen_sdk.retrieval.models import (
     CorpusChangedError,
     CorpusNotReadyError,
     InvalidQueryError,
@@ -20,17 +20,17 @@ from semigraph_sdk.retrieval.models import (
     RetrievalBackendError,
     RetrievalStatus,
 )
-from semigraph_sdk.retrieval.query import query_engine
-from semigraph_sdk.retrieval.triple_cache import TripleVectorCache
+from graphen_sdk.retrieval.query import query_engine
+from graphen_sdk.retrieval.triple_cache import TripleVectorCache
 
 
 def make_config():
     return SDKConfig.model_validate({
-        "workspace_id": "semigraph-sdk-tests",
+        "workspace_id": "graphen-sdk-tests",
         "database": {"uri": "bolt://localhost:7687", "user": "neo4j", "name": "neo4j"},
         "embedding": {"model": "fake/model", "revision": "main", "dimension": 2},
-        "secrets_file": Path("/tmp/semigraph-sdk-tests.env"),
-        "config_path": Path("/tmp/semigraph-sdk-tests.yaml"),
+        "secrets_file": Path("/tmp/graphen-sdk-tests.env"),
+        "config_path": Path("/tmp/graphen-sdk-tests.yaml"),
         "llm": {
             "provider": "openai", "model": "fake", "api_key_key": "FAKE_KEY",
         },
@@ -113,7 +113,7 @@ def _rows(_session, _config, *, query, top_k, **_kwargs):
 
 
 def _agent_patch(monkeypatch):
-    import semigraph_sdk.retrieval.query as query_module
+    import graphen_sdk.retrieval.query as query_module
 
     llm = object()
     monkeypatch.setattr(query_module, "_build_llm", lambda _config: llm)
@@ -133,7 +133,7 @@ def _agent_patch(monkeypatch):
 def test_all_twelve_public_query_combinations(monkeypatch, tool, agent, output):
     query_module = _agent_patch(monkeypatch)
     if agent == "task_specific":
-        import semigraph_sdk.agents.graph as task_module
+        import graphen_sdk.agents.graph as task_module
 
         def run_agent(state, selected_tool, *, runtime, generate_answer):
             assert generate_answer is False
@@ -145,7 +145,7 @@ def test_all_twelve_public_query_combinations(monkeypatch, tool, agent, output):
         monkeypatch.setattr(task_module, "run_agent", run_agent)
     elif agent == "deepagent":
         monkeypatch.setattr(query_module, "_check_deepagent_dependency", lambda: None)
-        deep_module = ModuleType("semigraph_sdk.agents.deepagent")
+        deep_module = ModuleType("graphen_sdk.agents.deepagent")
 
         def deepagent(question, selected_tool, FullAnswer, *, runtime):
             assert FullAnswer is False
@@ -155,7 +155,7 @@ def test_all_twelve_public_query_combinations(monkeypatch, tool, agent, output):
             return {"chunks": rows, "retrieval_trace": {"selected_chunk_ids": ["chunk-a"]}}
 
         deep_module.Deepagent = deepagent
-        monkeypatch.setitem(sys.modules, "semigraph_sdk.agents.deepagent", deep_module)
+        monkeypatch.setitem(sys.modules, "graphen_sdk.agents.deepagent", deep_module)
 
     engine = FakeEngine()
     result = query_engine(
@@ -183,7 +183,7 @@ def test_all_twelve_public_query_combinations(monkeypatch, tool, agent, output):
 
 
 def test_retrieve_only_never_builds_or_calls_llm(monkeypatch):
-    import semigraph_sdk.retrieval.query as query_module
+    import graphen_sdk.retrieval.query as query_module
 
     monkeypatch.setattr(query_module, "vector_retrieve", _rows)
     monkeypatch.setattr(
@@ -197,7 +197,7 @@ def test_retrieve_only_never_builds_or_calls_llm(monkeypatch):
 
 
 def test_no_evidence_answer_skips_synthesis(monkeypatch):
-    import semigraph_sdk.retrieval.query as query_module
+    import graphen_sdk.retrieval.query as query_module
 
     monkeypatch.setattr(query_module, "vector_retrieve", lambda *_a, **_k: ([], {}))
     monkeypatch.setattr(
@@ -213,7 +213,7 @@ def test_no_evidence_answer_skips_synthesis(monkeypatch):
 
 
 def test_task_agent_and_shared_synthesis_run_through_public_facade(monkeypatch):
-    import semigraph_sdk.retrieval.query as query_module
+    import graphen_sdk.retrieval.query as query_module
 
     plan = {"tasks": [{
         "query": "Pump P7 material",
@@ -268,7 +268,7 @@ def test_task_agent_and_shared_synthesis_run_through_public_facade(monkeypatch):
 
 
 def test_readiness_and_revision_race_are_typed(monkeypatch):
-    import semigraph_sdk.retrieval.query as query_module
+    import graphen_sdk.retrieval.query as query_module
 
     monkeypatch.setattr(query_module, "vector_retrieve", _rows)
     with pytest.raises(CorpusNotReadyError):
@@ -298,7 +298,7 @@ def test_direct_sdk_import_does_not_import_deepagent_dependency():
             sys.executable,
             "-B",
             "-c",
-            "import sys, semigraph_sdk; assert 'deepagents' not in sys.modules",
+            "import sys, graphen_sdk; assert 'deepagents' not in sys.modules",
         ],
         capture_output=True,
         text=True,
@@ -309,15 +309,15 @@ def test_direct_sdk_import_does_not_import_deepagent_dependency():
 
 
 def test_missing_deepagent_extra_has_install_hint(monkeypatch):
-    import semigraph_sdk.retrieval.query as query_module
+    import graphen_sdk.retrieval.query as query_module
 
     monkeypatch.setitem(sys.modules, "deepagents", None)
-    with pytest.raises(OptionalDependencyError, match=r"semigraph-sdk\[deepagents\]"):
+    with pytest.raises(OptionalDependencyError, match=r"graphen-sdk\[deepagents\]"):
         query_module._check_deepagent_dependency()
 
 
 def test_llm_provider_configuration_is_checked_before_calls():
-    import semigraph_sdk.retrieval.query as query_module
+    import graphen_sdk.retrieval.query as query_module
 
     config = make_config()
     config = config.model_copy(update={
@@ -328,7 +328,7 @@ def test_llm_provider_configuration_is_checked_before_calls():
 
 
 def test_database_failure_does_not_become_empty_result(monkeypatch):
-    import semigraph_sdk.retrieval.query as query_module
+    import graphen_sdk.retrieval.query as query_module
 
     monkeypatch.setattr(
         query_module, "vector_retrieve",

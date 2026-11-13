@@ -5,15 +5,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from semigraph_sdk.ingestion.extract import ExtractionError, StructuredLLMExtractor
-from semigraph_sdk.ingestion.identity import chunk_identity, normalize_text
-from semigraph_sdk.ingestion.models import (
+from graphen_sdk.ingestion.extract import ExtractionError, StructuredLLMExtractor
+from graphen_sdk.ingestion.identity import chunk_identity, normalize_text
+from graphen_sdk.ingestion.models import (
     ExtractionDocument,
     ResolvedAssertion,
     ValidatedExtraction,
 )
-from semigraph_sdk.ingestion.pipeline import _PendingItem, _build_embeddings
-from semigraph_sdk.ingestion.validate import (
+from graphen_sdk.ingestion.pipeline import _PendingItem, _build_embeddings
+from graphen_sdk.ingestion.validate import (
     RELATIONSHIP_TYPE,
     canonicalize_relationship,
     validate_extraction,
@@ -87,7 +87,7 @@ def test_quote_resolution_ignores_wrong_offsets_and_filters_invalid_assertions()
         }
     )
 
-    result = validate_extraction(document, normalize_text(text), "sgc_test")
+    result = validate_extraction(document, normalize_text(text), "grc_test")
 
     assert {entity.name for entity in result.entities} == {"บริษัท A", "ปั๊ม P7"}
     assert len(result.assertions) == 1
@@ -124,7 +124,7 @@ def test_repeated_quote_requires_a_valid_offset_hint_and_bad_hints_are_ignored()
         }
     )
 
-    result = validate_extraction(document, text, "sgc_test")
+    result = validate_extraction(document, text, "grc_test")
 
     assert len(result.entities) == 1
     assert result.entities[0].start == 5

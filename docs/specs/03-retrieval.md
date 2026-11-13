@@ -1,3 +1,5 @@
+> Historical document: references to `library/` describe the SDK location before it became a separate repository.
+
 # Spec 03 — Retrieval kernels and friendly query API
 
 Status: implemented and verified on 2026-10-25. All 69 SDK tests passed. The 12-mode RAGTEST API smoke and isolated fresh-ingestion/revision/projection-restart smoke passed; evidence below.

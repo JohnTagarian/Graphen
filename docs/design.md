@@ -1,3 +1,5 @@
+> Historical document: references to `library/` describe the SDK location before it became a separate repository.
+
 # SemiGraph Library — design
 
 Status: staged SDK design. Agent compatibility copies, isolated database setup and Free Ontology ingestion are implemented; retrieval kernels and the unified query facade remain planned.

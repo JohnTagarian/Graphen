@@ -1,9 +1,9 @@
-# SemiGraph SDK
+# Graphen SDK
 
-SemiGraph SDK helps you build a GraphRAG knowledge base from plain text chunks. It sets up a Neo4j workspace, extracts a Free Ontology from your text, creates embeddings, and provides Vector or Graph retrieval through one Python API.
+Graphen SDK helps you build a GraphRAG knowledge base from plain text chunks. It sets up a Neo4j workspace, extracts a Free Ontology from your text, creates embeddings, and provides Vector or Graph retrieval through one Python API.
 
 You prepare and chunk the text. The SDK handles extraction, storage, indexing, and retrieval.
-The package has its own install metadata under `library/`; it does not import the main SemiGraph runtime or load the main project's `.env`.
+The SDK runs independently with its own configuration and workspace.
 
 Before running a command or code example, replace each uppercase placeholder in square brackets with your own value. For example, replace `[YOUR_KNOWLEDGE_BASE]` with `./my-knowledge-base`. Quote paths, especially when they contain spaces.
 
@@ -20,75 +20,61 @@ The `ingestion` extra installs Sentence Transformers and PyTorch. Allow enough d
 
 ## Install
 
-### Install from GitHub
-
-The SDK is in the `library/` directory of the Semi-Graph repository.
-
-Replace `[SDK_BRANCH_OR_TAG]` with a branch or release tag that contains the SDK. The current development branch is `feature/standalone-sdk`:
-
-```bash
-python -m pip install 'semigraph-sdk[ingestion] @ git+https://github.com/Semi-Graph-Project/Semi-Graph.git@[SDK_BRANCH_OR_TAG]#subdirectory=library'
-```
-
-The package version in this repository is currently `0.1.0a0`.
-
 ### Install from a local clone
 
-From the repository root, run:
+From the root of this repository, run:
 
 ```bash
-python -m pip install -e './library[ingestion]'
+python -m pip install -e '.[ingestion]'
 ```
+
+The package version is currently `0.1.0a0`.
 
 ### Optional: use DeepAgent
 
-Install the `deepagents` extra if you plan to set `agent="deepagent"`.
-
-Replace `[SDK_BRANCH_OR_TAG]` with the branch or tag you chose, then install both extras:
+Install the `deepagents` extra if you plan to set `agent="deepagent"`:
 
 ```bash
-python -m pip install 'semigraph-sdk[ingestion,deepagents] @ git+https://github.com/Semi-Graph-Project/Semi-Graph.git@[SDK_BRANCH_OR_TAG]#subdirectory=library'
+python -m pip install -e '.[ingestion,deepagents]'
 ```
-
-Or, from a local clone, run `python -m pip install -e './library[ingestion,deepagents]'` from the repository root.
 
 ## Create a database workspace
 
 Replace `[YOUR_KNOWLEDGE_BASE]` with a directory path for this knowledge base:
 
 ```bash
-semigraph-sdk init "[YOUR_KNOWLEDGE_BASE]"
+graphen init "[YOUR_KNOWLEDGE_BASE]"
 ```
 
 Example, if your chosen path is `./pump-knowledge-base`:
 
 ```bash
-semigraph-sdk init "./pump-knowledge-base"
+graphen init "./pump-knowledge-base"
 ```
 
-The SDK creates `semigraph.yaml`, `compose.yaml`, `.env`, and `.gitignore` in the workspace. Default ports are `17474` for Neo4j Browser and `17687` for Bolt. The generated `.env` is ignored by Git.
+The SDK creates `graphen.yaml`, `compose.yaml`, `.env`, and `.gitignore` in the workspace. Default ports are `17474` for Neo4j Browser and `17687` for Bolt. The generated `.env` is ignored by Git.
 
 If either default port is occupied, replace the port placeholders with available port numbers when creating the workspace. Use this instead of the previous `init` command. Example ports are shown only if they are free on your computer:
 
 ```bash
-semigraph-sdk init "[YOUR_KNOWLEDGE_BASE]" --http-port [AVAILABLE_HTTP_PORT] --bolt-port [AVAILABLE_BOLT_PORT]
+graphen init "[YOUR_KNOWLEDGE_BASE]" --http-port [AVAILABLE_HTTP_PORT] --bolt-port [AVAILABLE_BOLT_PORT]
 ```
 
 Example:
 
 ```bash
-semigraph-sdk init "./pump-knowledge-base" --http-port 17475 --bolt-port 17688
+graphen init "./pump-knowledge-base" --http-port 17475 --bolt-port 17688
 ```
 
 ### Choose an embedding model
 
 The generated config defaults to `BAAI/bge-base-en-v1.5` with 768 dimensions.
 
-If your data is multilingual, choose a suitable multilingual model and update `embedding.model`, `embedding.revision`, and `embedding.dimension` in `[YOUR_KNOWLEDGE_BASE]/semigraph.yaml` **before database setup and ingestion**. Use a model whose output dimension matches the configured dimension.
+If your data is multilingual, choose a suitable multilingual model and update `embedding.model`, `embedding.revision`, and `embedding.dimension` in `[YOUR_KNOWLEDGE_BASE]/graphen.yaml` **before database setup and ingestion**. Use a model whose output dimension matches the configured dimension.
 
 ### Configure an LLM
 
-Ingestion needs an LLM to extract entities and relationships. Agent modes and answer generation also use an LLM. Add your provider settings to `[YOUR_KNOWLEDGE_BASE]/semigraph.yaml`:
+Ingestion needs an LLM to extract entities and relationships. Agent modes and answer generation also use an LLM. Add your provider settings to `[YOUR_KNOWLEDGE_BASE]/graphen.yaml`:
 
 ```yaml
 llm:
@@ -114,13 +100,13 @@ Replace `[YOUR_API_KEY]` with your secret. Do not commit or share `.env`.
 Start the database and wait for the command to report that setup is ready:
 
 ```bash
-semigraph-sdk db up --workspace "[YOUR_KNOWLEDGE_BASE]"
+graphen db up --workspace "[YOUR_KNOWLEDGE_BASE]"
 ```
 
 Example:
 
 ```bash
-semigraph-sdk db up --workspace "./pump-knowledge-base"
+graphen db up --workspace "./pump-knowledge-base"
 ```
 
 This starts the workspace's Neo4j container, checks APOC and GDS, creates SDK constraints and vector indexes, and waits until the indexes are online.
@@ -132,14 +118,14 @@ The SDK accepts a `list[str]`. It does not parse PDFs or split documents; prepar
 Replace the example strings below with your own text chunks:
 
 ```python
-from semigraph_sdk import Engine
+from graphen_sdk import Engine
 
 chunks = [
     "[YOUR_TEXT_CHUNK_1]",
     "[YOUR_TEXT_CHUNK_2]",
 ]
 
-with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/semigraph.yaml") as engine:
+with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/graphen.yaml") as engine:
     report = engine.ingest(chunks)
 
     print(report.status, report.search_ready, report.corpus_revision)
@@ -164,9 +150,9 @@ Use `agent="none"` and `output="chunks"` to retrieve evidence without calling an
 Replace the sample question and select the retrieval options for your use case:
 
 ```python
-from semigraph_sdk import Engine
+from graphen_sdk import Engine
 
-with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/semigraph.yaml") as engine:
+with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/graphen.yaml") as engine:
     result = engine.query(
         "[YOUR_QUESTION]",
         tool="vector",       # Choose: vector | graph
@@ -198,9 +184,9 @@ Agent modes use an LLM for planning and evidence selection, even when `output="c
 Replace the question and select the retrieval tool and Agent:
 
 ```python
-from semigraph_sdk import Engine
+from graphen_sdk import Engine
 
-with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/semigraph.yaml") as engine:
+with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/graphen.yaml") as engine:
     result = engine.query(
         "[YOUR_QUESTION]",
         tool="graph",            # Choose: vector | graph
@@ -222,14 +208,14 @@ Graph retrieval uses GDS Personalized PageRank. The SDK reuses its in-memory pro
 
 The managed Docker workspace above is the recommended setup for a first use. To connect to an existing dedicated Neo4j database instead:
 
-Edit `[YOUR_KNOWLEDGE_BASE]/semigraph.yaml` with the server URI, username, and database name. Put the password in `[YOUR_KNOWLEDGE_BASE]/.env` using the key configured by `database.password_key`.
+Edit `[YOUR_KNOWLEDGE_BASE]/graphen.yaml` with the server URI, username, and database name. Put the password in `[YOUR_KNOWLEDGE_BASE]/.env` using the key configured by `database.password_key`.
 
 Example connection values are `bolt://127.0.0.1:7687`, username `neo4j`, and database `neo4j`. Use the actual values for your server.
 
 Then prepare the database:
 
 ```bash
-semigraph-sdk db setup --config "[YOUR_KNOWLEDGE_BASE]/semigraph.yaml"
+graphen db setup --config "[YOUR_KNOWLEDGE_BASE]/graphen.yaml"
 ```
 
 The selected database must be empty or already have matching SDK metadata. This command prepares the selected database; it does not create a database on the Neo4j server. The server must provide the plugins and capabilities required by the SDK.
@@ -237,9 +223,9 @@ The selected database must be empty or already have matching SDK metadata. This 
 Python can run the same setup:
 
 ```python
-from semigraph_sdk import Engine
+from graphen_sdk import Engine
 
-with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/semigraph.yaml") as engine:
+with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/graphen.yaml") as engine:
     report = engine.setup()
     print(report)
 ```
@@ -249,13 +235,13 @@ with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/semigraph.yaml") as engine:
 Stop the container when you are done. The Docker volume and database data are preserved:
 
 ```bash
-semigraph-sdk db down --workspace "[YOUR_KNOWLEDGE_BASE]"
+graphen db down --workspace "[YOUR_KNOWLEDGE_BASE]"
 ```
 
 Example:
 
 ```bash
-semigraph-sdk db down --workspace "./pump-knowledge-base"
+graphen db down --workspace "./pump-knowledge-base"
 ```
 
-Start it again with `semigraph-sdk db up --workspace "[YOUR_KNOWLEDGE_BASE]"`.
+Start it again with `graphen db up --workspace "[YOUR_KNOWLEDGE_BASE]"`.

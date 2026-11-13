@@ -1,4 +1,4 @@
-"""SemiGraph SDK: isolated databases, Free Ontology ingestion and Agents."""
+"""Graphen SDK: isolated databases, Free Ontology ingestion and Agents."""
 
 from .database import SetupReport
 from .engine import Engine

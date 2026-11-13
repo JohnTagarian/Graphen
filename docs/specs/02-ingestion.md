@@ -1,3 +1,5 @@
+> Historical document: references to `library/` describe the SDK location before it became a separate repository.
+
 # Spec 02 — Free Ontology ingestion
 
 Status: implemented; unit and live Neo4j smoke checks passed 2026-10-25.

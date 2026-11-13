@@ -426,7 +426,7 @@ def _load_relation_hints(driver, config: SDKConfig) -> dict[str, str]:
 def _build_llm(config: SDKConfig):
     if config.llm is None:
         raise LLMNotConfiguredError(
-            "Add an llm section to semigraph.yaml before using an Agent or answer output"
+            "Add an llm section to graphen.yaml before using an Agent or answer output"
         )
     provider = config.llm.provider.strip().lower().replace("_", "-")
     if provider not in {"openai", "openai-compatible", "openrouter"}:
@@ -435,14 +435,14 @@ def _build_llm(config: SDKConfig):
         )
     if provider in {"openai-compatible", "openrouter"} and not config.llm.base_url:
         raise LLMNotConfiguredError(
-            f"LLM provider {provider!r} requires llm.base_url in semigraph.yaml"
+            f"LLM provider {provider!r} requires llm.base_url in graphen.yaml"
         )
     try:
         from langchain_openai import ChatOpenAI
     except ImportError as exc:
         raise OptionalDependencyError(
             "Install the ingestion extra to use configured LLM calls: "
-            "python -m pip install 'semigraph-sdk[ingestion]'"
+            "python -m pip install 'graphen-sdk[ingestion]'"
         ) from exc
     try:
         return ChatOpenAI(
@@ -463,7 +463,7 @@ def _check_deepagent_dependency() -> None:
     except ImportError as exc:
         raise OptionalDependencyError(
             "Install DeepAgent support with: "
-            "python -m pip install 'semigraph-sdk[deepagents]'"
+            "python -m pip install 'graphen-sdk[deepagents]'"
         ) from exc
 
 

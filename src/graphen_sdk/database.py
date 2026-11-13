@@ -38,37 +38,37 @@ class SetupReport:
 
 
 _CONSTRAINTS = {
-    "sg_meta_key": (
+    "graphen_meta_key": (
         "SDKMeta", ("key",),
-        "CREATE CONSTRAINT sg_meta_key IF NOT EXISTS "
+        "CREATE CONSTRAINT graphen_meta_key IF NOT EXISTS "
         "FOR (m:SDKMeta) REQUIRE m.key IS UNIQUE",
     ),
-    "sg_chunk_id": (
+    "graphen_chunk_id": (
         "Chunk", ("chunk_id",),
-        "CREATE CONSTRAINT sg_chunk_id IF NOT EXISTS "
+        "CREATE CONSTRAINT graphen_chunk_id IF NOT EXISTS "
         "FOR (c:Chunk) REQUIRE c.chunk_id IS UNIQUE",
     ),
-    "sg_entity_name_type": (
+    "graphen_entity_name_type": (
         "Entity", ("name", "type"),
-        "CREATE CONSTRAINT sg_entity_name_type IF NOT EXISTS "
+        "CREATE CONSTRAINT graphen_entity_name_type IF NOT EXISTS "
         "FOR (e:Entity) REQUIRE (e.name, e.type) IS UNIQUE",
     ),
-    "sg_relation_id": (
+    "graphen_relation_id": (
         "ObservedRelation", ("id",),
-        "CREATE CONSTRAINT sg_relation_id IF NOT EXISTS "
+        "CREATE CONSTRAINT graphen_relation_id IF NOT EXISTS "
         "FOR (r:ObservedRelation) REQUIRE r.id IS UNIQUE",
     ),
-    "sg_ingestion_checkpoint": (
+    "graphen_ingestion_checkpoint": (
         "IngestionCheckpoint", ("chunk_id",),
-        "CREATE CONSTRAINT sg_ingestion_checkpoint IF NOT EXISTS "
+        "CREATE CONSTRAINT graphen_ingestion_checkpoint IF NOT EXISTS "
         "FOR (c:IngestionCheckpoint) REQUIRE c.chunk_id IS UNIQUE",
     ),
 }
 
 _INDEXES = {
-    "sg_entity_type": ("RANGE", "Entity", ("type",)),
-    "sg_chunk_embedding": ("VECTOR", "Chunk", ("embedding",)),
-    "sg_entity_embedding": ("VECTOR", "Entity", ("embedding",)),
+    "graphen_entity_type": ("RANGE", "Entity", ("type",)),
+    "graphen_chunk_embedding": ("VECTOR", "Chunk", ("embedding",)),
+    "graphen_entity_embedding": ("VECTOR", "Entity", ("embedding",)),
 }
 
 
@@ -197,11 +197,11 @@ def _create_schema(session, dimension: int) -> None:
     for _, _, statement in _CONSTRAINTS.values():
         session.run(statement).consume()
     session.run(
-        "CREATE INDEX sg_entity_type IF NOT EXISTS FOR (e:Entity) ON (e.type)"
+        "CREATE INDEX graphen_entity_type IF NOT EXISTS FOR (e:Entity) ON (e.type)"
     ).consume()
     for name, label, variable in (
-        ("sg_chunk_embedding", "Chunk", "c"),
-        ("sg_entity_embedding", "Entity", "e"),
+        ("graphen_chunk_embedding", "Chunk", "c"),
+        ("graphen_entity_embedding", "Entity", "e"),
     ):
         session.run(
             f"CREATE VECTOR INDEX {name} IF NOT EXISTS "

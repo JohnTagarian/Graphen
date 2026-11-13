@@ -76,7 +76,7 @@ def build_extractor(config: SDKConfig) -> LLMExtractor:
     if config.llm is None:
         raise ConfigError(
             "Ingestion needs an LLM. Add llm.provider, llm.model, llm.api_key_key "
-            "and optional llm.base_url to semigraph.yaml."
+            "and optional llm.base_url to graphen.yaml."
         )
     provider = config.llm.provider.strip().lower().replace("_", "-")
     if provider not in {"openai", "openai-compatible", "openrouter"}:
@@ -86,7 +86,7 @@ def build_extractor(config: SDKConfig) -> LLMExtractor:
         )
     if provider in {"openai-compatible", "openrouter"} and not config.llm.base_url:
         raise ConfigError(
-            f"LLM provider {provider!r} requires llm.base_url in semigraph.yaml"
+            f"LLM provider {provider!r} requires llm.base_url in graphen.yaml"
         )
     try:
         from langchain_openai import ChatOpenAI

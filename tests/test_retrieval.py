@@ -4,29 +4,29 @@ from pathlib import Path
 
 import pytest
 
-from semigraph_sdk.config import SDKConfig
-from semigraph_sdk.retrieval.graph import graph_retrieve
-from semigraph_sdk.retrieval.encoder import QueryEncoder
-from semigraph_sdk.retrieval.ppr import rank_chunks, rank_entities
-from semigraph_sdk.retrieval.projection import ensure_projection, projection_name
-from semigraph_sdk.retrieval.query import validate_query
-from semigraph_sdk.retrieval.seeds import select_seeds
-from semigraph_sdk.retrieval.triple_cache import TripleVectorCache
-from semigraph_sdk.retrieval.vector import vector_retrieve
-from semigraph_sdk.retrieval.models import InvalidQueryError, RetrievalConfigError
+from graphen_sdk.config import SDKConfig
+from graphen_sdk.retrieval.graph import graph_retrieve
+from graphen_sdk.retrieval.encoder import QueryEncoder
+from graphen_sdk.retrieval.ppr import rank_chunks, rank_entities
+from graphen_sdk.retrieval.projection import ensure_projection, projection_name
+from graphen_sdk.retrieval.query import validate_query
+from graphen_sdk.retrieval.seeds import select_seeds
+from graphen_sdk.retrieval.triple_cache import TripleVectorCache
+from graphen_sdk.retrieval.vector import vector_retrieve
+from graphen_sdk.retrieval.models import InvalidQueryError, RetrievalConfigError
 
 
 def make_config(**overrides):
     payload = {
-        "workspace_id": "semigraph-sdk-tests",
+        "workspace_id": "graphen-sdk-tests",
         "database": {
             "uri": "bolt://localhost:7687", "user": "neo4j", "name": "neo4j",
         },
         "embedding": {
             "model": "fake/model", "revision": "main", "dimension": 2,
         },
-        "secrets_file": Path("/tmp/semigraph-sdk-tests.env"),
-        "config_path": Path("/tmp/semigraph-sdk-tests.yaml"),
+        "secrets_file": Path("/tmp/graphen-sdk-tests.env"),
+        "config_path": Path("/tmp/graphen-sdk-tests.yaml"),
     }
     payload.update(overrides)
     return SDKConfig.model_validate(payload)
@@ -69,7 +69,7 @@ def test_vector_kernel_uses_sdk_index_and_hydrates_only_selected_chunk():
     )
 
     assert encoded == ["What material does P7 use?"]
-    assert session.queries[0][1]["index_name"] == "sg_chunk_embedding"
+    assert session.queries[0][1]["index_name"] == "graphen_chunk_embedding"
     assert session.queries[0][1]["top_k"] == 4
     assert chunks[0]["text"] == "Pump P7 uses a ceramic seal."
     assert chunks[0]["score_kind"] == "cosine"
@@ -77,7 +77,7 @@ def test_vector_kernel_uses_sdk_index_and_hydrates_only_selected_chunk():
 
 
 def test_query_encoder_loads_one_embedder_and_reuses_it(monkeypatch):
-    import semigraph_sdk.retrieval.encoder as encoder_module
+    import graphen_sdk.retrieval.encoder as encoder_module
 
     instances = []
 
@@ -122,7 +122,7 @@ def test_triple_cache_warm_query_reuses_vectors_and_evicts_old_revision():
     session = TripleSession()
     cache = TripleVectorCache()
     params = {
-        "workspace_id": "semigraph-sdk-tests",
+        "workspace_id": "graphen-sdk-tests",
         "database_name": "neo4j",
         "embedding_fingerprint": "fingerprint",
         "query_vector": [0.9, 0.1],
@@ -144,9 +144,9 @@ def test_triple_cache_warm_query_reuses_vectors_and_evicts_old_revision():
 def test_graph_seed_modes_produce_node_ids(mode):
     class SeedSession:
         def run(self, query, **params):
-            if "sg_entity_embedding" in query:
+            if "graphen_entity_embedding" in query:
                 return Rows([{"node_id": 10, "name": "P7", "type": "Pump", "score": 0.8}])
-            if "sg_chunk_embedding" in query:
+            if "graphen_chunk_embedding" in query:
                 return Rows([{"node_id": 11, "chunk_id": "chunk-a", "score": 0.7}])
             return Rows([{
                 "assertion_id": "a1", "triple_text": "P7 USES_MATERIAL ceramic",
@@ -169,7 +169,7 @@ def test_graph_seed_modes_produce_node_ids(mode):
 
 
 def test_graph_returns_no_seeds_without_projection_or_vector_fallback(monkeypatch):
-    import semigraph_sdk.retrieval.graph as graph_module
+    import graphen_sdk.retrieval.graph as graph_module
 
     projection_calls = []
     monkeypatch.setattr(graph_module, "select_seeds", lambda *a, **k: ([], {"mode": "triple"}))
@@ -190,15 +190,15 @@ def test_graph_returns_no_seeds_without_projection_or_vector_fallback(monkeypatc
 
 
 def test_projection_create_race_reuses_projection_created_by_peer(monkeypatch):
-    import semigraph_sdk.retrieval.graph as graph_module
-    from semigraph_sdk.retrieval.projection import ProjectionError, projection_name
+    import graphen_sdk.retrieval.graph as graph_module
+    from graphen_sdk.retrieval.projection import ProjectionError, projection_name
 
     class ProjectionSession:
         def run(self, query, **_params):
             if "gds.graph.exists" in query:
                 return FakeSingle({"exists": True})
             return FakeSingle({
-                "graphName": projection_name("semigraph-sdk-tests"),
+                "graphName": projection_name("graphen-sdk-tests"),
                 "nodeCount": 7,
                 "relationshipCount": 9,
             })
@@ -214,7 +214,7 @@ def test_projection_create_race_reuses_projection_created_by_peer(monkeypatch):
         graph_module, "ensure_projection",
         lambda *_a, **_k: (_ for _ in ()).throw(ProjectionError("name already exists")),
     )
-    result = graph_module._ensure_projection(ProjectionSession(), "semigraph-sdk-tests")
+    result = graph_module._ensure_projection(ProjectionSession(), "graphen-sdk-tests")
 
     assert result["created"] is False
     assert result["node_count"] == 7
@@ -263,7 +263,7 @@ class ProjectionSession:
 def test_ensure_projection_reuses_existing_workspace_graph():
     session = ProjectionSession(exists=True)
 
-    result = ensure_projection(session, "semigraph-sdk-tests")
+    result = ensure_projection(session, "graphen-sdk-tests")
 
     assert result == {
         "name": "existing", "node_count": 4,
@@ -275,7 +275,7 @@ def test_ensure_projection_reuses_existing_workspace_graph():
 def test_ensure_projection_rebuilds_and_projects_arbitrary_sdk_relations():
     session = ProjectionSession(exists=True)
 
-    result = ensure_projection(session, "semigraph-sdk-tests", rebuild=True)
+    result = ensure_projection(session, "graphen-sdk-tests", rebuild=True)
 
     assert session.events == ["exists", "drop", "project"]
     assert result == {
@@ -285,7 +285,7 @@ def test_ensure_projection_rebuilds_and_projects_arbitrary_sdk_relations():
     assert "type(r)" in session.project_query
     assert "r.source_chunk_id IS NOT NULL" in session.project_query
     assert "relationshipType: projected_type" in session.project_query
-    assert projection_name("semigraph-sdk-tests").startswith("semigraph_sdk_")
+    assert projection_name("graphen-sdk-tests").startswith("graphen_sdk_")
 
 
 def test_ppr_ranks_only_selected_chunks_and_entities_in_neo4j():

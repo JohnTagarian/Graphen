@@ -10,8 +10,8 @@ pytest.importorskip("deepagents")
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage
 
-from semigraph_sdk.agents import AgentConfig, AgentRuntime
-from semigraph_sdk.agents.deepagent import Deepagent
+from graphen_sdk.agents import AgentConfig, AgentRuntime
+from graphen_sdk.agents.deepagent import Deepagent
 
 
 CHUNK = {"chunk_id": "pump-1", "text": "Pump P7 uses a ceramic seal.", "score": 0.8}

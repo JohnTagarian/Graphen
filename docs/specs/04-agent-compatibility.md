@@ -1,3 +1,5 @@
+> Historical document: references to `library/` describe the SDK location before it became a separate repository.
+
 # Spec 04 — Copied Agents compatible with Free Ontology
 
 Status: implemented slice, with specification recorded after work began. The user explicitly requested finishing this started slice and documenting every subsequent slice before implementation.

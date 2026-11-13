@@ -1,3 +1,5 @@
+> Historical document: references to `library/` describe the SDK location before it became a separate repository.
+
 # Spec 01 — Database setup and shared configuration
 
 Status: implementation complete; primary live database path accepted 2026-10-25.

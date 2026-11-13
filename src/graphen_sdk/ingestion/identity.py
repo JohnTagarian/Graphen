@@ -14,17 +14,17 @@ def normalize_text(text: str) -> str:
 
 
 def _digest(namespace: str, value: str) -> str:
-    payload = f"semigraph-sdk:{namespace}:v1\0{value}"
+    payload = f"graphen-sdk:{namespace}:v1\0{value}"
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def chunk_identity(normalized_text: str) -> str:
-    return f"sgc_{_digest('chunk', normalized_text)}"
+    return f"grc_{_digest('chunk', normalized_text)}"
 
 
 def entity_identity(name: str, entity_type: str) -> str:
     key = f"{normalize_text(name).strip()}\0{normalize_text(entity_type).strip()}"
-    return f"sge_{_digest('entity', key)}"
+    return f"gre_{_digest('entity', key)}"
 
 
 def assertion_identity(
@@ -37,4 +37,4 @@ def assertion_identity(
     key = "\0".join(
         (chunk_id, head_key, relation_type, tail_key, normalize_text(evidence_quote))
     )
-    return f"sga_{_digest('assertion', key)}"
+    return f"gra_{_digest('assertion', key)}"

@@ -31,7 +31,7 @@ def vector_retrieve(
     vector = encode(query)
     rows = session.run(
         _VECTOR_QUERY,
-        index_name="sg_chunk_embedding",
+        index_name="graphen_chunk_embedding",
         top_k=top_k,
         query_vector=vector,
         min_score=config.retrieval.vector.min_score,
@@ -48,7 +48,7 @@ def vector_retrieve(
     return attach_documents(session, ranked), {
         "tool": "vector",
         "query": query,
-        "index": "sg_chunk_embedding",
+        "index": "graphen_chunk_embedding",
         "candidate_count": len(ranked),
         "score_kind": "cosine",
     }

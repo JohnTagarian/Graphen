@@ -119,6 +119,20 @@ class Engine:
         from .versioning.ingestion import ingest_document
         return ingest_document(self, document_id=document_id, version=version, chunks=chunks, source=source, extractor=extractor, embedder=embedder, extraction_identity=extraction_identity)
 
+    def activate_document(self, document_id: str, version: str, *, expected_current: str | None):
+        from .versioning.store import require_versioning
+        from .versioning.views import activate_document
+        require_versioning(self.config)
+        self.setup()
+        return activate_document(self._driver, self.config, document_id, version, expected_current=expected_current)
+
+    def snapshot(self):
+        from .versioning.store import require_versioning
+        from .versioning.views import resolve_view
+        require_versioning(self.config)
+        self.setup()
+        return resolve_view(self._driver, self.config).snapshot
+
     def __enter__(self) -> Engine:
         return self
 

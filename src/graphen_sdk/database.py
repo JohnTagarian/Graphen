@@ -113,7 +113,8 @@ def _check_metadata(session, config: SDKConfig) -> dict | None:
     meta = records[0]
     if meta["owner"] != config.workspace_id:
         raise IncompatibleDatabase("Database belongs to another SDK workspace")
-    if meta["schema_version"] not in {1, SCHEMA_VERSION}:
+    allowed_versions = {3} if config.versioning.enabled else {1, SCHEMA_VERSION}
+    if meta["schema_version"] not in allowed_versions:
         raise IncompatibleDatabase("Database schema version differs from this SDK")
     if meta["embedding_fingerprint"] != config.embedding.fingerprint:
         raise IncompatibleDatabase(
@@ -237,6 +238,10 @@ def setup_database(
             meta = _check_metadata(session, config)
             _check_schema(session, config.embedding.dimension)
             _create_schema(session, config.embedding.dimension)
+            schema_version = 3 if config.versioning.enabled else SCHEMA_VERSION
+            if config.versioning.enabled:
+                from .versioning.schema import ensure_versioned_schema
+                ensure_versioned_schema(session)
             _wait_indexes(session, timeout_seconds)
             # Metadata is created last, so an interrupted setup can resume safely.
             session.run(
@@ -245,20 +250,20 @@ def setup_database(
                 "m.embedding_fingerprint = $fingerprint, m.corpus_revision = 0, "
                 "m.search_ready = false, m.created_at = datetime()",
                 owner=config.workspace_id,
-                version=SCHEMA_VERSION,
+                version=schema_version,
                 fingerprint=config.embedding.fingerprint,
             ).consume()
             # Version 2 only adds the checkpoint uniqueness constraint. Keep this
             # migration additive so existing version-1 workspaces retain data.
             session.run(
                 "MATCH (m:SDKMeta {key: 'root'}) SET m.schema_version = $version",
-                version=SCHEMA_VERSION,
+                version=schema_version,
             ).consume()
             return SetupReport(
                 uri=config.database.uri,
                 database=config.database.name,
                 workspace_id=config.workspace_id,
-                schema_version=SCHEMA_VERSION,
+                schema_version=schema_version,
                 embedding_dimension=config.embedding.dimension,
                 apoc_version=apoc_version,
                 gds_version=gds_version,

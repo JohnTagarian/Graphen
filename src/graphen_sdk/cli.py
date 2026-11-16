@@ -47,6 +47,7 @@ def init_workspace(workspace: str | Path, *, http_port: int = 17474, bolt_port: 
     password = secrets.token_urlsafe(32)
     config = {
         "workspace_id": workspace_id,
+        "versioning": {"enabled": True},
         "database": {
             "uri": f"bolt://127.0.0.1:{bolt_port}",
             "user": "neo4j",

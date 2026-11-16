@@ -127,6 +127,19 @@ class RetrievalConfig(BaseModel):
         return self
 
 
+class VersioningConfig(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    enabled: bool = False
+    projection_cache_size: int = Field(default=4, ge=1)
+
+
+class ImpactConfig(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    max_questions: int = Field(default=1000, ge=1)
+
+
 class SDKConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -136,6 +149,8 @@ class SDKConfig(BaseModel):
     secrets_file: Path
     llm: LLMConfig | None = None
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
+    versioning: VersioningConfig = Field(default_factory=VersioningConfig)
+    impact: ImpactConfig = Field(default_factory=ImpactConfig)
     config_path: Path = Field(exclude=True)
 
     @classmethod

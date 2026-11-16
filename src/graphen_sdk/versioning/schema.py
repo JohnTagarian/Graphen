@@ -10,6 +10,7 @@ def ensure_versioned_schema(session) -> None:
         ("PublicationLease", ["key"]),
         ("QuestionSet", ["id"]),
         ("QuestionSetRevision", ["id"]),
+        ("ImpactReport", ["id"]),
     ):
         # Labels/fields are hard-coded, never interpolated from caller data.
         props = ", ".join(f"n.{field}" for field in fields)

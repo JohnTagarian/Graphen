@@ -179,5 +179,18 @@ class Engine:
     def __enter__(self) -> Engine:
         return self
 
+    def impact_report(self, *, question_set_id: str, before_snapshot: str, after_snapshot: str, question_set_revision: int | None = None):
+        """Rerun a named question revision against two immutable snapshots."""
+        from .impact.runner import run_impact_report
+        return run_impact_report(self, question_set_id=question_set_id, before_snapshot=before_snapshot, after_snapshot=after_snapshot, question_set_revision=question_set_revision)
+
+    def get_report(self, report_id: str):
+        from .impact.store import get_report
+        return get_report(self, report_id)
+
+    def list_reports(self, *, question_set_id: str | None = None, limit: int = 100, offset: int = 0):
+        from .impact.store import list_reports
+        return list_reports(self, question_set_id=question_set_id, limit=limit, offset=offset)
+
     def __exit__(self, *_exc: object) -> None:
         self.close()

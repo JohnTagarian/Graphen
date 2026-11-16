@@ -1,6 +1,7 @@
 """Own disposable Docker resources; never connect to the user's databases."""
 from dataclasses import dataclass
 from pathlib import Path
+import os
 import socket
 import subprocess
 
@@ -35,24 +36,40 @@ class Workspace:
 def neo4j_service(request, tmp_path_factory):
     if not request.config.getoption("--run-neo4j", default=False):
         pytest.skip("requires --run-neo4j (disposable Docker workspace)")
-    path = tmp_path_factory.mktemp("graphen-v3")
+    shared = os.environ.get("GRAPHEN_TEST_WORKSPACE")
+    path = Path(shared).resolve() if shared else tmp_path_factory.mktemp("graphen-v3")
+    path.mkdir(parents=True, exist_ok=True)
+    config_path = path / "graphen.yaml"
+    marker = path / ".graphen-test-owned"
+    if config_path.exists():
+        if not shared or not marker.is_file():
+            raise RuntimeError("Refusing to reuse a workspace not owned by integration tests")
+        config = SDKConfig.from_file(config_path)
+        if marker.read_text() != config.workspace_id:
+            raise RuntimeError("Integration ownership marker differs")
+        driver = GraphDatabase.driver(config.database.uri, auth=(config.database.user, config.database_password()))
+        driver.verify_connectivity()
+        yield path, config, driver
+        driver.close()
+        return
     http, bolt = free_port(), free_port()
     while bolt == http:
         bolt = free_port()
     init_workspace(path, http_port=http, bolt_port=bolt)
-    config_path = path / "graphen.yaml"
     raw = yaml.safe_load(config_path.read_text())
     raw["versioning"] = {"enabled": True}
     raw["embedding"] = {"model": "test/model", "revision": "fixed", "dimension": 2}
     config_path.write_text(yaml.safe_dump(raw))
     config = SDKConfig.from_file(config_path)
+    marker.write_text(config.workspace_id)
     try:
         db_up(path)
         driver = GraphDatabase.driver(config.database.uri, auth=(config.database.user, config.database_password()))
         yield path, config, driver
         driver.close()
     finally:
-        subprocess.run(_compose(config) + ["down", "-v", "--remove-orphans"], cwd=path, capture_output=True, check=True)
+        if not shared:
+            subprocess.run(_compose(config) + ["down", "-v", "--remove-orphans"], cwd=path, capture_output=True, check=True)
 
 
 @pytest.fixture

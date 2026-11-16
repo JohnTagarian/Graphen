@@ -114,6 +114,11 @@ class Engine:
                 self._driver.close()
                 self._driver = None
 
+    def ingest_document(self, *, document_id: str, version: str, chunks: list[str], source: dict | None = None, extractor=None, embedder=None, extraction_identity: str | None = None):
+        """Prepare an immutable document version without activating it."""
+        from .versioning.ingestion import ingest_document
+        return ingest_document(self, document_id=document_id, version=version, chunks=chunks, source=source, extractor=extractor, embedder=embedder, extraction_identity=extraction_identity)
+
     def __enter__(self) -> Engine:
         return self
 

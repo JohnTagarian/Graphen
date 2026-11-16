@@ -70,3 +70,9 @@ No deferred Minor findings remain: the sole Minor finding was regraded and fixed
 ## Final confirmation
 
 All **147 tests passed**, with no skips, in **59.51 seconds** on 2026-11-17 after the fix pass. This includes rebuilding wheel/sdist and rerunning the installed consumer lifecycle. The command above was rerun with `TMPDIR` and `GRAPHEN_TEST_WORKSPACE` pointing to the test-owned worktree scratch. `git diff --check` also passed. All four review findings are fixed; no Minor findings are deferred.
+
+## Local integration
+
+On 2026-11-17, the primary checkout at `/home/kantinan/programming/Graphen` was clean and `main` was fast-forwarded from `a1addcc` to the reviewed Sprint commit `44cb41b`. No conflicts or existing user edits were overwritten. Runtime source, tests, examples, and packaging files were verified identical to that tested commit.
+
+Post-integration verification from the primary checkout: **95 passed, 52 skipped** in 10.98 seconds using `PYTHONPATH=src python -m pytest tests -q -p no:cacheprovider --tb=short`. The 52 disposable-Neo4j tests require explicit opt-in and were not rerun for this source-identical fast-forward; their full result remains the 147/147 run above. The managed Native worktree is preserved. Nothing was pushed or published.

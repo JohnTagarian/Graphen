@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Execution status:** Native Tasks 1–9 implemented and tested; whole-branch review pending.
+**Execution status:** Native Tasks 1–9 complete; whole-branch review and fixes verified by 147 passing tests with no skips on 2026-11-17. See [validation](../../sprint-01-validation.md). Not merged, pushed, or published.
 
 **Goal:** เพิ่ม Version-aware retrieval ที่แอปเลือกฉบับปัจจุบันเอง พร้อมชุดคำถามถาวรและ Answer Impact Report ที่เทียบ immutable corpus snapshots ได้
 

@@ -1,7 +1,7 @@
 # Graphen Sprint 1 — Version-aware Retrieval และ Answer Impact Report
 
 วันที่: 2026-11-16
-สถานะ: ผู้ใช้อนุมัติ Design และเลือก Native execution แล้ว; implementation Tasks 1–9 พร้อม unit/integration และ installed-wheel acceptance อยู่ใน Sprint branch ขั้นถัดไปคือ whole-branch review ก่อนส่งมอบ
+สถานะ: ผู้ใช้อนุมัติ Design และเลือก Native execution; Tasks 1–9 พร้อม whole-branch review/fixes ผ่าน 147 tests ไม่มี skips วันที่ 2026-11-17 ดู [ผล validation](../../sprint-01-validation.md) ยังไม่ merge/push/publish
 
 ## 1. Intent และผู้ใช้
 

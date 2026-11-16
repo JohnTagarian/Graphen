@@ -1,7 +1,7 @@
 # Graphen — Sprint 1 Scope
 
 วันที่: 2026-11-16
-สถานะ: ผู้ใช้อนุมัติ scope/design/plan และเลือก Native execution แล้ว; implementation Tasks 1–9 พร้อม acceptance tests อยู่ใน Sprint branch รอ whole-branch review ก่อนส่งมอบ
+สถานะ: Tasks 1–9 เสร็จแล้วใน Native worktree; whole-branch review และการแก้ไขผ่าน 147 tests ไม่มี skips วันที่ 2026-11-17 ดู [ผล validation](sprint-01-validation.md) ยังไม่ merge/push/publish
 
 ## Product proposition
 

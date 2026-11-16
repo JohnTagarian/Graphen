@@ -1,7 +1,7 @@
 # Graphen Sprint 1 — Version-aware Retrieval และ Answer Impact Report
 
 วันที่: 2026-11-16
-สถานะ: ผู้ใช้อนุมัติ Design ในแชตวันที่ 2026-11-16 แล้ว; ขั้นถัดไปคือ implementation plan และเลือกวิธีดำเนินงานก่อนเริ่มเขียนโค้ด
+สถานะ: ผู้ใช้อนุมัติ Design และเลือก Native execution แล้ว; implementation Tasks 1–9 พร้อม unit/integration และ installed-wheel acceptance อยู่ใน Sprint branch ขั้นถัดไปคือ whole-branch review ก่อนส่งมอบ
 
 ## 1. Intent และผู้ใช้
 
@@ -121,7 +121,7 @@ Anti-goals:
 
 ## 5. ตัวอย่าง public API ที่เสนอ
 
-ชื่อและ signatures ในส่วนนี้เป็น public API design ที่อนุมัติแล้ว ยังไม่มีใน SDK ปัจจุบัน
+ชื่อและ signatures ในส่วนนี้เป็น public API design ที่อนุมัติแล้ว และ implement ใน Sprint branch; ดู README สำหรับตัวอย่าง consumer ปัจจุบัน
 
 ```python
 from graphen_sdk import Engine, Question, QueryOptions

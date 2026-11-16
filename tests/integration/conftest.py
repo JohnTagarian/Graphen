@@ -4,6 +4,7 @@ from pathlib import Path
 import os
 import socket
 import subprocess
+import sys
 
 import pytest
 import yaml
@@ -12,6 +13,24 @@ from neo4j import GraphDatabase
 from graphen_sdk import Engine
 from graphen_sdk.cli import init_workspace, db_up, _compose
 from graphen_sdk.config import SDKConfig
+
+
+@pytest.fixture(scope="session")
+def consumer_python(tmp_path_factory):
+    """Build distributions, install the wheel, then isolate imports from checkout."""
+    root = Path(__file__).resolve().parents[2]
+    output = tmp_path_factory.mktemp("graphen-distributions")
+    subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", str(root), "--wheel-dir", str(output)], check=True, capture_output=True, text=True)
+    subprocess.run([sys.executable, "-c", "import setuptools.build_meta as b; import sys; b.build_sdist(sys.argv[1])", str(output)], cwd=root, check=True, capture_output=True, text=True)
+    assert list(output.glob("*.tar.gz"))
+    venv = output / "consumer"
+    subprocess.run([sys.executable, "-m", "venv", "--system-site-packages", str(venv)], check=True, capture_output=True, text=True)
+    python = venv / "bin" / "python"
+    subprocess.run([str(python), "-m", "pip", "install", "--no-deps", "--ignore-installed", str(next(output.glob("*.whl")))], check=True, capture_output=True, text=True)
+    env = os.environ.copy()
+    env.pop("PYTHONPATH", None)
+    subprocess.run([str(venv / "bin" / "graphen"), "--help"], cwd=output, env=env, check=True, capture_output=True, text=True)
+    return python
 
 
 def pytest_addoption(parser):

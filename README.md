@@ -1,247 +1,144 @@
 # Graphen SDK
 
-Graphen SDK helps you build a GraphRAG knowledge base from plain text chunks. It sets up a Neo4j workspace, extracts a Free Ontology from your text, creates embeddings, and provides Vector or Graph retrieval through one Python API.
+Graphen is a Python GraphRAG SDK on Neo4j for teams building enterprise RAG applications. Your application prepares document chunks; Graphen extracts entities and assertions, stores immutable document versions, retrieves evidence, and compares answers across corpus snapshots.
 
-You prepare and chunk the text. The SDK handles extraction, storage, indexing, and retrieval.
-The SDK runs independently with its own configuration and workspace.
+The graph backbone uses HippoRAG-inspired retrieval with GDS Personalized PageRank. Vector retrieval and the existing Agent modes remain available. Sprint 1 adds **version-aware retrieval** and **Answer Impact Reports**. It does not include a hosted app, notifications, document parsing, access control, or automatic question selection.
 
-Before running a command or code example, replace each uppercase placeholder in square brackets with your own value. For example, replace `[YOUR_KNOWLEDGE_BASE]` with `./my-knowledge-base`. Quote paths, especially when they contain spaces.
+## Install and prepare a workspace
 
-Examples below use the workspace `./pump-knowledge-base`, two pump-related text chunks, and a question about the seal material. Use your own path, text, and question in your application.
+Requirements: Python 3.11+, Docker Engine with Compose v2 for a managed database, and an LLM API for extraction and generated answers. The ingestion extra includes Sentence Transformers/PyTorch; model downloads require internet and disk space.
 
-## Requirements
-
-- Python 3.11 or later.
-- Docker Engine and Docker Compose v2 for the managed database setup.
-- Internet access to install packages, pull the Neo4j image, and download the embedding model.
-- An LLM API key for ingestion, Agent modes, or answer generation.
-
-The `ingestion` extra installs Sentence Transformers and PyTorch. Allow enough disk space for these dependencies and the embedding model.
-
-## Install
-
-### Install from a local clone
-
-From the root of this repository, run:
+From this repository:
 
 ```bash
 python -m pip install -e '.[ingestion]'
-```
-
-The package version is currently `0.1.0a0`.
-
-### Optional: use DeepAgent
-
-Install the `deepagents` extra if you plan to set `agent="deepagent"`:
-
-```bash
+# Optional for agent="deepagent":
 python -m pip install -e '.[ingestion,deepagents]'
+graphen init ./hr-workspace
 ```
 
-## Create a database workspace
+Package version: `0.1.0a0`. This repository is an alpha; the instructions do not assume it has been published to a package index.
 
-Replace `[YOUR_KNOWLEDGE_BASE]` with a directory path for this knowledge base:
+`graphen init` creates `graphen.yaml`, `compose.yaml`, `.env`, and `.gitignore`. New workspaces enable `versioning.enabled: true`. Default HTTP/Bolt ports are 17474/17687; use `--http-port` and `--bolt-port` with available ports if needed.
 
-```bash
-graphen init "[YOUR_KNOWLEDGE_BASE]"
-```
+Before the first setup, choose `embedding.model`, `embedding.revision`, and matching `embedding.dimension` in `graphen.yaml`. The default is `BAAI/bge-base-en-v1.5`, 768 dimensions. Choose an appropriate multilingual model for multilingual data. The embedding fingerprint is fixed for a workspace.
 
-Example, if your chosen path is `./pump-knowledge-base`:
-
-```bash
-graphen init "./pump-knowledge-base"
-```
-
-The SDK creates `graphen.yaml`, `compose.yaml`, `.env`, and `.gitignore` in the workspace. Default ports are `17474` for Neo4j Browser and `17687` for Bolt. The generated `.env` is ignored by Git.
-
-If either default port is occupied, replace the port placeholders with available port numbers when creating the workspace. Use this instead of the previous `init` command. Example ports are shown only if they are free on your computer:
-
-```bash
-graphen init "[YOUR_KNOWLEDGE_BASE]" --http-port [AVAILABLE_HTTP_PORT] --bolt-port [AVAILABLE_BOLT_PORT]
-```
-
-Example:
-
-```bash
-graphen init "./pump-knowledge-base" --http-port 17475 --bolt-port 17688
-```
-
-### Choose an embedding model
-
-The generated config defaults to `BAAI/bge-base-en-v1.5` with 768 dimensions.
-
-If your data is multilingual, choose a suitable multilingual model and update `embedding.model`, `embedding.revision`, and `embedding.dimension` in `[YOUR_KNOWLEDGE_BASE]/graphen.yaml` **before database setup and ingestion**. Use a model whose output dimension matches the configured dimension.
-
-### Configure an LLM
-
-Ingestion needs an LLM to extract entities and relationships. Agent modes and answer generation also use an LLM. Add your provider settings to `[YOUR_KNOWLEDGE_BASE]/graphen.yaml`:
+Add an LLM configuration using your provider's model ID:
 
 ```yaml
 llm:
-  provider: "[YOUR_LLM_PROVIDER]"  # Example: openai
-  model: "[YOUR_MODEL_NAME]"        # Use a model ID from your provider
+  provider: openai  # openai | openai-compatible | openrouter
+  model: YOUR_MODEL_ID
   api_key_key: OPENAI_API_KEY
-  # Optional for OpenAI-compatible services:
-  # base_url: "[YOUR_PROVIDER_BASE_URL]"
+  # base_url: https://your-provider.example/v1
 ```
 
-Replace `[YOUR_LLM_PROVIDER]` and `[YOUR_MODEL_NAME]` with values supported by your service. For OpenAI-compatible services or OpenRouter, set `base_url` as required. The `api_key_key` value must match the key name in `.env`. If you use a different environment variable name, update both places to match.
-
-Add the key to `[YOUR_KNOWLEDGE_BASE]/.env`:
-
-```dotenv
-OPENAI_API_KEY=[YOUR_API_KEY]
-```
-
-Replace `[YOUR_API_KEY]` with your secret. Do not commit or share `.env`.
-
-### Start Neo4j
-
-Start the database and wait for the command to report that setup is ready:
+For `openai-compatible` or `openrouter`, supply `base_url`. Add `OPENAI_API_KEY=your-secret` to the workspace `.env`; keep it out of Git. Never embed credentials in the base URL. Start the database:
 
 ```bash
-graphen db up --workspace "[YOUR_KNOWLEDGE_BASE]"
+graphen db up --workspace ./hr-workspace
 ```
 
-Example:
+This checks Neo4j/APOC/GDS and waits for required indexes. For an existing dedicated Neo4j database, configure `database.uri`, `database.name`, `database.user`, and `database.password_key`, then run `graphen db setup --workspace ./hr-workspace`. The database must be empty or carry matching SDK metadata and provide APOC/GDS; setup does not create a Neo4j database.
 
-```bash
-graphen db up --workspace "./pump-knowledge-base"
-```
+## Versioned document lifecycle
 
-This starts the workspace's Neo4j container, checks APOC and GDS, creates SDK constraints and vector indexes, and waits until the indexes are online.
-
-## Ingest text chunks
-
-The SDK accepts a `list[str]`. It does not parse PDFs or split documents; prepare and chunk documents in your application first.
-
-Replace the example strings below with your own text chunks:
+This is a **hypothetical HR policy**, not an actual employment policy. Your application supplies chunks, document IDs, version labels, and JSON source metadata. Labels such as `v1` have no ordering semantics.
 
 ```python
-from graphen_sdk import Engine
+from graphen_sdk import Engine, Question, QueryOptions
 
-chunks = [
-    "[YOUR_TEXT_CHUNK_1]",
-    "[YOUR_TEXT_CHUNK_2]",
-]
-
-with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/graphen.yaml") as engine:
-    report = engine.ingest(chunks)
-
-    print(report.status, report.search_ready, report.corpus_revision)
-    for item in report.outcomes:
-        print(item.input_index, item.status, item.warnings, item.error)
-```
-
-Example chunks for the pump question below: `"Pump P7 uses a ceramic seal."` and `"The ceramic seal tolerates high temperatures."`
-
-For each new chunk, the SDK generates its identity, calls the configured LLM to extract entities and relationships, resolves evidence quotes, creates embeddings locally, and stores the results. It prepares the corpus for search when ingestion completes. Repeated calls skip completed chunks; retryable embedding or storage failures can reuse saved extraction results.
-
-Check `report.status`, each outcome, and `report.search_ready` before querying. Reports can be `complete`, `partial`, or `failed`. Validation warnings are reported per chunk.
-
-## Retrieve evidence or generate an answer
-
-`Engine.query()` requires a finalized corpus (`search_ready=true`).
-
-### Retrieve only
-
-Use `agent="none"` and `output="chunks"` to retrieve evidence without calling an LLM. The embedding model still encodes the query locally. The first use may download the configured model.
-
-Replace the sample question and select the retrieval options for your use case:
-
-```python
-from graphen_sdk import Engine
-
-with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/graphen.yaml") as engine:
-    result = engine.query(
-        "[YOUR_QUESTION]",
-        tool="vector",       # Choose: vector | graph
-        agent="none",        # Choose: none | task_specific | deepagent
-        output="chunks",     # Choose: chunks | answer
-        top_k=5,              # Set the maximum number of evidence chunks
+with Engine.from_config("./hr-workspace/graphen.yaml") as engine:
+    prepared = engine.ingest_document(
+        document_id="hr-policy", version="v1",
+        chunks=["Annual leave allowance is 10 days."],
+        source={"uri": "hr-policy/v1.txt"},
     )
+    if prepared.version_record.status != "ready":
+        raise RuntimeError(prepared.to_dict())
+    engine.activate_document("hr-policy", "v1", expected_current=None)
 
-    print(result.status, result.corpus_revision)
-    for chunk in result.chunks:
-        print(chunk.rank, chunk.chunk_id, chunk.text)
-        for match in chunk.matches:
-            print(match.tool, match.score_kind, match.score, match.query)
-```
-
-Example question for those chunks: `What material does pump P7 use?`
-
-| Parameter | Options | Purpose |
-| --- | --- | --- |
-| `tool` | `vector`, `graph` | Search the chunk vector index or use graph seeds and GDS Personalized PageRank. |
-| `agent` | `none`, `task_specific`, `deepagent` | Retrieve directly, plan focused searches, or use DeepAgent. |
-| `output` | `chunks`, `answer` | Return evidence chunks or generate a grounded answer. |
-| `top_k` | `1` to the configured maximum | Maximum number of evidence chunks to return. Agent mode also requires `top_k` to be at least `retrieval.agent.max_planned_tasks` (default `3`). |
-
-Agent modes use an LLM for planning and evidence selection, even when `output="chunks"`. `output="answer"` uses an LLM for synthesis. DeepAgent also requires the `deepagents` extra.
-
-### Generate an answer
-
-Replace the question and select the retrieval tool and Agent:
-
-```python
-from graphen_sdk import Engine
-
-with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/graphen.yaml") as engine:
-    result = engine.query(
-        "[YOUR_QUESTION]",
-        tool="graph",            # Choose: vector | graph
-        agent="task_specific",   # Choose: none | task_specific | deepagent
-        output="answer",
-        top_k=5,
+    engine.create_question_set(
+        "hr-core", name="Core HR questions",
+        questions=[Question(id="annual-leave", text="How many days of annual leave are allowed?")],
+        options=QueryOptions(tool="graph", agent="none", top_k=5),
     )
+    prepared = engine.ingest_document(
+        document_id="hr-policy", version="v2",
+        chunks=["Annual leave allowance is 15 days."],
+        source={"uri": "hr-policy/v2.txt"},
+    )
+    if prepared.version_record.status != "ready":
+        raise RuntimeError(prepared.to_dict())
 
-    print(result.answer)
+    # Ingesting v2 alone has not changed current retrieval: this still uses v1.
+    old = engine.query("Annual leave allowance?", tool="graph")
+    receipt = engine.activate_document("hr-policy", "v2", expected_current="v1")
+    current = engine.query("Annual leave allowance?", tool="graph", output="answer")
+    historical = engine.query(
+        "Annual leave allowance?", tool="graph", snapshot_id=receipt.before_snapshot_id,
+    )
+    report = engine.impact_report(
+        question_set_id="hr-core",
+        before_snapshot=receipt.before_snapshot_id,
+        after_snapshot=receipt.after_snapshot_id,
+    )
+    print(report.id, report.state, report.counters)
+    for item in report.items:
+        print(item.question.id, item.evidence_changed, item.answer_text_changed,
+              item.semantic_change, item.execution_status)
 ```
 
-For the example chunks above, an answer question could be `What material does pump P7 use?`.
-
-Answers may cite only chunk IDs returned in `result.chunks`. If no evidence is found, the result is `no_evidence` and the answer is `"Do not Answer"`.
-
-Graph retrieval uses GDS Personalized PageRank. The SDK reuses its in-memory projection when available and rebuilds it after a Neo4j restart or ingestion.
-
-## Use an existing Neo4j server
-
-The managed Docker workspace above is the recommended setup for a first use. To connect to an existing dedicated Neo4j database instead:
-
-Edit `[YOUR_KNOWLEDGE_BASE]/graphen.yaml` with the server URI, username, and database name. Put the password in `[YOUR_KNOWLEDGE_BASE]/.env` using the key configured by `database.password_key`.
-
-Example connection values are `bolt://127.0.0.1:7687`, username `neo4j`, and database `neo4j`. Use the actual values for your server.
-
-Then prepare the database:
+The complete runnable example is [examples/versioned_hr.py](examples/versioned_hr.py):
 
 ```bash
-graphen db setup --config "[YOUR_KNOWLEDGE_BASE]/graphen.yaml"
+python examples/versioned_hr.py ./hr-workspace
 ```
 
-The selected database must be empty or already have matching SDK metadata. This command prepares the selected database; it does not create a database on the Neo4j server. The server must provide the plugins and capabilities required by the SDK.
+Use a dedicated demo workspace. The example selects v1 and then v2 explicitly. It consumes LLM calls for extraction, answer generation, and semantic comparison when answer text differs.
 
-Python can run the same setup:
+A document version is immutable: retrying the same manifest is idempotent; changing its text, source, or pipeline identity requires a new version label. Inspect `prepared.version_record.outcomes` for failures. Retry the same input after fixing a transient failure; saved extraction can be reused. A failed/incomplete version cannot activate and leaves the current pointer intact. A conflicting `expected_current` raises `VersionConflict`; refresh the current snapshot and decide which version the application intends to activate. Versioning is manual, with no effective-date selection or temporal reasoning.
+
+## Retrieval and source references
+
+`engine.query(question, tool="vector", agent="none", output="chunks", top_k=10)` is the default. Select `tool="graph"` for graph retrieval. Agent choices are `none`, `task_specific`, and `deepagent`; answer generation uses `output="answer"`. Agent modes require `top_k >= retrieval.agent.max_planned_tasks` (default 3). Chunk-only direct retrieval does not call an LLM; it still encodes the query locally.
+
+Queries capture current document versions once. `versions={"hr-policy": "v1"}` overrides selected documents and pins the current versions of the others. `snapshot_id=...` selects a complete historical corpus; it cannot be combined with `versions`. Unknown or incomplete versions raise typed errors, with no fallback to current data. An empty selected corpus returns `no_evidence`.
+
+Inspect `result.snapshot_id`, `result.settings_fingerprint`, and `chunk.sources`. Each source includes `occurrence_id`, `document_id`, `version`, `input_index`, and the supplied metadata. Identical text from two documents may share one retrieval artifact while retaining both source occurrences. Generated citations refer to IDs in `result.chunks`; source references let the application map those IDs back to a version. No evidence returns `status="no_evidence"` and answer `"Do not Answer"`.
+
+Versioned vector ranking computes exact cosine similarity over eligible artifacts before applying top-k. Graph seeds, relation hints, and PPR projections use the same selected corpus. Projections are cached per Engine with bounded capacity (`versioning.projection_cache_size`, default 4). Full eligible scans and snapshot graph projections have costs that grow with corpus size; this alpha does not promise a production scale or latency SLA.
+
+## Question sets and reports
+
+The application team chooses questions worth tracking: critical policies, frequently asked questions, or prior failures. The SDK checks exactly the registered questions; it does not discover every possible impacted question.
+
+`create_question_set` is idempotent for identical content. Use `replace_question_set("hr-core", questions=[...], expected_revision=1)` to create a new immutable revision. Omitted name/options preserve the previous values. `get_question_set(id, revision=1)` reads history; `list_question_sets(limit=100, offset=0)` pages through latest revisions. Retrieval options are frozen in each revision.
+
+`impact_report` is blocking and sequential. It pins the question revision (latest by default, or `question_set_revision=1`), both snapshots, and one query/model configuration; it reruns both sides. Budget for up to two answer runs per question plus a semantic verifier call when text differs, and extra Agent calls if enabled. `impact.max_questions` defaults to 1000; oversized sets fail before execution and are never silently truncated.
+
+Each item separates evidence, ranking, answer text, availability, and semantic changes. The semantic verifier returns `changed`, `equivalent`, or `uncertain`; it is an LLM judgment, not causal proof or a calibrated confidence score. Identical normalized answer text skips the verifier. A source/version change still counts as an evidence change even if the answer stays identical. Query failures and malformed/failed verifier calls are execution errors, not unaffected answers. Counters use mutually exclusive affected/unaffected/uncertain/errors categories, with errors taking precedence; inspect individual flags for all observed changes.
+
+Report states: `complete` means every item executed successfully (valid semantic uncertainty is allowed), `partial` means some execution errors, and `failed` means all items failed. Each item is persisted before the next question. Interrupted processes can leave a readable `running` report; there is no automatic resume. A fresh call creates a new report ID. `ReportPersistenceError.report_id` identifies an execution whose storage failed; inspect persisted state after recovery.
 
 ```python
-from graphen_sdk import Engine
-
-with Engine.from_config("[YOUR_KNOWLEDGE_BASE]/graphen.yaml") as engine:
-    report = engine.setup()
-    print(report)
+with Engine.from_config("./hr-workspace/graphen.yaml") as engine:
+    saved = engine.get_report(report_id)  # use an ID returned by impact_report
+    summaries = engine.list_reports(question_set_id="hr-core", limit=20, offset=0)
 ```
 
-## Stop and restart the managed database
+Reports preserve their questions, options, source snapshots, actual answers, and settings after Engine restart and question-set edits. They compare fresh executions; LLM variation is possible even for the same snapshot. They neither update old chat messages nor send notifications. Applications decide how to show or act on the result.
 
-Stop the container when you are done. The Docker volume and database data are preserved:
+## Existing legacy workspaces
 
-```bash
-graphen db down --workspace "[YOUR_KNOWLEDGE_BASE]"
-```
+Existing configs with no `versioning` section retain legacy schema v2 and `engine.ingest(["text chunk", ...])`, followed by `engine.query(...)`. Legacy queries require a finalized searchable revision. Versioned APIs require schema v3 and explicitly enabled versioning. Do not toggle the flag on an existing populated workspace: schema/mode mismatches are rejected. Automatic migration, deletion, and version garbage collection are outside Sprint 1; create a separate versioned workspace and reingest instead.
 
-Example:
+Custom ingestion adapters remain supported. When passing a custom extractor to `ingest_document`, provide a stable `extraction_identity` that changes when extraction behavior changes; embeddings must match the workspace dimension. Check per-item outcomes rather than assuming every input succeeded.
 
-```bash
-graphen db down --workspace "./pump-knowledge-base"
-```
+## Validation and database lifecycle
 
-Start it again with `graphen db up --workspace "[YOUR_KNOWLEDGE_BASE]"`.
+Run SDK tests with `PYTHONPATH=src python -m pytest tests -q`. Disposable Neo4j integration and installed-wheel acceptance require Docker: `PYTHONPATH=src python -m pytest tests/integration --run-neo4j -q`. Tests use deterministic external model doubles; live paid-model evaluation is separate. The existing SemiGraph retrieval benchmark is the user-confirmed baseline and is not rerun by this Sprint's SDK acceptance tests.
+
+Stop a managed database with `graphen db down --workspace ./hr-workspace`; its volume is retained. Restart with `graphen db up --workspace ./hr-workspace`.
+
+See the [approved design](docs/superpowers/specs/2026-11-16-graphen-sprint-01-design.md) and [Sprint scope](docs/sprint-01-scope.md) for requirements and exclusions.

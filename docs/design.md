@@ -1,4 +1,5 @@
 > Historical document: references to `library/` describe the SDK location before it became a separate repository.
+> Sprint 1 versioning and impact reports are defined by the [approved Graphen design](superpowers/specs/2026-11-16-graphen-sprint-01-design.md). This historical design is retained for context.
 
 # SemiGraph Library — design
 

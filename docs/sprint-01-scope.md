@@ -1,7 +1,7 @@
 # Graphen — Sprint 1 Scope
 
 วันที่: 2026-11-16
-สถานะ: ผู้ใช้ยืนยัน product scope และอนุมัติ Sprint 1 Design แล้วในแชตวันที่ 2026-11-16; อยู่ขั้น implementation planning
+สถานะ: ผู้ใช้อนุมัติ scope/design/plan และเลือก Native execution แล้ว; implementation Tasks 1–9 พร้อม acceptance tests อยู่ใน Sprint branch รอ whole-branch review ก่อนส่งมอบ
 
 ## Product proposition
 
@@ -9,7 +9,7 @@ Graphen เป็น GraphRAG SDK บน Neo4j ที่องค์กรนำ
 
 Graph retrieval เป็น backbone ของผลิตภัณฑ์ โดยมีเป้าหมายให้ retrieval recall ดีกว่า Vector RAG baseline ภายใต้เงื่อนไขการประเมินเดียวกัน
 
-นี่เป็นขอบเขต Sprint แรกที่ผู้ใช้เลือก ไม่ใช่การอ้างว่า feature ใหม่ implement แล้ว หรือว่า Graphen วัด recall ชนะ Vector แล้ว
+เอกสารส่วน refinement ด้านล่างเก็บที่มาของ scope เดิม ส่วนพฤติกรรมที่ implement และ API ปัจจุบันอธิบายใน [README](../README.md) งานนี้ใช้ผล SemiGraph เดิมตามที่ผู้ใช้ยืนยัน ไม่รัน benchmark ซ้ำและไม่อ้างคะแนนใหม่ของ Graphen
 
 ## ขอบเขตที่ผู้ใช้ยืนยัน
 
@@ -44,7 +44,7 @@ Graph retrieval เป็น backbone ของผลิตภัณฑ์ โ�
 
 ตัวอย่างสมมติ: นำเข้านโยบายจัดซื้อ v2 ขณะ v1 เป็นฉบับปัจจุบัน การค้นปกติยังใช้ v1 จนกว่าแอปจะสั่งเปลี่ยนเป็น v2 หลังจากนั้นการค้นปกติใช้ v2 และยังเจาะจงค้น v1 ได้
 
-Sprint นี้ไม่ใช้วันมีผลเพื่อเลือก version อัตโนมัติ และยังไม่เพิ่ม bitemporal model หรือ temporal reasoning เต็มรูปแบบ รายละเอียด API, การตรึงชุด versions ข้ามหลายเอกสาร และการจัดการ version ที่นำเข้าไม่สำเร็จต้องออกแบบต่อ
+Sprint นี้ไม่ใช้วันมีผลเพื่อเลือก version อัตโนมัติ และยังไม่เพิ่ม bitemporal model หรือ temporal reasoning เต็มรูปแบบ รายละเอียด API, corpus snapshots และการปฏิเสธ failed versions กำหนดใน Design ที่อนุมัติแล้ว
 
 ## Answer Impact Report — ความหมายที่คุยกันไว้
 
@@ -109,7 +109,7 @@ Design ที่อนุมัติ: [Sprint 1 design](superpowers/specs/2026-
 
 แผนลงมือทำ: [Sprint 1 implementation plan](superpowers/plans/2026-11-16-graphen-sprint-01.md)
 
-ยังไม่เริ่ม implementation จากการยืนยัน scope เพียงอย่างเดียว
+Implementation เริ่มหลังจากผู้ใช้อนุมัติ Design/Plan และเลือก Native แล้ว โดยทำใน isolated worktree
 
 ## ที่มา
 

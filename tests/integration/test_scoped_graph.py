@@ -1,7 +1,7 @@
 import pytest
 from graphen_sdk.config import GraphRetrievalConfig
 from graphen_sdk.versioning.views import resolve_view
-from support import ingest
+from .support import ingest
 
 
 def scoped(ws, view, *, tool="graph", encode=lambda _: [1.0, 0.0]):
@@ -79,7 +79,7 @@ def test_no_seeds_or_empty_view_returns_diagnostics(neo4j_workspace):
 
 def test_isolated_chunk_seed_can_be_retrieved(neo4j_workspace):
     from graphen_sdk.ingestion.models import ExtractionDocument
-    from support import TinyEmbedder
+    from .support import TinyEmbedder
     class EmptyExtractor:
         def extract(self, text):
             return ExtractionDocument()

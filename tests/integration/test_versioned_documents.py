@@ -1,6 +1,6 @@
 import pytest
 from graphen_sdk.versioning.errors import VersionConflict
-from support import PumpExtractor, TinyEmbedder, ingest
+from .support import PumpExtractor, TinyEmbedder, ingest
 
 
 def test_ingest_ready_does_not_activate(neo4j_workspace):

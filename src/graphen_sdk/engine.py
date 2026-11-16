@@ -27,6 +27,7 @@ class Engine:
         self._query_encoder = None
         self._query_encoder_lock = RLock()
         self._projection_lock = RLock()
+        self._scoped_projections = None
         from .retrieval.triple_cache import TripleVectorCache
 
         self._triple_cache = TripleVectorCache()
@@ -57,6 +58,8 @@ class Engine:
         agent: Literal["none", "task_specific", "deepagent"] = "none",
         output: Literal["chunks", "answer"] = "chunks",
         top_k: int = 10,
+        versions: dict[str, str] | None = None,
+        snapshot_id: str | None = None,
     ) -> RetrievalResult:
         """Retrieve evidence or one grounded answer from a finalized corpus."""
         from .retrieval.query import query_engine
@@ -68,6 +71,8 @@ class Engine:
             agent=agent,
             output=output,
             top_k=top_k,
+            versions=versions,
+            snapshot_id=snapshot_id,
         )
 
     def _get_query_encoder(self):
@@ -86,6 +91,8 @@ class Engine:
         embedder: Embedder | None = None,
     ) -> IngestionReport:
         """Extract, embed and publish plain text chunks to this knowledge base."""
+        if self.config.versioning.enabled:
+            raise ValueError("Use ingest_document with document_id and version in a versioned workspace")
         if not isinstance(texts, list):
             raise TypeError("Engine.ingest expects a list of text chunks")
         has_valid_text = any(
@@ -111,8 +118,28 @@ class Engine:
     def close(self) -> None:
         with self._driver_lock:
             if self._driver is not None:
+                if self._scoped_projections is not None:
+                    from .versioning.errors import WorkspaceBusy
+                    try:
+                        with self._driver.session(database=self.config.database.name) as session:
+                            self._scoped_projections.close(session)
+                    except WorkspaceBusy:
+                        raise
+                    except Exception:
+                        self._driver.close()
+                        self._driver = None
+                        self._scoped_projections = None
+                        raise
+                    self._scoped_projections = None
                 self._driver.close()
                 self._driver = None
+
+    def _get_scoped_projections(self):
+        with self._projection_lock:
+            if self._scoped_projections is None:
+                from .retrieval.scoped_projection import ScopedProjectionCache
+                self._scoped_projections = ScopedProjectionCache(self.config.versioning.projection_cache_size)
+            return self._scoped_projections
 
     def ingest_document(self, *, document_id: str, version: str, chunks: list[str], source: dict | None = None, extractor=None, embedder=None, extraction_identity: str | None = None):
         """Prepare an immutable document version without activating it."""

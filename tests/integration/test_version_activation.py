@@ -1,7 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import pytest
 from graphen_sdk.versioning.errors import VersionConflict, VersionNotReady, VersionNotFound, SnapshotNotFound
-from support import ingest, TinyEmbedder
+from .support import ingest, TinyEmbedder
 
 
 def test_activation_receipt_captures_both_full_views(neo4j_workspace):

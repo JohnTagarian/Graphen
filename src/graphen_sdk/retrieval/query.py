@@ -27,6 +27,10 @@ from .models import (
 )
 from .triple_cache import TripleVectorCache
 from .vector import vector_retrieve
+from .scoped import scoped_vector_retrieve, scoped_graph_retrieve, scoped_relation_hints
+from ..versioning.identity import identity
+from ..versioning.store import require_versioning
+from ..versioning.views import resolve_view
 
 
 _MODES = {
@@ -74,11 +78,20 @@ def query_engine(
     agent: str = "none",
     output: str = "chunks",
     top_k: int = 10,
+    versions: dict[str, str] | None = None,
+    snapshot_id: str | None = None,
+    _view=None,
+    _config: SDKConfig | None = None,
+    _llm=None,
 ) -> RetrievalResult:
-    config: SDKConfig = engine.config
+    config: SDKConfig = _config or engine.config
     validate_query(config, question, tool=tool, agent=agent, output=output, top_k=top_k)
+    if versions is not None and snapshot_id is not None:
+        raise ValueError("Choose snapshot_id or versions, not both")
+    if versions is not None or snapshot_id is not None or _view is not None:
+        require_versioning(config)
     question = question.strip()
-    llm = _build_llm(config) if agent != "none" else None
+    llm = _llm if _llm is not None else (_build_llm(config) if agent != "none" else None)
     if agent == "deepagent":
         _check_deepagent_dependency()
 
@@ -94,7 +107,16 @@ def query_engine(
             "setup", "DriverUnavailable", "the SDK database driver is unavailable"
         )
 
-    revision = _read_ready_revision(driver, config)
+    view = None
+    if config.versioning.enabled:
+        view = _view or resolve_view(driver, config, snapshot_id=snapshot_id, versions=versions)
+        if view.embedding_fingerprint != config.embedding.fingerprint:
+            raise CorpusNotReadyError("The view embedding identity differs from the query configuration")
+        with driver.session(database=config.database.name) as session:
+            row = session.run("MATCH (m:SDKMeta {key:'root'}) RETURN m.corpus_revision AS revision").single()
+        revision = int(row["revision"] or 0)
+    else:
+        revision = _read_ready_revision(driver, config)
     encoder: QueryEncoder = engine._get_query_encoder()
     if agent == "none":
         selected, retrieval_trace = _direct_retrieve(
@@ -106,6 +128,7 @@ def query_engine(
             tool,
             top_k,
             revision,
+            view=view,
         )
         evidence = selected
         trace: dict[str, Any] = {"retrieval": retrieval_trace}
@@ -121,6 +144,7 @@ def query_engine(
             agent,
             top_k,
             revision,
+            view=view,
         )
 
     answer = None
@@ -135,7 +159,8 @@ def query_engine(
             answer, synthesis_trace = _filter_citations(answer, synthesis_trace, evidence)
             trace["synthesis"] = synthesis_trace
 
-    _assert_same_revision(driver, config, revision)
+    if view is None:
+        _assert_same_revision(driver, config, revision)
     final_chunks = [
         RetrievedChunk(
             chunk_id=chunk["chunk_id"],
@@ -144,6 +169,8 @@ def query_engine(
             matches=chunk.get("matches", []),
             entities=chunk.get("entities", []),
             assertions=chunk.get("assertions", []),
+            content_id=chunk.get("content_id"),
+            sources=chunk.get("sources", []),
         )
         for index, chunk in enumerate(evidence[:top_k], start=1)
     ]
@@ -159,8 +186,37 @@ def query_engine(
         chunks=final_chunks,
         answer=answer,
         corpus_revision=revision,
+        snapshot_id=view.snapshot.snapshot_id if view is not None else None,
+        settings_fingerprint=query_settings_fingerprint(config, tool=tool, agent=agent, output=output, top_k=top_k) if view is not None else None,
         trace=trace,
     )
+
+
+def query_settings_fingerprint(config, *, tool, agent, output, top_k):
+    return identity("query", {
+        "tool": tool, "agent": agent, "output": output, "top_k": top_k,
+        "retrieval": config.retrieval.model_dump(mode="json"), "embedding": config.embedding.fingerprint,
+        "llm": config.llm.model_dump(mode="json", exclude={"api_key_key"}) if config.llm else None,
+        "synthesis_version": 1, "temperature": 0,
+    })
+
+
+def query_snapshot(engine, question: str, *, view, config: SDKConfig, tool: str, agent: str, output: str, top_k: int, llm=None):
+    """Execute against an already resolved view without changing Engine config."""
+    return query_engine(engine, question, tool=tool, agent=agent, output=output, top_k=top_k, _view=view, _config=config, _llm=llm)
+
+
+def _retrieve_in_session(session, engine, config, encoder, question, tool, top_k, revision, view):
+    if view is not None:
+        if not view.snapshot.versions:
+            return [], {"tool": tool, "snapshot_id": view.snapshot.snapshot_id, "abort_reason": "empty_view"}
+        kwargs = dict(view=view, query=question, top_k=top_k, encode=encoder.encode)
+        if tool == "vector":
+            return scoped_vector_retrieve(session, config, **kwargs)
+        return scoped_graph_retrieve(session, config, **kwargs, projections=engine._get_scoped_projections())
+    if tool == "vector":
+        return vector_retrieve(session, config, query=question, top_k=top_k, encode=encoder.encode)
+    return graph_retrieve(session, config, query=question, top_k=top_k, corpus_revision=revision, encode=encoder.encode, triple_cache=engine._triple_cache, projection_lock=engine._projection_lock)
 
 
 def _read_ready_revision(driver, config: SDKConfig) -> int:
@@ -217,29 +273,12 @@ def _direct_retrieve(
     tool: str,
     top_k: int,
     revision: int,
+    view=None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     started = perf_counter()
     try:
         with driver.session(database=config.database.name) as session:
-            if tool == "vector":
-                rows, trace = vector_retrieve(
-                    session,
-                    config,
-                    query=question,
-                    top_k=top_k,
-                    encode=encoder.encode,
-                )
-            else:
-                rows, trace = graph_retrieve(
-                    session,
-                    config,
-                    query=question,
-                    top_k=top_k,
-                    corpus_revision=revision,
-                    encode=encoder.encode,
-                    triple_cache=engine._triple_cache,
-                    projection_lock=engine._projection_lock,
-                )
+            rows, trace = _retrieve_in_session(session, engine, config, encoder, question, tool, top_k, revision, view)
     except (CorpusChangedError, RetrievalBackendError, OptionalDependencyError):
         raise
     except Exception as exc:
@@ -266,8 +305,9 @@ def _agent_retrieve(
     agent: str,
     top_k: int,
     revision: int,
+    view=None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    relation_hints = _load_relation_hints(driver, config)
+    relation_hints = _load_relation_hints(driver, config, view)
     agent_config = AgentConfig(
         max_planned_tasks=config.retrieval.agent.max_planned_tasks,
         max_attempts_per_task=config.retrieval.agent.max_attempts_per_task,
@@ -293,25 +333,7 @@ def _agent_retrieve(
             searches.append(search)
         try:
             with driver.session(database=config.database.name) as session:
-                if tool == "vector":
-                    rows, _ = vector_retrieve(
-                        session,
-                        config,
-                        query=query,
-                        top_k=min(top_k_chunks, config.retrieval.max_top_k),
-                        encode=encoder.encode,
-                    )
-                else:
-                    rows, _ = graph_retrieve(
-                        session,
-                        config,
-                        query=query,
-                        top_k=min(top_k_chunks, config.retrieval.max_top_k),
-                        corpus_revision=revision,
-                        encode=encoder.encode,
-                        triple_cache=engine._triple_cache,
-                        projection_lock=engine._projection_lock,
-                    )
+                rows, _ = _retrieve_in_session(session, engine, config, encoder, query, tool, min(top_k_chunks, config.retrieval.max_top_k), revision, view)
             match_models = _matches(query, tool, rows)
             with capture_lock:
                 for row, match in zip(rows, match_models, strict=True):
@@ -403,12 +425,14 @@ def _agent_retrieve(
     }
 
 
-def _load_relation_hints(driver, config: SDKConfig) -> dict[str, str]:
+def _load_relation_hints(driver, config: SDKConfig, view=None) -> dict[str, str]:
     limit = config.retrieval.agent.max_relation_hints
     if limit == 0:
         return {}
     try:
         with driver.session(database=config.database.name) as session:
+            if view is not None:
+                return scoped_relation_hints(session, config, view)
             rows = session.run(
                 "MATCH (relation:ObservedRelation) "
                 "WHERE relation.assertion_count > 0 "

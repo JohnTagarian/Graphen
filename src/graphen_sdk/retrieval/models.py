@@ -6,6 +6,7 @@ from enum import StrEnum
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from ..versioning.models import EvidenceSource
 
 
 class RetrievalError(RuntimeError):
@@ -73,6 +74,8 @@ class RetrievedChunk(BaseModel):
     matches: list[RetrievalMatch] = Field(default_factory=list)
     entities: list[dict[str, Any]] = Field(default_factory=list)
     assertions: list[dict[str, Any]] = Field(default_factory=list)
+    content_id: str | None = None
+    sources: list[EvidenceSource] = Field(default_factory=list)
 
 
 class RetrievalResult(BaseModel):
@@ -85,5 +88,7 @@ class RetrievalResult(BaseModel):
     output: Literal["chunks", "answer"]
     chunks: list[RetrievedChunk]
     answer: str | None = None
-    corpus_revision: int = Field(ge=1)
+    corpus_revision: int = Field(ge=0)
+    snapshot_id: str | None = None
+    settings_fingerprint: str | None = None
     trace: dict[str, Any] = Field(default_factory=dict)

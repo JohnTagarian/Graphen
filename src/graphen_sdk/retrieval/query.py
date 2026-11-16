@@ -31,6 +31,7 @@ from .scoped import scoped_vector_retrieve, scoped_graph_retrieve, scoped_relati
 from ..versioning.identity import identity
 from ..versioning.store import require_versioning
 from ..versioning.views import resolve_view
+from ..versioning.errors import WorkspaceBusy
 
 
 _MODES = {
@@ -279,7 +280,7 @@ def _direct_retrieve(
     try:
         with driver.session(database=config.database.name) as session:
             rows, trace = _retrieve_in_session(session, engine, config, encoder, question, tool, top_k, revision, view)
-    except (CorpusChangedError, RetrievalBackendError, OptionalDependencyError):
+    except (CorpusChangedError, RetrievalBackendError, OptionalDependencyError, WorkspaceBusy):
         raise
     except Exception as exc:
         raise RetrievalBackendError(
@@ -352,7 +353,7 @@ def _agent_retrieve(
         except Exception as exc:
             error = (
                 exc
-                if isinstance(exc, (RetrievalBackendError, OptionalDependencyError))
+                if isinstance(exc, (RetrievalBackendError, OptionalDependencyError, WorkspaceBusy))
                 else RetrievalBackendError(
                     f"{tool}_retrieval", type(exc).__name__, "retrieval query failed"
                 )
@@ -394,7 +395,7 @@ def _agent_retrieve(
     except Exception as exc:
         if failed_retrieval:
             raise failed_retrieval[-1]
-        if isinstance(exc, (OptionalDependencyError, RetrievalBackendError)):
+        if isinstance(exc, (OptionalDependencyError, RetrievalBackendError, WorkspaceBusy)):
             raise
         raise LLMExecutionError(
             f"{agent} Agent failed ({type(exc).__name__}); inspect the chained exception"

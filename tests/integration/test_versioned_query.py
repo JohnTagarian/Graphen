@@ -95,3 +95,29 @@ def test_current_activation_does_not_retarget_inflight_query(neo4j_workspace, mo
     assert result.snapshot_id == before.snapshot_id
     assert {s.version for c in result.chunks for s in c.sources} == {"v1"}
     assert ws.engine.snapshot().versions == {"pump": "v2"}
+
+
+@pytest.mark.parametrize("agent", ["none", "task_specific", "deepagent"])
+def test_public_query_preserves_workspace_busy(neo4j_workspace, monkeypatch, agent):
+    from graphen_sdk import WorkspaceBusy
+    from graphen_sdk.agents import graph, deepagent
+    from graphen_sdk.versioning.views import resolve_view
+    ws = neo4j_workspace
+    module = patch_external_models(monkeypatch, ws)
+    ws.engine.config = ws.config.model_copy(update={"versioning": ws.config.versioning.model_copy(update={"projection_cache_size": 1})})
+    ingest(ws)
+    ws.engine.activate_document("pump", "v1", expected_current=None)
+    old = resolve_view(ws.driver, ws.config)
+    ingest(ws, version="v2", text="P7 uses steel.")
+    ws.engine.activate_document("pump", "v2", expected_current="v1")
+    def execute(*args, runtime, **kwargs):
+        return runtime.retriever("graph")(query="material?", top_k_chunks=3)
+    monkeypatch.setattr(graph, "run_agent", execute)
+    monkeypatch.setattr(deepagent, "Deepagent", execute)
+    monkeypatch.setattr(module, "_check_deepagent_dependency", lambda: None)
+    with ws.driver.session() as session:
+        with ws.engine._get_scoped_projections().use(session, old):
+            with pytest.raises(WorkspaceBusy):
+                ws.engine.query("material?", tool="graph", agent=agent, top_k=3)
+    # A transient contention signal must leave the cache usable after release.
+    assert ws.engine.query("material?", tool="graph").chunks

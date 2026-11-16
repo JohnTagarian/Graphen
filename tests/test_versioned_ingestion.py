@@ -9,6 +9,9 @@ def test_expired_writer_cannot_mark_ready():
     class Row:
         def single(self):
             return None  # database rejected the stale fencing token
+
+        def consume(self):
+            return None
     class Tx:
         def run(self, *_args, **_kwargs):
             return Row()

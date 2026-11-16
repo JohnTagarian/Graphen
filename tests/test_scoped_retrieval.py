@@ -30,3 +30,33 @@ def test_projection_eviction_never_drops_pinned_view(monkeypatch):
     cache.close(None)
     assert independent["name"] not in dropped
 
+
+def test_failed_eviction_keeps_owned_projection_recoverable(monkeypatch):
+    from graphen_sdk.retrieval import scoped_projection as module
+    catalog = set()
+    failures = [True]
+    def create(session, name, selected):
+        if name in catalog:
+            raise RuntimeError("Projection already exists")
+        catalog.add(name)
+        return {"name": name}
+    def drop(session, name):
+        if failures and failures.pop():
+            raise RuntimeError("Temporary backend failure")
+        catalog.discard(name)
+    monkeypatch.setattr(module, "create_projection", create)
+    monkeypatch.setattr(module, "drop_projection", drop)
+    monkeypatch.setattr(module, "projection_exists", lambda session, name: name in catalog)
+    cache = module.ScopedProjectionCache(max_views=1)
+    with cache.use(None, view("old")) as original:
+        pass
+    with pytest.raises(RuntimeError, match="Temporary backend failure"):
+        with cache.use(None, view("new")):
+            pytest.fail("Eviction unexpectedly succeeded")
+    with cache.use(None, view("old")) as recovered:
+        assert recovered == original
+    with cache.use(None, view("new")):
+        assert len(catalog) == 1
+    cache.close(None)
+    assert catalog == set()
+

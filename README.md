@@ -107,7 +107,7 @@ Queries capture current document versions once. `versions={"hr-policy": "v1"}` o
 
 Inspect `result.snapshot_id`, `result.settings_fingerprint`, and `chunk.sources`. Each source includes `occurrence_id`, `document_id`, `version`, `input_index`, and the supplied metadata. Identical text from two documents may share one retrieval artifact while retaining both source occurrences. Generated citations refer to IDs in `result.chunks`; source references let the application map those IDs back to a version. No evidence returns `status="no_evidence"` and answer `"Do not Answer"`.
 
-Versioned vector ranking computes exact cosine similarity over eligible artifacts before applying top-k. Graph seeds, relation hints, and PPR projections use the same selected corpus. Projections are cached per Engine with bounded capacity (`versioning.projection_cache_size`, default 4). Full eligible scans and snapshot graph projections have costs that grow with corpus size; this alpha does not promise a production scale or latency SLA.
+Versioned vector ranking computes exact cosine similarity over eligible artifacts before applying top-k. Graph seeds, relation hints, and PPR projections use the same selected corpus. Projections are cached per Engine with bounded capacity (`versioning.projection_cache_size`, default 4). A query needing another snapshot raises `WorkspaceBusy` when every cache slot is in use; retry after existing queries finish. Full eligible scans and snapshot graph projections have costs that grow with corpus size; this alpha does not promise a production scale or latency SLA.
 
 ## Question sets and reports
 

@@ -62,8 +62,9 @@ class ScopedProjectionCache:
                     available = next((k for k, v in self._entries.items() if v["pins"] == 0), None)
                     if available is None:
                         raise WorkspaceBusy("All scoped projections are in use")
-                    old = self._entries.pop(available)
+                    old = self._entries[available]
                     drop_projection(session, old["projection"]["name"])
+                    del self._entries[available]
                 name = f"graphen_v3_{self._instance}_{identity('view', list(key))[5:25]}"
                 projection = create_projection(session, name, view)
                 self._entries[key] = {"projection": projection, "pins": 0}

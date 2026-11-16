@@ -33,10 +33,6 @@ def consumer_python(tmp_path_factory):
     return python
 
 
-def pytest_addoption(parser):
-    parser.addoption("--run-neo4j", action="store_true", help="Run disposable Neo4j integration tests")
-
-
 def free_port():
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))

@@ -5,6 +5,7 @@ from .engine import Engine
 from .ingestion.models import FailureKind, IngestionReport, ItemOutcome
 from .versioning.models import EvidenceSource, CorpusSnapshot, ActivationReceipt, VersionIngestionReport
 from .versioning.errors import VersioningError, VersioningRequired, VersionConflict, VersionNotFound, VersionNotReady, SnapshotNotFound, WorkspaceBusy, LeaseLost
+from .questions.models import Question, QueryOptions, QuestionSetRevision, QuestionSetConflict, QuestionSetNotFound
 from .retrieval.models import (
     CorpusChangedError,
     CorpusNotReadyError,
@@ -22,6 +23,7 @@ from .retrieval.models import (
 )
 
 __all__ = [
+    "Question", "QueryOptions", "QuestionSetRevision", "QuestionSetConflict", "QuestionSetNotFound",
     "EvidenceSource", "CorpusSnapshot", "ActivationReceipt", "VersionIngestionReport",
     "VersioningError", "VersioningRequired", "VersionConflict", "VersionNotFound", "VersionNotReady", "SnapshotNotFound", "WorkspaceBusy", "LeaseLost",
     "CorpusChangedError",

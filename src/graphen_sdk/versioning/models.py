@@ -1,5 +1,6 @@
 """Serializable version, occurrence, and corpus selection contracts."""
 from typing import Annotated, Literal
+import unicodedata
 from pydantic import BaseModel, ConfigDict, Field, AfterValidator, field_validator
 from ..ingestion.models import ItemOutcome
 from .identity import normalize_json
@@ -8,7 +9,7 @@ from .identity import normalize_json
 def nonblank(value: str) -> str:
     if not value.strip():
         raise ValueError("Identifier or text must not be blank")
-    return value
+    return unicodedata.normalize("NFC", value)
 
 
 Identifier = Annotated[str, Field(strict=True, min_length=1), AfterValidator(nonblank)]

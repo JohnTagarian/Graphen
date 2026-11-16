@@ -8,6 +8,8 @@ def ensure_versioned_schema(session) -> None:
         ("ChunkOccurrence", ["occurrence_id"]),
         ("CorpusSnapshot", ["snapshot_id"]),
         ("PublicationLease", ["key"]),
+        ("QuestionSet", ["id"]),
+        ("QuestionSetRevision", ["id"]),
     ):
         # Labels/fields are hard-coded, never interpolated from caller data.
         props = ", ".join(f"n.{field}" for field in fields)

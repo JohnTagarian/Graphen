@@ -1,7 +1,7 @@
 """Atomic current selections and immutable graph-backed corpus manifests."""
 from pydantic import TypeAdapter
 from .errors import VersionConflict, VersionNotFound, VersionNotReady, SnapshotNotFound
-from .identity import identity, version_identity
+from .identity import identity, version_identity, normalize_json
 from .models import Identifier, CorpusSnapshot, CorpusView, ActivationReceipt
 from .store import require_versioning
 
@@ -57,7 +57,7 @@ def resolve_view(driver, config, *, snapshot_id=None, versions=None):
     if snapshot_id is not None:
         snapshot = load_snapshot(driver, config, snapshot_id)
     else:
-        overrides = TypeAdapter(dict[Identifier, Identifier]).validate_python({} if versions is None else versions)
+        overrides = TypeAdapter(dict[Identifier, Identifier]).validate_python(normalize_json({} if versions is None else versions))
         def capture(tx):
             _selection_lock(tx)
             selected = _current_versions(tx)

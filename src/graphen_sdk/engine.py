@@ -160,6 +160,22 @@ class Engine:
         self.setup()
         return resolve_view(self._driver, self.config).snapshot
 
+    def create_question_set(self, id: str, *, questions, options=None, name: str | None = None):
+        from .questions.store import create_question_set
+        return create_question_set(self, id, questions=questions, options=options, name=name)
+
+    def get_question_set(self, id: str, *, revision: int | None = None):
+        from .questions.store import get_question_set
+        return get_question_set(self, id, revision=revision)
+
+    def replace_question_set(self, id: str, *, questions, expected_revision: int, options=None, name: str | None = None):
+        from .questions.store import replace_question_set
+        return replace_question_set(self, id, questions=questions, expected_revision=expected_revision, options=options, name=name)
+
+    def list_question_sets(self, *, limit: int = 100, offset: int = 0):
+        from .questions.store import list_question_sets
+        return list_question_sets(self, limit=limit, offset=offset)
+
     def __enter__(self) -> Engine:
         return self
 

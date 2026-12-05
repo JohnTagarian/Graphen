@@ -1,0 +1,26 @@
+{
+  "task": "04-local-shell",
+  "name": "compose-start",
+  "started_at": "2026-12-05T17:58:22.677251+00:00",
+  "elapsed_seconds": 9.7627,
+  "exit_code": 0,
+  "command": [
+    "env",
+    "GRAPHEN_STUDIO_PORT=18300",
+    "GRAPHEN_STUDIO_BOLT_PORT=18687",
+    "docker",
+    "compose",
+    "-p",
+    "graphen-studio-sprint02-acceptance",
+    "-f",
+    "studio.compose.yaml",
+    "-f",
+    ".scratch/acceptance.override.yaml",
+    "up",
+    "-d",
+    "--build"
+  ],
+  "log": "20261205T175822677251Z-compose-start.log",
+  "terminal_recording": "20261205T175822677251Z-compose-start.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

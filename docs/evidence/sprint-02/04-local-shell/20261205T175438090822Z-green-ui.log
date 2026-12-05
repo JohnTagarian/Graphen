@@ -1,0 +1,22 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run src/JobView.test.tsx
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run src/JobView.test.tsx
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [32m✓[39m src/JobView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 56[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 17:54:40
+[2m   Duration [22m 2.33s[2m (transform 133ms, setup 305ms, import 90ms, tests 56ms, environment 1.57s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 0]

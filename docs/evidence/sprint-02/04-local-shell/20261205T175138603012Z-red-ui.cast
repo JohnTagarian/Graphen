@@ -1,0 +1,8 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796493098, "title": "04-local-shell: red-ui", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run src/JobView.test.tsx\r\n"]
+[1.7119, "o", "\r\n"]
+[1.712, "o", "> graphen-studio-ui@0.1.0 test:unit\r\n"]
+[1.7121, "o", "> vitest --run src/JobView.test.tsx\r\n"]
+[1.7121, "o", "\r\n"]
+[1.7252, "o", "sh: line 0: vitest: not found\r\n"]
+[2.2655, "o", "\r\n[exit 127]\r\n"]

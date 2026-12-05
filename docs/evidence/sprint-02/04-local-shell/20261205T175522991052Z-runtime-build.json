@@ -1,0 +1,19 @@
+{
+  "task": "04-local-shell",
+  "name": "runtime-build",
+  "started_at": "2026-12-05T17:55:22.991052+00:00",
+  "elapsed_seconds": 125.6234,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "build",
+    "-f",
+    "deployment/studio/Dockerfile",
+    "-t",
+    "graphen-studio:local",
+    "."
+  ],
+  "log": "20261205T175522991052Z-runtime-build.log",
+  "terminal_recording": "20261205T175522991052Z-runtime-build.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

@@ -1,0 +1,26 @@
+{
+  "task": "04-local-shell",
+  "name": "green-ui",
+  "started_at": "2026-12-05T17:54:38.090822+00:00",
+  "elapsed_seconds": 4.8892,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/JobView.test.tsx"
+  ],
+  "log": "20261205T175438090822Z-green-ui.log",
+  "terminal_recording": "20261205T175438090822Z-green-ui.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

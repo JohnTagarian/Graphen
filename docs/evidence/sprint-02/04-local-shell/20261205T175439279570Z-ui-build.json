@@ -1,0 +1,23 @@
+{
+  "task": "04-local-shell",
+  "name": "ui-build",
+  "started_at": "2026-12-05T17:54:39.279570+00:00",
+  "elapsed_seconds": 5.2222,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "build"
+  ],
+  "log": "20261205T175439279570Z-ui-build.log",
+  "terminal_recording": "20261205T175439279570Z-ui-build.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

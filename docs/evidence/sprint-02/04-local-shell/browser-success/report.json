@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "browser": "existing host Chrome via CDP",
+  "runner": "Docker Node + Playwright",
+  "modelCalls": 0,
+  "checks": [
+    "fresh session bootstraps",
+    "overview rendered",
+    "new workspace status",
+    "navigation",
+    "no browser runtime errors"
+  ]
+}

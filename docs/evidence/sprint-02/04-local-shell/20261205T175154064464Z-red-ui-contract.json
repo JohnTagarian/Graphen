@@ -1,0 +1,26 @@
+{
+  "task": "04-local-shell",
+  "name": "red-ui-contract",
+  "started_at": "2026-12-05T17:51:54.064464+00:00",
+  "elapsed_seconds": 5.7561,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/JobView.test.tsx"
+  ],
+  "log": "20261205T175154064464Z-red-ui-contract.log",
+  "terminal_recording": "20261205T175154064464Z-red-ui-contract.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

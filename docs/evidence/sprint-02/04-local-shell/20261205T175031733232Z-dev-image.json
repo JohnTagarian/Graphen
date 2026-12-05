@@ -1,0 +1,19 @@
+{
+  "task": "04-local-shell",
+  "name": "dev-image",
+  "started_at": "2026-12-05T17:50:31.733232+00:00",
+  "elapsed_seconds": 51.3445,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "build",
+    "-f",
+    "deployment/studio/Dockerfile.dev",
+    "-t",
+    "graphen-studio-dev:sprint02",
+    "."
+  ],
+  "log": "20261205T175031733232Z-dev-image.log",
+  "terminal_recording": "20261205T175031733232Z-dev-image.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

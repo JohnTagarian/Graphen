@@ -1,0 +1,14 @@
+{
+  "task": "04-local-shell",
+  "name": "compose-restarts",
+  "started_at": "2026-12-05T17:58:48.799460+00:00",
+  "elapsed_seconds": 13.5662,
+  "exit_code": 0,
+  "command": [
+    "/home/kantinan/miniconda3/envs/senior_project_py312/bin/python",
+    "tests/acceptance/studio_shell.py"
+  ],
+  "log": "20261205T175848799460Z-compose-restarts.log",
+  "terminal_recording": "20261205T175848799460Z-compose-restarts.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

@@ -1,0 +1,24 @@
+{
+  "task": "04-local-shell",
+  "name": "red-browser-bootstrap",
+  "started_at": "2026-12-05T17:54:16.464433+00:00",
+  "elapsed_seconds": 4.2745,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_api_boundary.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T175416464433Z-red-browser-bootstrap.log",
+  "terminal_recording": "20261205T175416464433Z-red-browser-bootstrap.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

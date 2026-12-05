@@ -1,0 +1,15 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_bootstrap.py tests/studio/test_api_boundary.py -q --tb=short
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+______________ test_cross_origin_write_and_missing_csrf_rejected _______________
+tests/studio/test_api_boundary.py:30: in test_cross_origin_write_and_missing_csrf_rejected
+    assert client.post('/api/v1/unknown',headers={'Origin':'http://127.0.0.1:17300','X-CSRF-Token':csrf}).status_code==404
+E   AssertionError: assert 405 == 404
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+E    +    where <Response [405 Method Not Allowed]> = post('/api/v1/unknown', headers={'Origin': 'http://127.0.0.1:17300', 'X-CSRF-Token': '0ddc832f11e08a5cc87398244f3279960e5d8c9afa08482fdefa8457d09dcf33'})
+E    +      where post = <starlette.testclient.TestClient object at 0x7fe9dd886060>.post
+=========================== short test summary info ============================
+FAILED tests/studio/test_api_boundary.py::test_cross_origin_write_and_missing_csrf_rejected
+1 failed, 5 passed in 1.43s
+
+[exit 1]

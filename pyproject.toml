@@ -23,9 +23,12 @@ graphen = "graphen_sdk.cli:main"
 deepagents = ["deepagents==0.7.25"]
 ingestion = ["langchain-openai>=1,<2", "sentence-transformers>=3,<6"]
 test = ["pytest>=9,<10"]
+studio = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20,<1", "pypdf>=5,<7", "langchain-openai>=1,<2", "sentence-transformers>=3,<6"]
+studio-test = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20,<1", "pypdf>=5,<7", "httpx>=0.28,<1", "pytest>=9,<10", "langchain-openai>=1,<2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 graphen_sdk = ["deployment/compose.yaml"]
+graphen_studio = ["web/**/*", "web/*"]

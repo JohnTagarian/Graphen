@@ -1,0 +1,25 @@
+{
+  "task": "04-local-shell",
+  "name": "red-api",
+  "started_at": "2026-12-05T17:51:37.512003+00:00",
+  "elapsed_seconds": 5.781,
+  "exit_code": 2,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_bootstrap.py",
+    "tests/studio/test_api_boundary.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T175137512003Z-red-api.log",
+  "terminal_recording": "20261205T175137512003Z-red-api.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

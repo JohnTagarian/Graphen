@@ -1,0 +1,24 @@
+{
+  "task": "04-local-shell",
+  "name": "green-api-fixed",
+  "started_at": "2026-12-05T17:54:36.979991+00:00",
+  "elapsed_seconds": 5.1579,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T175436979991Z-green-api-fixed.log",
+  "terminal_recording": "20261205T175436979991Z-green-api-fixed.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

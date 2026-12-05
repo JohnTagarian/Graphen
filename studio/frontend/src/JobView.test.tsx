@@ -1,0 +1,20 @@
+import {render,screen,act} from '@testing-library/react';
+import {vi,afterEach,it,expect} from 'vitest';
+import {JobView} from './JobView';
+import {api} from './api';
+vi.mock('./api',()=>({api:{request:vi.fn()}}));
+afterEach(()=>{vi.useRealTimers();vi.resetAllMocks()});
+it('refresh reads saved job, polls every 2000ms and stops on terminal',async()=>{
+ vi.useFakeTimers();
+ vi.mocked(api.request).mockResolvedValueOnce({id:'stored',state:'running',stage:'extracting'}).mockResolvedValue({id:'stored',state:'completed',stage:'completed'});
+ render(<JobView jobId="stored"/>);
+ await act(async()=>{});
+ expect(screen.getByText('extracting')).toBeInTheDocument();
+ expect(api.request).toHaveBeenCalledWith('/jobs/stored');
+ await act(async()=>{vi.advanceTimersByTime(1999)});
+ expect(api.request).toHaveBeenCalledTimes(1);
+ await act(async()=>{vi.advanceTimersByTime(1)});
+ expect(screen.getAllByText('completed').length).toBeGreaterThan(0);
+ await act(async()=>{vi.advanceTimersByTime(6000)});
+ expect(api.request).toHaveBeenCalledTimes(2);
+});

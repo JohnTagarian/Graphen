@@ -1,0 +1,26 @@
+{
+  "task": "04-local-shell",
+  "name": "browser-after-restarts",
+  "started_at": "2026-12-05T17:59:20.313204+00:00",
+  "elapsed_seconds": 5.8806,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "node",
+    "tests/e2e/shell.mjs"
+  ],
+  "log": "20261205T175920313204Z-browser-after-restarts.log",
+  "terminal_recording": "20261205T175920313204Z-browser-after-restarts.cast",
+  "commit": "94e855d5ccfc1a581be98885e524cf3aaa7ac1dd"
+}

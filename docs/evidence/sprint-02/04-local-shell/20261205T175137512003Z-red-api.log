@@ -1,0 +1,30 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_bootstrap.py tests/studio/test_api_boundary.py -q --tb=short
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/studio/test_bootstrap.py ________________
+ImportError while importing test module '/app/tests/studio/test_bootstrap.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/studio/test_bootstrap.py:4: in <module>
+    from graphen_studio.bootstrap import bootstrap
+E   ModuleNotFoundError: No module named 'graphen_studio.bootstrap'
+______________ ERROR collecting tests/studio/test_api_boundary.py ______________
+ImportError while importing test module '/app/tests/studio/test_api_boundary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/studio/test_api_boundary.py:3: in <module>
+    from graphen_studio.api.app import create_app
+E   ModuleNotFoundError: No module named 'graphen_studio.api.app'
+=========================== short test summary info ============================
+ERROR tests/studio/test_bootstrap.py
+ERROR tests/studio/test_api_boundary.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.82s
+
+[exit 2]

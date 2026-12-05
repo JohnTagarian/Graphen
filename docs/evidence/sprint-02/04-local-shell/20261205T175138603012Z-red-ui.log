@@ -1,0 +1,8 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run src/JobView.test.tsx
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run src/JobView.test.tsx
+
+sh: line 0: vitest: not found
+
+[exit 127]

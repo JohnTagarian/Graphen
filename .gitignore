@@ -6,3 +6,8 @@ __pycache__/
 .env
 build/
 dist/
+
+studio/frontend/node_modules/
+studio/frontend/test-results/
+studio/frontend/playwright-report/
+src/graphen_studio/web/

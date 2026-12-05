@@ -1,0 +1,14 @@
+$ docker run --rm graphen-studio:local sh -c pip check && graphen --help && python -c "from pathlib import Path; import graphen_sdk,graphen_studio; from importlib.resources import files; web=files(\"graphen_studio\").joinpath(\"web\"); assert web.joinpath(\"index.html\").is_file(); assert list(Path(str(web)).glob(\"assets/*.js\")); assert \"site-packages\" in graphen_sdk.__file__; print(\"PASS installed SDK/Studio, bundled index/assets and CLI\")"
+No broken requirements found.
+usage: graphen [-h] {init,db} ...
+
+positional arguments:
+  {init,db}
+    init      Create an isolated database workspace
+    db        Manage the SDK database
+
+options:
+  -h, --help  show this help message and exit
+PASS installed SDK/Studio, bundled index/assets and CLI
+
+[exit 0]

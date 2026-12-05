@@ -1,0 +1,132 @@
+$ docker build -f .scratch/deepagents.Dockerfile -t graphen-studio-dev:agents .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from deepagents.Dockerfile
+#1 transferring dockerfile: 131B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/graphen-studio-dev:sprint02
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 126B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/graphen-studio-dev:sprint02
+#4 DONE 0.1s
+
+#5 [2/2] RUN pip install --no-cache-dir deepagents==0.7.25
+#5 2.090 Collecting deepagents==0.7.25
+#5 2.391   Downloading deepagents-0.7.25-py3-none-any.whl.metadata (8.7 kB)
+#5 2.526 Collecting langchain<2.0.0,>=1.4.5 (from deepagents==0.7.25)
+#5 2.533   Downloading langchain-1.5.2-py3-none-any.whl.metadata (6.1 kB)
+#5 2.549 Requirement already satisfied: langchain-core<2.0.0,>=1.6.10 in /usr/local/lib/python3.12/site-packages (from deepagents==0.7.25) (1.9.1)
+#5 2.582 Collecting langchain-anthropic<2.0.0,>=1.7.6 (from deepagents==0.7.25)
+#5 2.592   Downloading langchain_anthropic-1.9.0-py3-none-any.whl.metadata (5.1 kB)
+#5 2.880 Collecting langchain-google-genai<5.0.0,>=4.4.1 (from deepagents==0.7.25)
+#5 2.889   Downloading langchain_google_genai-4.5.4-py3-none-any.whl.metadata (2.7 kB)
+#5 2.894 Requirement already satisfied: langsmith>=0.14.8 in /usr/local/lib/python3.12/site-packages (from deepagents==0.7.25) (0.16.8)
+#5 2.895 Requirement already satisfied: packaging>=23.2 in /usr/local/lib/python3.12/site-packages (from deepagents==0.7.25) (26.4)
+#5 2.924 Collecting wcmatch>=11.0 (from deepagents==0.7.25)
+#5 2.930   Downloading wcmatch-13.0-py3-none-any.whl.metadata (6.0 kB)
+#5 2.934 Requirement already satisfied: langgraph<1.3.0,>=1.2.12 in /usr/local/lib/python3.12/site-packages (from langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (1.2.25)
+#5 2.934 Requirement already satisfied: pydantic>=2.7.4 in /usr/local/lib/python3.12/site-packages (from langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (2.14.4)
+#5 3.002 Collecting anthropic>=0.120.0 (from langchain-anthropic<2.0.0,>=1.7.6->deepagents==0.7.25)
+#5 3.011   Downloading anthropic-2.17.0-py3-none-any.whl.metadata (3.6 kB)
+#5 3.022 Requirement already satisfied: certifi>=2026.10.19 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (2026.11.20)
+#5 3.023 Requirement already satisfied: httpx>=0.23.0 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (0.29.0)
+#5 3.024 Requirement already satisfied: jsonpatch>=1.33.0 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (1.48)
+#5 3.024 Requirement already satisfied: jsonpointer>=1.9 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (3.12)
+#5 3.025 Requirement already satisfied: langchain-protocol>=0.0.22 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (0.0.22)
+#5 3.026 Requirement already satisfied: pyyaml>=5.3.0 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (6.0.4)
+#5 3.027 Requirement already satisfied: tenacity!=8.4.0,>=8.1.0 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (9.2.1)
+#5 3.027 Requirement already satisfied: typing-extensions>=4.7.0 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (4.16.0)
+#5 3.028 Requirement already satisfied: uuid-utils>=0.12.0 in /usr/local/lib/python3.12/site-packages (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (0.20.0)
+#5 3.049 Collecting filetype>=1.2.0 (from langchain-google-genai<5.0.0,>=4.4.1->deepagents==0.7.25)
+#5 3.059   Downloading filetype-1.2.0-py2.py3-none-any.whl.metadata (6.5 kB)
+#5 3.103 Collecting google-genai>=3.3.0 (from langchain-google-genai<5.0.0,>=4.4.1->deepagents==0.7.25)
+#5 3.114   Downloading google_genai-3.7.0-py3-none-any.whl.metadata (70 kB)
+#5 3.155 Requirement already satisfied: anyio<5,>=3.5.0 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (4.16.0)
+#5 3.157 Requirement already satisfied: distro<2,>=1.7.0 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (1.9.0)
+#5 3.158 Requirement already satisfied: httpx2<3,>=2 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (2.18.0)
+#5 3.159 Requirement already satisfied: orjson>=3.9.14 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (3.13.0)
+#5 3.161 Requirement already satisfied: requests-toolbelt>=1.0.0 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (1.0.0)
+#5 3.162 Requirement already satisfied: requests>=2.0.0 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (2.34.2)
+#5 3.163 Requirement already satisfied: sniffio in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (1.3.1)
+#5 3.164 Requirement already satisfied: websockets>=15.0 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (17.4)
+#5 3.165 Requirement already satisfied: xxhash>=3.0.0 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (4.1.0)
+#5 3.165 Requirement already satisfied: zstandard>=0.23.0 in /usr/local/lib/python3.12/site-packages (from langsmith>=0.14.8->deepagents==0.7.25) (0.26.0)
+#5 3.183 Collecting bracex>=3.2.3 (from wcmatch>=11.0->deepagents==0.7.25)
+#5 3.193   Downloading bracex-3.2.4-py3-none-any.whl.metadata (3.3 kB)
+#5 3.214 Collecting docstring-parser<1,>=0.15 (from anthropic>=0.120.0->langchain-anthropic<2.0.0,>=1.7.6->deepagents==0.7.25)
+#5 3.224   Downloading docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+#5 3.229 Requirement already satisfied: jiter<1,>=0.4.0 in /usr/local/lib/python3.12/site-packages (from anthropic>=0.120.0->langchain-anthropic<2.0.0,>=1.7.6->deepagents==0.7.25) (0.19.0)
+#5 3.230 Requirement already satisfied: opentelemetry-api<2,>=1.1.0 in /usr/local/lib/python3.12/site-packages (from anthropic>=0.120.0->langchain-anthropic<2.0.0,>=1.7.6->deepagents==0.7.25) (1.46.1)
+#5 3.234 Requirement already satisfied: idna>=2.8 in /usr/local/lib/python3.12/site-packages (from anyio<5,>=3.5.0->langsmith>=0.14.8->deepagents==0.7.25) (3.21)
+#5 3.307 Collecting google-auth<3.0.0,>=2.56.0 (from google-auth[requests]<3.0.0,>=2.56.0->google-genai>=3.3.0->langchain-google-genai<5.0.0,>=4.4.1->deepagents==0.7.25)
+#5 3.315   Downloading google_auth-2.63.3-py3-none-any.whl.metadata (6.0 kB)
+#5 3.359 Collecting tenacity!=8.4.0,>=8.1.0 (from langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25)
+#5 3.369   Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+#5 3.383 Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.12/site-packages (from httpx>=0.23.0->langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (1.0.9)
+#5 3.387 Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.12/site-packages (from httpcore==1.*->httpx>=0.23.0->langchain-core<2.0.0,>=1.6.10->deepagents==0.7.25) (0.16.0)
+#5 3.393 Requirement already satisfied: httpcore2==2.18.0 in /usr/local/lib/python3.12/site-packages (from httpx2<3,>=2->langsmith>=0.14.8->deepagents==0.7.25) (2.18.0)
+#5 3.394 Requirement already satisfied: truststore>=0.10 in /usr/local/lib/python3.12/site-packages (from httpx2<3,>=2->langsmith>=0.14.8->deepagents==0.7.25) (0.10.5)
+#5 3.424 Requirement already satisfied: langgraph-checkpoint<5.0.0,>=4.3.0 in /usr/local/lib/python3.12/site-packages (from langgraph<1.3.0,>=1.2.12->langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (4.3.2)
+#5 3.425 Requirement already satisfied: langgraph-prebuilt<1.2.0,>=1.1.3 in /usr/local/lib/python3.12/site-packages (from langgraph<1.3.0,>=1.2.12->langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (1.1.3)
+#5 3.427 Requirement already satisfied: langgraph-sdk<0.5.0,>=0.4.6 in /usr/local/lib/python3.12/site-packages (from langgraph<1.3.0,>=1.2.12->langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (0.4.14)
+#5 3.437 Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.12/site-packages (from pydantic>=2.7.4->langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (0.8.0)
+#5 3.438 Requirement already satisfied: pydantic-core==2.50.5 in /usr/local/lib/python3.12/site-packages (from pydantic>=2.7.4->langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (2.50.5)
+#5 3.439 Requirement already satisfied: typing-inspection>=0.4.4 in /usr/local/lib/python3.12/site-packages (from pydantic>=2.7.4->langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (0.4.5)
+#5 3.449 Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/site-packages (from requests>=2.0.0->langsmith>=0.14.8->deepagents==0.7.25) (3.5.3)
+#5 3.449 Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.12/site-packages (from requests>=2.0.0->langsmith>=0.14.8->deepagents==0.7.25) (2.8.0)
+#5 3.509 Collecting pyasn1-modules>=0.2.1 (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=3.3.0->langchain-google-genai<5.0.0,>=4.4.1->deepagents==0.7.25)
+#5 3.516   Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+#5 3.748 Collecting cryptography>=38.0.3 (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=3.3.0->langchain-google-genai<5.0.0,>=4.4.1->deepagents==0.7.25)
+#5 3.757   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#5 3.797 Requirement already satisfied: ormsgpack>=1.12.0 in /usr/local/lib/python3.12/site-packages (from langgraph-checkpoint<5.0.0,>=4.3.0->langgraph<1.3.0,>=1.2.12->langchain<2.0.0,>=1.4.5->deepagents==0.7.25) (1.13.1)
+#5 3.939 Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=3.3.0->langchain-google-genai<5.0.0,>=4.4.1->deepagents==0.7.25)
+#5 3.949   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#5 4.005 Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=3.3.0->langchain-google-genai<5.0.0,>=4.4.1->deepagents==0.7.25)
+#5 4.012   Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+#5 4.036 Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai>=3.3.0->langchain-google-genai<5.0.0,>=4.4.1->deepagents==0.7.25)
+#5 4.044   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#5 4.066 Downloading deepagents-0.7.25-py3-none-any.whl (357 kB)
+#5 4.091 Downloading langchain-1.5.2-py3-none-any.whl (176 kB)
+#5 4.103 Downloading langchain_anthropic-1.9.0-py3-none-any.whl (75 kB)
+#5 4.113 Downloading langchain_google_genai-4.5.4-py3-none-any.whl (92 kB)
+#5 4.125 Downloading wcmatch-13.0-py3-none-any.whl (57 kB)
+#5 4.136 Downloading anthropic-2.17.0-py3-none-any.whl (2.9 MB)
+#5 4.222    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 36.4 MB/s eta 0:00:00
+#5 4.233 Downloading bracex-3.2.4-py3-none-any.whl (14 kB)
+#5 4.243 Downloading filetype-1.2.0-py2.py3-none-any.whl (19 kB)
+#5 4.254 Downloading google_genai-3.7.0-py3-none-any.whl (1.5 MB)
+#5 4.298    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 35.2 MB/s eta 0:00:00
+#5 4.306 Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+#5 4.315 Downloading docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+#5 4.325 Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+#5 4.345 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#5 4.518    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 27.8 MB/s eta 0:00:00
+#5 4.526 Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+#5 4.546 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#5 4.563 Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+#5 4.576 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#5 4.861 Installing collected packages: filetype, tenacity, pycparser, pyasn1, docstring-parser, bracex, wcmatch, pyasn1-modules, cffi, cryptography, anthropic, google-auth, langchain-anthropic, google-genai, langchain-google-genai, langchain, deepagents
+#5 4.904   Attempting uninstall: tenacity
+#5 4.916     Found existing installation: tenacity 9.2.1
+#5 4.922     Uninstalling tenacity-9.2.1:
+#5 4.944       Successfully uninstalled tenacity-9.2.1
+#5 11.61 Successfully installed anthropic-2.17.0 bracex-3.2.4 cffi-2.1.1 cryptography-51.0.1 deepagents-0.7.25 docstring-parser-0.18.0 filetype-1.2.0 google-auth-2.63.3 google-genai-3.7.0 langchain-1.5.2 langchain-anthropic-1.9.0 langchain-google-genai-4.5.4 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 tenacity-9.1.4 wcmatch-13.0
+#5 11.63 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#5 11.89 
+#5 11.89 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#5 11.89 [notice] To update, run: pip install --upgrade pip
+#5 DONE 12.3s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 2.7s done
+#6 writing image sha256:fe3612c277bae4cadf3f43f4f2deb7817534d780f63ed1de67d534e55a5d7f47 done
+#6 naming to docker.io/library/graphen-studio-dev:agents 0.0s done
+#6 DONE 2.8s
+
+[exit 0]

@@ -37,9 +37,11 @@ class CandidateInput(RequestModel):
 
 class CandidateRef(RequestModel):
     candidate_id: str
+    retry_of: str | None = None
 
 
 class PrepareInput(RequestModel):
+    retry_of: str | None = None
     chunk_size: int = Field(default=1200,ge=200,le=4000)
     overlap: int = Field(default=150,ge=0,le=500)
 

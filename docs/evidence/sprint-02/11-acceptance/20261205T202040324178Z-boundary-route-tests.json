@@ -1,0 +1,24 @@
+{
+  "task": "11-acceptance",
+  "name": "boundary-route-tests",
+  "started_at": "2026-12-05T20:20:40.324178+00:00",
+  "elapsed_seconds": 8.3849,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_delivery_boundaries.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T202040324178Z-boundary-route-tests.log",
+  "terminal_recording": "20261205T202040324178Z-boundary-route-tests.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

@@ -2,7 +2,17 @@
 
 Graphen is a Python GraphRAG SDK on Neo4j for teams building enterprise RAG applications. Your application prepares document chunks; Graphen extracts entities and assertions, stores immutable document versions, retrieves evidence, and compares answers across corpus snapshots.
 
-The graph backbone uses HippoRAG-inspired retrieval with GDS Personalized PageRank. Vector retrieval and the existing Agent modes remain available. Sprint 1 adds **version-aware retrieval** and **Answer Impact Reports**. It does not include a hosted app, notifications, document parsing, access control, or automatic question selection.
+The graph backbone uses HippoRAG-inspired retrieval with GDS Personalized PageRank. Vector retrieval and the existing Agent modes remain available. Sprint 1 adds **version-aware retrieval** and **Answer Impact Reports**. The SDK remains the domain engine; optional Studio adds local document parsing and a browser workflow. Hosted service, enterprise access control, notifications and automatic question selection remain out of scope.
+
+## Local Studio alpha
+
+From this checkout, with Linux Docker Engine and Compose v2:
+
+```bash
+docker compose -f studio.compose.yaml up -d --build
+```
+
+Open **http://127.0.0.1:17300**. Setup → upload/preview/import → activate a version → ask and inspect evidence → compare chosen questions across snapshots → export for SDK use. No new host Python/Node environment required. [Hands-on quickstart](docs/studio-quickstart.md) · [Validation and limits](docs/sprint-02-validation.md) · [Test reports and footage](docs/evidence/sprint-02/README.md).
 
 ## Install and prepare a workspace
 

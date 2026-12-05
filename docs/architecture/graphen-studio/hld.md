@@ -1,5 +1,7 @@
 # Graphen Studio — HLD
 
+**Implementation update — 2026-12-06:** ผู้ใช้อนุญาตให้ Implement ตาม Sprint 2 plan แล้ว สถานะ draft/proposed ด้านล่างเก็บเป็นประวัติรอบออกแบบ ผล runtime/ขอบเขต alpha ปัจจุบันดู [validation](../../sprint-02-validation.md) และ [test evidence](../../evidence/sprint-02/README.md).
+
 Date: 2026-12-05 · Status: Draft · Inspected source: `0286018`.
 
 HLD (High-Level Design) อธิบายส่วนประกอบ หน้าที่ เจ้าของข้อมูล และเส้นทางการทำงานของระบบ รายละเอียด payload อยู่ใน [Contracts](contracts.md); algorithm/module/state อยู่ใน [LLD](lld.md). [Decisions](design-decisions.md) records alternatives and authority.

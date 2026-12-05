@@ -1,0 +1,21 @@
+{
+  "task": "11-acceptance",
+  "name": "compose-browser",
+  "started_at": "2026-12-05T20:16:54.690649+00:00",
+  "elapsed_seconds": 295.224,
+  "exit_code": 1,
+  "command": [
+    "env",
+    "GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1",
+    "/home/kantinan/miniconda3/envs/senior_project_py312/bin/python",
+    "-m",
+    "pytest",
+    "tests/studio/acceptance",
+    "-q",
+    "-s",
+    "--tb=short"
+  ],
+  "log": "20261205T201654690649Z-compose-browser.log",
+  "terminal_recording": "20261205T201654690649Z-compose-browser.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

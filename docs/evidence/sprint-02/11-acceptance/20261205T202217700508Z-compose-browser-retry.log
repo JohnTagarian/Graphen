@@ -1,0 +1,62 @@
+$ env GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1 GRAPHEN_STUDIO_PLUGIN_CACHE_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/acceptance -q -s --tb=short
+Installed package paths: /usr/local/lib/python3.12/site-packages/graphen_sdk/__init__.py
+/usr/local/lib/python3.12/site-packages/graphen_studio/__init__.py
+
+F
+=================================== FAILURES ===================================
+_____________ test_installed_compose_browser_lifecycle_and_restart _____________
+tests/studio/acceptance/test_compose_lifecycle.py:44: in test_installed_compose_browser_lifecycle_and_restart
+    browser(lab, 'lifecycle')
+tests/studio/acceptance/test_compose_lifecycle.py:22: in browser
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: 
+E     > graphen-studio-ui@0.1.0 test:e2e
+E     > playwright test
+E     
+E     
+E     Running 1 test using 1 worker
+E     
+E     Closing trace and video
+E       ✘  1 tests/e2e/studio.spec.ts:8:1 › installed local Studio lifecycle and retained results (1.3m)
+E     
+E     
+E       1) tests/e2e/studio.spec.ts:8:1 › installed local Studio lifecycle and retained results ──────────
+E     
+E         Error: expect(locator).toBeVisible() failed
+E     
+E         Locator: locator('header .badge').filter({ hasText: 'ready' })
+E         Expected: visible
+E         Timeout: 60000ms
+E         Error: element(s) not found
+E     
+E         Call log:
+E           - Expect "toBeVisible" locator('header .badge').filter({ hasText: 'ready' }) with timeout 60000ms
+E           - waiting for locator('header .badge').filter({ hasText: 'ready' })
+E     
+E     
+E           35 |    await page.getByRole('button',{name:'Setup',exact:true}).click();await page.getByLabel('Model ID',{exact:true}).fill('test/model');await page.getByLabel('API key',{exact:true}).fill('fixture-not-real-key');await page.getByLabel('Embedding model',{exact:true}).fill('test/model');await page.getByLabel('Revision',{exact:true}).fill('fixed');await page.getByLabel('Dimension',{exact:true}).fill('2');await page.getByRole('button',{name:'Save candidate'}).click();await expect(page.getByText('Candidate saved',{exact:true})).toBeVisible();await page.getByLabel('Allow a small provider request (may incur cost)').check();await page.getByRole('button',{name:'Test provider',exact:true}).click();await expect(page.getByText('Provider test passed for this candidate.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Initialize workspace',exact:true}).click();await expect(page.locator('header .badge').filter({hasText:'ready'})).toBeVisible({timeout:60000});await shot('01-fresh-setup');
+E           36 |    await importVersion('v1','Annual leave entitlement is 10 days.',true);await activate('v1');await shot('02-pdf-v1-current');
+E         > 37 |    const run=await query();const savedRun=await read('/queries/'+run);expect(savedRun.result.chunks[0].text).toContain('10 days');const before=savedRun.snapshot_id;
+E              |                                                                                                                                                                     ^
+E           38 |    await page.getByRole('button',{name:'leave · v1 · input 0',exact:true}).click();await expect(page.getByText(/leave-v1.pdf · Page 1/)).toBeVisible();await shot('03-graph-answer-verified-pdf');
+E           39 |    await page.getByRole('button',{name:'Add this question to an Impact draft',exact:true}).click();await page.getByLabel('Question set ID',{exact:true}).fill('leave-checks');await page.getByLabel('Question set name',{exact:true}).fill('Annual leave policy');await submit('/question-sets',page.getByRole('button',{name:'Create question set',exact:true}));await expect(page.getByText(/Editing loaded revision 1/)).toBeVisible();await shot('04-manual-question-registration');
+E           40 |    await importVersion('v2','Annual leave entitlement is 15 days.');expect((await read('/documents')).items[0].current_version).toBe('v1');await shot('05-v2-ready-keeps-v1');await activate('v2');
+E             at /app/studio/frontend/tests/e2e/studio.spec.ts:37:944
+E     
+E         Error Context: ../../docs/evidence/sprint-02/11-acceptance/browser/lifecycle/studio-installed-local-Studio-lifecycle-and-retained-results/error-context.md
+E     
+E       1 failed
+E         tests/e2e/studio.spec.ts:8:1 › installed local Studio lifecycle and retained results ───────────
+E     npm notice
+E     npm notice New major version of npm available! 11.21.3 -> 12.2.3
+E     npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+E     npm notice To update run: npm install -g npm@12.2.3
+E     npm notice
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['docker', 'run', '--rm', '--network', 'host', '-v', '/home/kantinan/.codex/worktrees/graphen-sp...g: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n').returncode
+=========================== short test summary info ============================
+FAILED tests/studio/acceptance/test_compose_lifecycle.py::test_installed_compose_browser_lifecycle_and_restart
+1 failed in 124.82s (0:02:04)
+
+[exit 1]

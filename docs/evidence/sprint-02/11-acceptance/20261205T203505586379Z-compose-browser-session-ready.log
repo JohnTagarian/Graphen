@@ -1,0 +1,45 @@
+$ env GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1 GRAPHEN_STUDIO_PLUGIN_CACHE_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/acceptance -q -s --tb=short
+E
+==================================== ERRORS ====================================
+____ ERROR at setup of test_installed_compose_browser_lifecycle_and_restart ____
+tests/studio/acceptance/conftest.py:75: in compose_lab
+    ready()
+tests/studio/acceptance/conftest.py:71: in ready
+    raise AssertionError('Studio did not become ready: ' + run('logs', '--tail', '30', check=False).stdout)
+E   AssertionError: Studio did not become ready: studio-1  | INFO:     Started server process [1]
+E   studio-1  | INFO:     Waiting for application startup.
+E   studio-1  | INFO:     Application startup complete.
+E   studio-1  | INFO:     Uvicorn running on http://0.0.0.0:17300 (Press CTRL+C to quit)
+E   neo4j-1   | Warning: Some files inside "/plugins" are not writable from inside container. Changing folder owner to neo4j.
+E   neo4j-1   | Missing required parameter: '<password>'
+E   neo4j-1   | 
+E   neo4j-1   | 
+E   neo4j-1   | USAGE
+E   neo4j-1   | 
+E   neo4j-1   | neo4j-admin dbms set-initial-password [-h] [--expand-commands] [--verbose] [--require-password-change[=true|false]]
+E   neo4j-1   |                                       [--additional-config=<file>] <password>
+E   neo4j-1   | 
+E   neo4j-1   | DESCRIPTION
+E   neo4j-1   | 
+E   neo4j-1   | Sets the initial password of the initial admin user ('neo4j'). And removes the requirement to change password on first
+E   neo4j-1   | login. IMPORTANT: this change will only take effect if performed before the database is started for the first time.
+E   neo4j-1   | 
+E   neo4j-1   | PARAMETERS
+E   neo4j-1   | 
+E   neo4j-1   |       <password>
+E   neo4j-1   | 
+E   neo4j-1   | OPTIONS
+E   neo4j-1   | 
+E   neo4j-1   |       --additional-config=<file>
+E   neo4j-1   |                           Configuration file with additional configuration.
+E   neo4j-1   |       --expand-commands   Allow command expansion in config value evaluation.
+E   neo4j-1   |   -h, --help              Show this help message and exit.
+E   neo4j-1   |       --require-password-change[=true|false]
+E   neo4j-1   |                           Require the user to change their password on first login.
+E   neo4j-1   |                             Default: false
+E   neo4j-1   |       --verbose           Enable verbose output.
+=========================== short test summary info ============================
+ERROR tests/studio/acceptance/test_compose_lifecycle.py::test_installed_compose_browser_lifecycle_and_restart
+1 error in 191.16s (0:03:11)
+
+[exit 1]

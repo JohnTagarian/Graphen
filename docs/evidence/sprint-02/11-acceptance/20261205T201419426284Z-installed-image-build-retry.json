@@ -1,0 +1,19 @@
+{
+  "task": "11-acceptance",
+  "name": "installed-image-build-retry",
+  "started_at": "2026-12-05T20:14:19.426284+00:00",
+  "elapsed_seconds": 63.4343,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "build",
+    "-f",
+    "deployment/studio/Dockerfile",
+    "-t",
+    "graphen-studio:local",
+    "."
+  ],
+  "log": "20261205T201419426284Z-installed-image-build-retry.log",
+  "terminal_recording": "20261205T201419426284Z-installed-image-build-retry.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

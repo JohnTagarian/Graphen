@@ -1,0 +1,24 @@
+{
+  "task": "11-acceptance",
+  "name": "offline-suite",
+  "started_at": "2026-12-05T20:17:14.839720+00:00",
+  "elapsed_seconds": 65.3913,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T201714839720Z-offline-suite.log",
+  "terminal_recording": "20261205T201714839720Z-offline-suite.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

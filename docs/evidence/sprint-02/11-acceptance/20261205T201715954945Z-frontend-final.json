@@ -1,0 +1,23 @@
+{
+  "task": "11-acceptance",
+  "name": "frontend-final",
+  "started_at": "2026-12-05T20:17:15.954945+00:00",
+  "elapsed_seconds": 14.5077,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "sh",
+    "-c",
+    "npm run test:unit -- --run && npm run build"
+  ],
+  "log": "20261205T201715954945Z-frontend-final.log",
+  "terminal_recording": "20261205T201715954945Z-frontend-final.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

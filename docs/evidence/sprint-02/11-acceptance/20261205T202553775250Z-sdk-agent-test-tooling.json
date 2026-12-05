@@ -1,0 +1,19 @@
+{
+  "task": "11-acceptance",
+  "name": "sdk-agent-test-tooling",
+  "started_at": "2026-12-05T20:25:53.775250+00:00",
+  "elapsed_seconds": 16.4234,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "build",
+    "-f",
+    ".scratch/deepagents.Dockerfile",
+    "-t",
+    "graphen-studio-dev:agents",
+    "."
+  ],
+  "log": "20261205T202553775250Z-sdk-agent-test-tooling.log",
+  "terminal_recording": "20261205T202553775250Z-sdk-agent-test-tooling.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

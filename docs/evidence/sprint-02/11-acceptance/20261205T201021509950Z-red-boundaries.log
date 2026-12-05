@@ -1,0 +1,35 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_delivery_boundaries.py -q --tb=short
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________ test_completed_bootstrap_with_missing_metadata_fails_closed __________
+tests/studio/test_delivery_boundaries.py:12: in test_completed_bootstrap_with_missing_metadata_fails_closed
+    with pytest.raises(StudioError):bootstrap(tmp_path)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StudioError
+_________ test_missing_identity_over_populated_neo4j_data_fails_closed _________
+tests/studio/test_delivery_boundaries.py:16: in test_missing_identity_over_populated_neo4j_data_fails_closed
+    from graphen_studio.bootstrap import guard_existing_database
+E   ImportError: cannot import name 'guard_existing_database' from 'graphen_studio.bootstrap' (/app/src/graphen_studio/bootstrap.py)
+_______________ test_direct_host_entrypoint_defaults_to_loopback _______________
+tests/studio/test_delivery_boundaries.py:27: in test_direct_host_entrypoint_defaults_to_loopback
+    assert observed['host']=='127.0.0.1'
+E   AssertionError: assert '0.0.0.0' == '127.0.0.1'
+E     
+E     - 127.0.0.1
+E     + 0.0.0.0
+______________ test_setup_and_prepare_accept_explicit_retry_links ______________
+tests/studio/test_delivery_boundaries.py:32: in test_setup_and_prepare_accept_explicit_retry_links
+    assert CandidateRef(candidate_id='candidate',retry_of='previous-job').retry_of=='previous-job'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for CandidateRef
+E   retry_of
+E     Extra inputs are not permitted [type=extra_forbidden, input_value='previous-job', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+=========================== short test summary info ============================
+FAILED tests/studio/test_delivery_boundaries.py::test_completed_bootstrap_with_missing_metadata_fails_closed
+FAILED tests/studio/test_delivery_boundaries.py::test_missing_identity_over_populated_neo4j_data_fails_closed
+FAILED tests/studio/test_delivery_boundaries.py::test_direct_host_entrypoint_defaults_to_loopback
+FAILED tests/studio/test_delivery_boundaries.py::test_setup_and_prepare_accept_explicit_retry_links
+4 failed in 1.70s
+
+[exit 1]

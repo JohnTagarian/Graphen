@@ -1,0 +1,43 @@
+$ env GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1 /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/acceptance -q -s --tb=short
+Installed package paths: /usr/local/lib/python3.12/site-packages/graphen_sdk/__init__.py
+/usr/local/lib/python3.12/site-packages/graphen_studio/__init__.py
+
+F
+=================================== FAILURES ===================================
+_____________ test_installed_compose_browser_lifecycle_and_restart _____________
+tests/studio/acceptance/test_compose_lifecycle.py:43: in test_installed_compose_browser_lifecycle_and_restart
+    lab['ready']()
+tests/studio/acceptance/test_compose_lifecycle.py:21: in browser
+    result = subprocess.run(command, text=True, capture_output=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: 
+E     > graphen-studio-ui@0.1.0 test:e2e
+E     > playwright test
+E     
+E     
+E     Running 1 test using 1 worker
+E     
+E       ✘  1 tests/e2e/studio.spec.ts:8:1 › installed local Studio lifecycle and retained results (3.0m)
+E     
+E     
+E       1) tests/e2e/studio.spec.ts:8:1 › installed local Studio lifecycle and retained results ──────────
+E     
+E         Test timeout of 180000ms exceeded.
+E     
+E         Error Context: ../../docs/evidence/sprint-02/11-acceptance/browser/lifecycle/studio-installed-local-Studio-lifecycle-and-retained-results/error-context.md
+E     
+E       1 failed
+E         tests/e2e/studio.spec.ts:8:1 › installed local Studio lifecycle and retained results ───────────
+E     npm notice
+E     npm notice New major version of npm available! 11.21.3 -> 12.2.3
+E     npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+E     npm notice To update run: npm install -g npm@12.2.3
+E     npm notice
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['docker', 'run', '--rm', '--network', 'host', '-v', '/home/kantinan/.codex/worktrees/graphen-sp...g: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n').returncode
+=========================== short test summary info ============================
+FAILED tests/studio/acceptance/test_compose_lifecycle.py::test_installed_compose_browser_lifecycle_and_restart
+1 failed in 292.22s (0:04:52)
+
+[exit 1]

@@ -1,0 +1,8 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796501834, "title": "11-acceptance: offline-suite", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests -q --tb=short\r\n"]
+[6.4215, "o", "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 28%]\r\n"]
+[50.6381, "o", "ss...................................................................... [ 56%]\r\n"]
+[63.3009, "o", "........................................................................ [ 85%]\r\n"]
+[63.7704, "o", "......................................                                   [100%]\r\n"]
+[63.7706, "o", "180 passed, 75 skipped in 60.68s (0:01:00)\r\n"]
+[65.3858, "o", "\r\n[exit 0]\r\n"]

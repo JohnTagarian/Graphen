@@ -1,0 +1,75 @@
+$ env GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1 GRAPHEN_STUDIO_PLUGIN_CACHE_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/acceptance -q -s --tb=short
+Installed package paths: /usr/local/lib/python3.12/site-packages/graphen_sdk/__init__.py
+/usr/local/lib/python3.12/site-packages/graphen_studio/__init__.py
+
+F
+=================================== FAILURES ===================================
+_____________ test_installed_compose_browser_lifecycle_and_restart _____________
+tests/studio/acceptance/test_compose_lifecycle.py:44: in test_installed_compose_browser_lifecycle_and_restart
+    browser(lab, 'lifecycle')
+tests/studio/acceptance/test_compose_lifecycle.py:22: in browser
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: 
+E     > graphen-studio-ui@0.1.0 test:e2e
+E     > playwright test
+E     
+E     
+E     Running 1 test using 1 worker
+E     
+E     Checkpoint: 01-fresh-setup
+E     Checkpoint: 02-pdf-v1-current
+E     Checkpoint: 03-graph-answer-verified-pdf
+E     Checkpoint: 04-manual-question-registration
+E     Checkpoint: 05-v2-ready-keeps-v1
+E     Runner retains trace and video for lifecycle
+E       ✘  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (3.1m)
+E     
+E     
+E       1) tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results ──────────
+E     
+E         Test timeout of 180000ms exceeded.
+E     
+E         Error: locator.fill: Test timeout of 180000ms exceeded.
+E         Call log:
+E           - waiting for getByLabel('Question', { exact: true })
+E     
+E     
+E           24 |  }
+E           25 |  async function activate(v:string){await page.getByRole('button',{name:'Activate '+v,exact:true}).click();await submit('/activations',page.getByRole('button',{name:'Confirm activation',exact:true}))}
+E         > 26 |  async function query(snapshot='',tool='graph',answer=true){await page.getByRole('button',{name:'Playground',exact:true}).click();await page.getByLabel('Question',{exact:true}).fill('How many days of annual leave?');await page.getByLabel('Query snapshot').selectOption(snapshot);await page.getByLabel('Retrieval').selectOption(tool);await page.getByLabel('Output').selectOption(answer?'answer':'chunks');if(answer)await page.getByLabel('Allow answer generation (may incur cost)').check();const job=await submit('/queries',page.getByRole('button',{name:'Run query',exact:true}));const id=(await read('/jobs/'+job)).result_ref.id;await expect.poll(()=>new URL(page.url()).searchParams.get('run')).toBe(id);await expect(page.getByRole('heading',{name:'Saved execution',exact:true})).toBeVisible();return id}
+E              |                                                                                                                                                                                  ^
+E           27 |  try{
+E           28 |   await page.goto(origin);
+E           29 |   if(phase?.startsWith('restore')){
+E             at query (/app/studio/frontend/tests/e2e/studio.spec.ts:26:178)
+E             at /app/studio/frontend/tests/e2e/studio.spec.ts:42:21
+E     
+E         attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+E         ../../docs/evidence/sprint-02/11-acceptance/browser/lifecycle/studio-installed-local-Studio-lifecycle-and-retained-results/video.webm
+E         ────────────────────────────────────────────────────────────────────────────────────────────────
+E     
+E         Error Context: ../../docs/evidence/sprint-02/11-acceptance/browser/lifecycle/studio-installed-local-Studio-lifecycle-and-retained-results/error-context.md
+E     
+E         attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+E         ../../docs/evidence/sprint-02/11-acceptance/browser/lifecycle/studio-installed-local-Studio-lifecycle-and-retained-results/trace.zip
+E         Usage:
+E     
+E             npx playwright show-trace ../../docs/evidence/sprint-02/11-acceptance/browser/lifecycle/studio-installed-local-Studio-lifecycle-and-retained-results/trace.zip
+E     
+E         ────────────────────────────────────────────────────────────────────────────────────────────────
+E     
+E       1 failed
+E         tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results ───────────
+E     npm notice
+E     npm notice New major version of npm available! 11.21.3 -> 12.2.3
+E     npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+E     npm notice To update run: npm install -g npm@12.2.3
+E     npm notice
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['docker', 'run', '--rm', '--network', 'host', '-v', '/home/kantinan/.codex/worktrees/graphen-sp...g: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n').returncode
+=========================== short test summary info ============================
+FAILED tests/studio/acceptance/test_compose_lifecycle.py::test_installed_compose_browser_lifecycle_and_restart
+1 failed in 261.27s (0:04:21)
+
+[exit 1]

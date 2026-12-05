@@ -1,5 +1,7 @@
 # Graphen Studio — Review and handoff
 
+**Implementation update — 2026-12-06:** ผู้ใช้อนุญาตให้ Implement ตาม Sprint 2 plan แล้ว สถานะ draft/proposed ด้านล่างเก็บเป็นประวัติรอบออกแบบ ผล runtime/ขอบเขต alpha ปัจจุบันดู [validation](../../sprint-02-validation.md) และ [test evidence](../../evidence/sprint-02/README.md).
+
 Date: 2026-12-05 · Status: Reviewed technical draft, awaiting user design approval · Source: `0286018`.
 
 This is architecture review, not implementation/runtime validation. Only documentation changed; existing untracked `docs/sprint-01-human-review-draft.md` remains outside this work. No dependencies installed, services started, product code changed, tests/benchmarks run, KB edited, or Linear written by this design work.

@@ -22,7 +22,7 @@ def settings(request:Request):
 
 
 def enqueue(request,body,key,kind):
-    return JobService(request.app.state.store).enqueue(kind,body.model_dump(),body.candidate_id,key)
+    return JobService(request.app.state.store).enqueue(kind,body.model_dump(exclude={'retry_of'}),body.candidate_id,key,body.retry_of)
 
 
 @router.post('/provider-tests',status_code=202)

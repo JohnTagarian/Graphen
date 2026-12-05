@@ -1,5 +1,7 @@
 # Graphen Studio — LLD
 
+**Implementation update — 2026-12-06:** ผู้ใช้อนุญาตให้ Implement ตาม Sprint 2 plan แล้ว สถานะ draft/proposed ด้านล่างเก็บเป็นประวัติรอบออกแบบ ผล runtime/ขอบเขต alpha ปัจจุบันดู [validation](../../sprint-02-validation.md) และ [test evidence](../../evidence/sprint-02/README.md).
+
 Date: 2026-12-05 · Status: Draft · Inspected SDK source: `0286018`.
 
 LLD (Low-Level Design) กำหนด module, interface, state, algorithm และการรับมือข้อผิดพลาดภายในส่วนประกอบ [Contracts](contracts.md) owns observable boundary behavior; [HLD](hld.md) owns deployment/data ownership. Code shapes below are design pseudocode, not source implementation.

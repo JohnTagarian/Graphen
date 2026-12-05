@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796501594, "title": "11-acceptance: green-boundaries", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_delivery_boundaries.py tests/studio/test_bootstrap.py -q --tb=short\r\n"]
+[4.3063, "o", ".......                                                                  [100%]\r\n"]
+[4.3064, "o", "7 passed in 1.67s\r\n"]
+[4.9436, "o", "\r\n[exit 0]\r\n"]

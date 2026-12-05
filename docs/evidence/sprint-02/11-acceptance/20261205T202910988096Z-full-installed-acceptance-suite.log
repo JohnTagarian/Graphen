@@ -1,0 +1,84 @@
+$ docker run --rm --network host -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen -v /usr/bin/docker:/usr/bin/docker:ro -v /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins:ro -v /var/run/docker.sock:/var/run/docker.sock -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -e GRAPHEN_COMPOSE_REPO=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen -e GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1 -e GRAPHEN_STUDIO_PLUGIN_CACHE_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test graphen-studio-dev:sprint02 python -m pytest tests --run-neo4j -q -rs --tb=short
+........................................................................ [ 27%]
+.F...................................................................... [ 55%]
+........................................................................ [ 82%]
+.............................................                            [100%]
+=================================== FAILURES ===================================
+_____________ test_installed_compose_browser_lifecycle_and_restart _____________
+tests/studio/acceptance/test_compose_lifecycle.py:48: in test_installed_compose_browser_lifecycle_and_restart
+    browser(lab, 'restore')
+tests/studio/acceptance/test_compose_lifecycle.py:22: in browser
+    assert result.returncode == 0, result.stdout + result.stderr
+E   AssertionError: 
+E     > graphen-studio-ui@0.1.0 test:e2e
+E     > playwright test
+E     
+E     
+E     Running 1 test using 1 worker
+E     
+E     Runner retains trace and video for restore
+E       ✘  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (1.5s)
+E     
+E     
+E       1) tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results ──────────
+E     
+E         Error: page.evaluate: Error: GET /api/v1/status 401
+E             at eval (eval at evaluate (:370:30), <anonymous>:5:29)
+E             at async <anonymous>:381:23
+E             at eval (eval at evaluate (:370:30), <anonymous>:5:29)
+E             at async <anonymous>:381:23
+E             at read (/app/studio/frontend/tests/e2e/studio.spec.ts:13:38)
+E             at /app/studio/frontend/tests/e2e/studio.spec.ts:31:38
+E             at /app/studio/frontend/tests/e2e/studio.spec.ts:31:4
+E     
+E         attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+E         ../../docs/evidence/sprint-02/11-acceptance/browser/restore/studio-installed-local-Studio-lifecycle-and-retained-results/video.webm
+E         ────────────────────────────────────────────────────────────────────────────────────────────────
+E     
+E         Error Context: ../../docs/evidence/sprint-02/11-acceptance/browser/restore/studio-installed-local-Studio-lifecycle-and-retained-results/error-context.md
+E     
+E         attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+E         ../../docs/evidence/sprint-02/11-acceptance/browser/restore/studio-installed-local-Studio-lifecycle-and-retained-results/trace.zip
+E         Usage:
+E     
+E             npx playwright show-trace ../../docs/evidence/sprint-02/11-acceptance/browser/restore/studio-installed-local-Studio-lifecycle-and-retained-results/trace.zip
+E     
+E         ────────────────────────────────────────────────────────────────────────────────────────────────
+E     
+E       1 failed
+E         tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results ───────────
+E     npm notice
+E     npm notice New major version of npm available! 11.21.3 -> 12.2.3
+E     npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+E     npm notice To update run: npm install -g npm@12.2.3
+E     npm notice
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['docker', 'run', '--rm', '--network', 'host', '-v', '/home/kantinan/.codex/worktrees/graphen-sp...g: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n').returncode
+----------------------------- Captured stdout call -----------------------------
+Installed package paths: /usr/local/lib/python3.12/site-packages/graphen_sdk/__init__.py
+/usr/local/lib/python3.12/site-packages/graphen_studio/__init__.py
+
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 01-fresh-setup
+Checkpoint: 02-pdf-v1-current
+Checkpoint: 03-graph-answer-verified-pdf
+Checkpoint: 04-manual-question-registration
+Checkpoint: 05-v2-ready-keeps-v1
+Checkpoint: 06-historical-query-after-v2
+Checkpoint: 07-impact-10-to-15-days
+PASS lifecycle: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for lifecycle
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (1.2m)
+
+  1 passed (1.3m)
+
+1 failed, 260 passed in 357.25s (0:05:57)
+
+[exit 1]

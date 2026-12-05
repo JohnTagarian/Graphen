@@ -1,0 +1,29 @@
+{
+  "task": "11-acceptance",
+  "name": "full-neo4j-suite",
+  "started_at": "2026-12-05T20:21:33.508809+00:00",
+  "elapsed_seconds": 229.9407,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T202133508809Z-full-neo4j-suite.log",
+  "terminal_recording": "20261205T202133508809Z-full-neo4j-suite.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

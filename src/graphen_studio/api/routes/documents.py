@@ -31,7 +31,7 @@ async def upload(request:Request):
 def prepare(request:Request,upload_id:str,body:PrepareInput,idempotency_key:str=Header(default='')):
     service=DocumentService(request.app.state.store)
     service.get_upload(upload_id)
-    return JobService(service.store).enqueue('prepare',{'upload_id':upload_id,**body.model_dump()},None,idempotency_key)
+    return JobService(service.store).enqueue('prepare',{'upload_id':upload_id,**body.model_dump(exclude={'retry_of'})},None,idempotency_key,body.retry_of)
 
 
 @router.get('/preparations/{manifest_id}')

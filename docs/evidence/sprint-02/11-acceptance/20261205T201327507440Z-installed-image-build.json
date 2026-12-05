@@ -1,0 +1,19 @@
+{
+  "task": "11-acceptance",
+  "name": "installed-image-build",
+  "started_at": "2026-12-05T20:13:27.507440+00:00",
+  "elapsed_seconds": 39.9034,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "build",
+    "-f",
+    "deployment/studio/Dockerfile",
+    "-t",
+    "graphen-studio:local",
+    "."
+  ],
+  "log": "20261205T201327507440Z-installed-image-build.log",
+  "terminal_recording": "20261205T201327507440Z-installed-image-build.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

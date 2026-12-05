@@ -1,0 +1,24 @@
+{
+  "task": "11-acceptance",
+  "name": "red-boundaries",
+  "started_at": "2026-12-05T20:10:21.509950+00:00",
+  "elapsed_seconds": 5.5051,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_delivery_boundaries.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T201021509950Z-red-boundaries.log",
+  "terminal_recording": "20261205T201021509950Z-red-boundaries.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

@@ -1,0 +1,25 @@
+{
+  "task": "11-acceptance",
+  "name": "green-boundaries",
+  "started_at": "2026-12-05T20:13:14.339347+00:00",
+  "elapsed_seconds": 4.9439,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_delivery_boundaries.py",
+    "tests/studio/test_bootstrap.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T201314339347Z-green-boundaries.log",
+  "terminal_recording": "20261205T201314339347Z-green-boundaries.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

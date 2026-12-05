@@ -1,0 +1,59 @@
+$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests --run-neo4j -q --tb=short
+...........................................................FFFF...FFF... [ 28%]
+.s...................................................................... [ 56%]
+........................................................................ [ 84%]
+.......................................                                  [100%]
+=================================== FAILURES ===================================
+_________ test_agent_attempts_share_one_snapshot[task_specific-vector] _________
+tests/integration/test_versioned_query.py:37: in test_agent_attempts_share_one_snapshot
+    from graphen_sdk.agents import graph, deepagent
+src/graphen_sdk/agents/deepagent.py:8: in <module>
+    from deepagents import create_deep_agent
+E   ModuleNotFoundError: No module named 'deepagents'
+_________ test_agent_attempts_share_one_snapshot[task_specific-graph] __________
+tests/integration/test_versioned_query.py:37: in test_agent_attempts_share_one_snapshot
+    from graphen_sdk.agents import graph, deepagent
+src/graphen_sdk/agents/deepagent.py:8: in <module>
+    from deepagents import create_deep_agent
+E   ModuleNotFoundError: No module named 'deepagents'
+___________ test_agent_attempts_share_one_snapshot[deepagent-vector] ___________
+tests/integration/test_versioned_query.py:37: in test_agent_attempts_share_one_snapshot
+    from graphen_sdk.agents import graph, deepagent
+src/graphen_sdk/agents/deepagent.py:8: in <module>
+    from deepagents import create_deep_agent
+E   ModuleNotFoundError: No module named 'deepagents'
+___________ test_agent_attempts_share_one_snapshot[deepagent-graph] ____________
+tests/integration/test_versioned_query.py:37: in test_agent_attempts_share_one_snapshot
+    from graphen_sdk.agents import graph, deepagent
+src/graphen_sdk/agents/deepagent.py:8: in <module>
+    from deepagents import create_deep_agent
+E   ModuleNotFoundError: No module named 'deepagents'
+_______________ test_public_query_preserves_workspace_busy[none] _______________
+tests/integration/test_versioned_query.py:103: in test_public_query_preserves_workspace_busy
+    from graphen_sdk.agents import graph, deepagent
+src/graphen_sdk/agents/deepagent.py:8: in <module>
+    from deepagents import create_deep_agent
+E   ModuleNotFoundError: No module named 'deepagents'
+__________ test_public_query_preserves_workspace_busy[task_specific] ___________
+tests/integration/test_versioned_query.py:103: in test_public_query_preserves_workspace_busy
+    from graphen_sdk.agents import graph, deepagent
+src/graphen_sdk/agents/deepagent.py:8: in <module>
+    from deepagents import create_deep_agent
+E   ModuleNotFoundError: No module named 'deepagents'
+____________ test_public_query_preserves_workspace_busy[deepagent] _____________
+tests/integration/test_versioned_query.py:103: in test_public_query_preserves_workspace_busy
+    from graphen_sdk.agents import graph, deepagent
+src/graphen_sdk/agents/deepagent.py:8: in <module>
+    from deepagents import create_deep_agent
+E   ModuleNotFoundError: No module named 'deepagents'
+=========================== short test summary info ============================
+FAILED tests/integration/test_versioned_query.py::test_agent_attempts_share_one_snapshot[task_specific-vector]
+FAILED tests/integration/test_versioned_query.py::test_agent_attempts_share_one_snapshot[task_specific-graph]
+FAILED tests/integration/test_versioned_query.py::test_agent_attempts_share_one_snapshot[deepagent-vector]
+FAILED tests/integration/test_versioned_query.py::test_agent_attempts_share_one_snapshot[deepagent-graph]
+FAILED tests/integration/test_versioned_query.py::test_public_query_preserves_workspace_busy[none]
+FAILED tests/integration/test_versioned_query.py::test_public_query_preserves_workspace_busy[task_specific]
+FAILED tests/integration/test_versioned_query.py::test_public_query_preserves_workspace_busy[deepagent]
+7 failed, 247 passed, 2 skipped in 223.97s (0:03:43)
+
+[exit 1]

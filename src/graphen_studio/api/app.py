@@ -75,7 +75,7 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
 def main():
     import uvicorn
     app=create_app(Path(os.environ.get('GRAPHEN_STUDIO_ROOT','/data')))
-    uvicorn.run(app,host='0.0.0.0',port=17300,proxy_headers=False,access_log=False)
+    uvicorn.run(app,host=os.environ.get('GRAPHEN_STUDIO_BIND_HOST','127.0.0.1'),port=17300,proxy_headers=False,access_log=False)
 
 
 if __name__=='__main__': main()

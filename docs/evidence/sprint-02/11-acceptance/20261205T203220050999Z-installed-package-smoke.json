@@ -1,0 +1,19 @@
+{
+  "task": "11-acceptance",
+  "name": "installed-package-smoke",
+  "started_at": "2026-12-05T20:32:20.050999+00:00",
+  "elapsed_seconds": 12.7338,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "graphen-studio:local",
+    "sh",
+    "-c",
+    "pip check && graphen --help && python -c \"from pathlib import Path; import graphen_sdk,graphen_studio; from importlib.resources import files; web=files(\\\"graphen_studio\\\").joinpath(\\\"web\\\"); assert web.joinpath(\\\"index.html\\\").is_file(); assert list(Path(str(web)).glob(\\\"assets/*.js\\\")); assert \\\"site-packages\\\" in graphen_sdk.__file__; print(\\\"PASS installed SDK/Studio, bundled index/assets and CLI\\\")\""
+  ],
+  "log": "20261205T203220050999Z-installed-package-smoke.log",
+  "terminal_recording": "20261205T203220050999Z-installed-package-smoke.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

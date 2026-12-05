@@ -1,0 +1,22 @@
+{
+  "task": "11-acceptance",
+  "name": "compose-browser-retry",
+  "started_at": "2026-12-05T20:22:17.700508+00:00",
+  "elapsed_seconds": 128.6259,
+  "exit_code": 1,
+  "command": [
+    "env",
+    "GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1",
+    "GRAPHEN_STUDIO_PLUGIN_CACHE_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test",
+    "/home/kantinan/miniconda3/envs/senior_project_py312/bin/python",
+    "-m",
+    "pytest",
+    "tests/studio/acceptance",
+    "-q",
+    "-s",
+    "--tb=short"
+  ],
+  "log": "20261205T202217700508Z-compose-browser-retry.log",
+  "terminal_recording": "20261205T202217700508Z-compose-browser-retry.cast",
+  "commit": "49c071c44e4b130750b7deea7ca011204f4dce48"
+}

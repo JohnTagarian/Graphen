@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796500734, "title": "10-sdk-handoff: green-unit", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_developer_export.py -q --tb=short\r\n"]
+[5.7505, "o", "..                                                                       [100%]\r\n"]
+[5.7506, "o", "2 passed in 3.70s\r\n"]
+[6.6025, "o", "\r\n[exit 0]\r\n"]

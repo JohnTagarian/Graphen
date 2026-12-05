@@ -1,0 +1,26 @@
+{
+  "task": "10-sdk-handoff",
+  "name": "browser-matching-filename",
+  "started_at": "2026-12-05T20:07:45.935998+00:00",
+  "elapsed_seconds": 4.698,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "node",
+    "tests/e2e/developer.mjs"
+  ],
+  "log": "20261205T200745935998Z-browser-matching-filename.log",
+  "terminal_recording": "20261205T200745935998Z-browser-matching-filename.cast",
+  "commit": "8a7bfb6f086295a2a1e1ece6277c6685e7a3cf16"
+}

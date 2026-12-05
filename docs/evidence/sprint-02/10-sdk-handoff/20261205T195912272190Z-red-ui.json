@@ -1,0 +1,26 @@
+{
+  "task": "10-sdk-handoff",
+  "name": "red-ui",
+  "started_at": "2026-12-05T19:59:12.272190+00:00",
+  "elapsed_seconds": 3.9625,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/features/developer/index.test.tsx"
+  ],
+  "log": "20261205T195912272190Z-red-ui.log",
+  "terminal_recording": "20261205T195912272190Z-red-ui.cast",
+  "commit": "8a7bfb6f086295a2a1e1ece6277c6685e7a3cf16"
+}

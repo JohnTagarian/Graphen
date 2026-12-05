@@ -1,0 +1,20 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_developer_export.py -q --tb=short
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_config_bundle_is_nonsecret_host_scoped_and_pinned ____________
+tests/studio/test_developer_export.py:24: in test_config_bundle_is_nonsecret_host_scoped_and_pinned
+    assert raw['secrets_file']=='graphen.env' and '/data' not in combined
+E   AssertionError: assert ('.env' == 'graphen.env'
+E     
+E     - graphen.env
+E     + .env)
+______________ test_explicit_secret_requires_same_origin_and_csrf ______________
+tests/studio/test_developer_export.py:41: in test_explicit_secret_requires_same_origin_and_csrf
+    assert 'graphen.env' in response.headers['content-disposition']
+E   assert 'graphen.env' in 'attachment; filename=".env"'
+=========================== short test summary info ============================
+FAILED tests/studio/test_developer_export.py::test_config_bundle_is_nonsecret_host_scoped_and_pinned
+FAILED tests/studio/test_developer_export.py::test_explicit_secret_requires_same_origin_and_csrf
+2 failed, 1 passed in 5.13s
+
+[exit 1]

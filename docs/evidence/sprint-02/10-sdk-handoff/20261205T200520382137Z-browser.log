@@ -1,0 +1,21 @@
+$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/developer.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'env' !== '.env'
+
+    at file:///app/studio/frontend/tests/e2e/developer.mjs:19:253 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'env',
+  expected: '.env',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.23.0
+
+[exit 1]

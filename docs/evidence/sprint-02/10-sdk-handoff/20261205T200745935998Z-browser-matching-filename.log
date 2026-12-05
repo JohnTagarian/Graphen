@@ -1,0 +1,4 @@
+$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/developer.mjs
+PASS: chosen-snapshot bundle and separate explicit credential action; secret response excluded from footage traces.
+
+[exit 0]

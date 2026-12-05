@@ -9,6 +9,13 @@ export const api={async request<T>(path:string,options:RequestInit={}):Promise<T
  const response=await fetch('/api/v1'+path,{...options,headers,credentials:'same-origin'});
  if(!response.ok){const body=await response.json();throw new ApiError(body.error?.code??'HTTP_ERROR',body.error?.message??'Request unavailable',response.status)}
  return response.json() as Promise<T>;
+},async download(path:string,filename:string,options:RequestInit={}):Promise<void>{
+ if(!csrf)await session();
+ const headers=new Headers(options.headers);
+ if(options.method&&options.method!=='GET')headers.set('X-CSRF-Token',csrf!);
+ const response=await fetch('/api/v1'+path,{...options,headers,credentials:'same-origin'});
+ if(!response.ok){const body=await response.json();throw new ApiError(body.error?.code??'HTTP_ERROR',body.error?.message??'Download unavailable',response.status)}
+ const url=URL.createObjectURL(await response.blob());const anchor=document.createElement('a');anchor.href=url;anchor.download=filename;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }};
 export type Job={id:string,kind:string,state:string,stage:string,report_id?:string,result_ref?:{kind:string,id:string},error?:{message:string}};
 export function submissionKey(action:string):string{let key=sessionStorage.getItem('pending:'+action);if(!key){key=crypto.randomUUID();sessionStorage.setItem('pending:'+action,key)}return key}

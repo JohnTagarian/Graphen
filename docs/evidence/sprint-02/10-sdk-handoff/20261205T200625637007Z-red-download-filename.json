@@ -1,0 +1,24 @@
+{
+  "task": "10-sdk-handoff",
+  "name": "red-download-filename",
+  "started_at": "2026-12-05T20:06:25.637007+00:00",
+  "elapsed_seconds": 8.1463,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_developer_export.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T200625637007Z-red-download-filename.log",
+  "terminal_recording": "20261205T200625637007Z-red-download-filename.cast",
+  "commit": "8a7bfb6f086295a2a1e1ece6277c6685e7a3cf16"
+}

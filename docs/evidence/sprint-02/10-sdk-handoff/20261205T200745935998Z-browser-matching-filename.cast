@@ -1,0 +1,4 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796501265, "title": "10-sdk-handoff: browser-matching-filename", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/developer.mjs\r\n"]
+[4.0763, "o", "PASS: chosen-snapshot bundle and separate explicit credential action; secret response excluded from footage traces.\r\n"]
+[4.6963, "o", "\r\n[exit 0]\r\n"]

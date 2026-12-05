@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "snapshot": "snapshot_79d169bac4e3a7dd64c4a3fcf594fee6e0ecf399cee10f4889b278040d6aa4a3",
+  "checks": [
+    "chosen snapshot required",
+    "nonsecret ZIP download initiated and retained",
+    "separate CSRF-protected credential download initiated",
+    "credential response excluded from traces and no credential file saved to evidence",
+    "current unchanged",
+    "no browser runtime errors"
+  ]
+}

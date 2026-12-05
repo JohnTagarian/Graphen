@@ -1,0 +1,30 @@
+{
+  "task": "10-sdk-handoff",
+  "name": "green-filename",
+  "started_at": "2026-12-05T20:06:51.676249+00:00",
+  "elapsed_seconds": 28.5243,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_developer_export.py",
+    "tests/integration/test_studio_consumer.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T200651676249Z-green-filename.log",
+  "terminal_recording": "20261205T200651676249Z-green-filename.cast",
+  "commit": "8a7bfb6f086295a2a1e1ece6277c6685e7a3cf16"
+}

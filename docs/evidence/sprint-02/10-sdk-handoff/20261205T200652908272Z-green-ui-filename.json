@@ -1,0 +1,25 @@
+{
+  "task": "10-sdk-handoff",
+  "name": "green-ui-filename",
+  "started_at": "2026-12-05T20:06:52.908272+00:00",
+  "elapsed_seconds": 9.9773,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run"
+  ],
+  "log": "20261205T200652908272Z-green-ui-filename.log",
+  "terminal_recording": "20261205T200652908272Z-green-ui-filename.cast",
+  "commit": "8a7bfb6f086295a2a1e1ece6277c6685e7a3cf16"
+}

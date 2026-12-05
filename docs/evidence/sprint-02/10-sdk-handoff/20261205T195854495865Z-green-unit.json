@@ -1,0 +1,24 @@
+{
+  "task": "10-sdk-handoff",
+  "name": "green-unit",
+  "started_at": "2026-12-05T19:58:54.495865+00:00",
+  "elapsed_seconds": 6.6027,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_developer_export.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T195854495865Z-green-unit.log",
+  "terminal_recording": "20261205T195854495865Z-green-unit.cast",
+  "commit": "8a7bfb6f086295a2a1e1ece6277c6685e7a3cf16"
+}

@@ -243,11 +243,11 @@ assert sdk_calls == []  # preview never extracts with LLM
 
 **Interfaces:** `export_config(generation,host_bolt_port,snapshot_id)->bytes` (ZIP bundle: graphen.yaml, query_example.py, requirements note; no secret); `export_database_secret()->bytes` (separate explicit `.env` download); API K-08 and UI fetch/blob downloads preserve CSRF/no-store.
 
-- [ ] **Step 1 — Write failing tests:** config/export/examples/API response contain no LLM/DB key; explicit secret download alone contains generated DB credential; correct host URI/published port/relative paths; host consumer queries same snapshot; export does not mutate current or rotate credentials; same-origin/CSRF required.
-- [ ] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/studio/test_developer_export.py -q`; installed-consumer acceptance fails missing export.
-- [ ] **Step 3 — Implement:** separate non-secret and secret downloads, chosen snapshot in example, user supplies own LLM key; do not ship container paths or advise `graphen db up` against Studio config. Host SDK install optional; verify in disposable container/consumer outside checkout without PYTHONPATH, not a new user Conda env.
-- [ ] **Step 4 — Verify:** unit + `PYTHONPATH=src:tests/integration python -m pytest tests/integration/test_studio_consumer.py --run-neo4j -q`; build wheel and install in dedicated test container with required dependencies; expect same snapshot/evidence. Do not claim clean all-Python-version resolution from this one runtime.
-- [ ] **Step 5 — Commit:** `feat: export studio workspace for sdk consumers`. Done: GUI-prepared corpus is consumable outside the GUI with traceable configuration.
+- [x] **Step 1 — Write failing tests:** config/export/examples/API response contain no LLM/DB key; explicit secret download alone contains generated DB credential; correct host URI/published port/relative paths; host consumer queries same snapshot; export does not mutate current or rotate credentials; same-origin/CSRF required.
+- [x] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/studio/test_developer_export.py -q`; installed-consumer acceptance fails missing export.
+- [x] **Step 3 — Implement:** separate non-secret and secret downloads, chosen snapshot in example, user supplies own LLM key; do not ship container paths or advise `graphen db up` against Studio config. Host SDK install optional; verify in disposable container/consumer outside checkout without PYTHONPATH, not a new user Conda env.
+- [x] **Step 4 — Verify:** unit + `PYTHONPATH=src:tests/integration python -m pytest tests/integration/test_studio_consumer.py --run-neo4j -q`; build wheel and install in dedicated test container with required dependencies; expect same snapshot/evidence. Do not claim clean all-Python-version resolution from this one runtime.
+- [x] **Step 5 — Commit:** `feat: export studio workspace for sdk consumers`. Done: GUI-prepared corpus is consumable outside the GUI with traceable configuration.
 
 ### Task 11: Installed Compose/browser acceptance and concise delivery docs
 

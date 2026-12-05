@@ -1,0 +1,14 @@
+$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/integration/test_studio_consumer.py --run-neo4j -q --tb=short
+E                                                                        [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_exported_snapshot_consumed_by_installed_sdk_outside_checkout _
+tests/integration/conftest.py:23: in consumer_python
+    subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation", str(root), "--wheel-dir", str(output)], check=True, capture_output=True, text=True)
+/usr/local/lib/python3.12/subprocess.py:571: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['/usr/local/bin/python', '-m', 'pip', 'wheel', '--no-deps', '--no-build-isolation', '/app', '--wheel-dir', '/tmp/pytest-of-root/pytest-0/graphen-distributions0']' returned non-zero exit status 2.
+=========================== short test summary info ============================
+ERROR tests/integration/test_studio_consumer.py::test_exported_snapshot_consumed_by_installed_sdk_outside_checkout
+1 error in 1.66s
+
+[exit 1]

@@ -103,7 +103,7 @@ K-09 early callback stores report ID so UI can read committed items during execu
 
 ## K-08 — Developer/config downloads
 
-Explicit endpoints `GET /developer/config` and `POST /developer/database-secret` (CSRF required) stream noncached attachment(s). Config contains correct host Bolt mapping/workspace identity/embedding identity, a relative secrets_file path and provider model/base URL but no key. Example calls Engine.query with a known chosen snapshot. Separate secret download contains only the generated Neo4j credential reference/value; user adds LLM key locally. No normal read API returns secrets.
+Explicit endpoints `GET /developer/config` and `POST /developer/database-secret` (CSRF required) stream noncached attachment(s). Config contains correct host Bolt mapping/workspace identity/embedding identity, a relative secrets_file path and provider model/base URL but no key. Example calls Engine.query with a known chosen snapshot. Separate secret filename is `graphen.env`, matching exported `secrets_file` (avoids browser removal of a leading dot). Separate secret download contains only the generated Neo4j credential reference/value; user adds LLM key locally. No normal read API returns secrets.
 
 Host config differs intentionally from container config in URI and filesystem paths. `POST /developer/database-secret` is a user-triggered export, not password rotation. Reusing core SDK CLI Docker lifecycle against this config is not supported; Studio Compose owns containers. Only Engine use is demonstrated.
 

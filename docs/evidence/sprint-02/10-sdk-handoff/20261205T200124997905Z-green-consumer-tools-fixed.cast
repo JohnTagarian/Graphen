@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796500884, "title": "10-sdk-handoff: green-consumer-tools-fixed", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_developer_export.py tests/integration/test_studio_consumer.py --run-neo4j -q --tb=short\r\n"]
+[29.294, "o", "....                                                                     [100%]\r\n"]
+[29.2978, "o", "4 passed in 25.08s\r\n"]
+[30.3969, "o", "\r\n[exit 0]\r\n"]

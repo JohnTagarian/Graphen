@@ -8,7 +8,7 @@ from ..models import StudioError
 from ..storage import StudioStore
 from .errors import install_errors,error_response
 from .security import LocalSecurity
-from .routes import status,jobs,settings,documents,catalog,queries,reports
+from .routes import status,jobs,settings,documents,catalog,queries,reports,developer
 
 
 def create_app(root:Path,*,adapter_factory=None)->FastAPI:
@@ -54,6 +54,7 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
     app.include_router(catalog.router,prefix='/api/v1')
     app.include_router(queries.router,prefix='/api/v1')
     app.include_router(reports.router,prefix='/api/v1')
+    app.include_router(developer.router,prefix='/api/v1')
     @app.api_route('/api/{path:path}',methods=['GET','POST','PUT','PATCH','DELETE','OPTIONS','HEAD'])
     def missing_api(path:str):
         raise StudioError('NOT_FOUND','Resource not found',404)

@@ -1,0 +1,29 @@
+{
+  "task": "10-sdk-handoff",
+  "name": "green-installed-consumer",
+  "started_at": "2026-12-05T19:58:55.573314+00:00",
+  "elapsed_seconds": 4.77,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/integration/test_studio_consumer.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T195855573314Z-green-installed-consumer.log",
+  "terminal_recording": "20261205T195855573314Z-green-installed-consumer.cast",
+  "commit": "8a7bfb6f086295a2a1e1ece6277c6685e7a3cf16"
+}

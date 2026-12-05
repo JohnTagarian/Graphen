@@ -1,0 +1,26 @@
+{
+  "task": "07-version-lifecycle",
+  "name": "red-generation-confirmation",
+  "started_at": "2026-12-05T18:30:21.017356+00:00",
+  "elapsed_seconds": 7.624,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/features/documents/ImportForm.test.tsx"
+  ],
+  "log": "20261205T183021017356Z-red-generation-confirmation.log",
+  "terminal_recording": "20261205T183021017356Z-red-generation-confirmation.cast",
+  "commit": "9baf663e0cc65e14c9e96089bf6fdd7a49304c6f"
+}

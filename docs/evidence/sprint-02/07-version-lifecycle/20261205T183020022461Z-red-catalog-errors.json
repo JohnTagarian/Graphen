@@ -1,0 +1,24 @@
+{
+  "task": "07-version-lifecycle",
+  "name": "red-catalog-errors",
+  "started_at": "2026-12-05T18:30:20.022461+00:00",
+  "elapsed_seconds": 11.0883,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_import_jobs.py::test_catalog_hides_stored_provider_error_and_validates_blank_id",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T183020022461Z-red-catalog-errors.log",
+  "terminal_recording": "20261205T183020022461Z-red-catalog-errors.cast",
+  "commit": "9baf663e0cc65e14c9e96089bf6fdd7a49304c6f"
+}

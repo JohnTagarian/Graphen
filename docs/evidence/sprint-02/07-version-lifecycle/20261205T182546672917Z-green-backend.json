@@ -1,0 +1,30 @@
+{
+  "task": "07-version-lifecycle",
+  "name": "green-backend",
+  "started_at": "2026-12-05T18:25:46.672917+00:00",
+  "elapsed_seconds": 20.4888,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_import_jobs.py",
+    "tests/integration/test_studio_version_lifecycle.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T182546672917Z-green-backend.log",
+  "terminal_recording": "20261205T182546672917Z-green-backend.cast",
+  "commit": "9baf663e0cc65e14c9e96089bf6fdd7a49304c6f"
+}

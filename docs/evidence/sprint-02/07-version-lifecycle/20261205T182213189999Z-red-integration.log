@@ -1,0 +1,25 @@
+$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/integration/test_studio_version_lifecycle.py --run-neo4j -q --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_studio_real_version_lifecycle_and_stale_cas _______________
+tests/integration/test_studio_version_lifecycle.py:50: in test_studio_real_version_lifecycle_and_stale_cas
+    first=imported(service,generation,'v1');assert execute(worker,store).state=='completed'
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_studio_version_lifecycle.py:38: in imported
+    return service.submit_import(dict(manifest_id=manifest.manifest_id,document_id='pump',version=version,config_generation=generation.id,acknowledged_warning_ids=[]),str(uuid4()))
+           ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DocumentService' object has no attribute 'submit_import'
+____________ test_crash_after_domain_commit_observed_without_replay ____________
+tests/integration/test_studio_version_lifecycle.py:77: in test_crash_after_domain_commit_observed_without_replay
+    service=DocumentService(store);ref=imported(service,generation,'v1')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_studio_version_lifecycle.py:38: in imported
+    return service.submit_import(dict(manifest_id=manifest.manifest_id,document_id='pump',version=version,config_generation=generation.id,acknowledged_warning_ids=[]),str(uuid4()))
+           ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'DocumentService' object has no attribute 'submit_import'
+=========================== short test summary info ============================
+FAILED tests/integration/test_studio_version_lifecycle.py::test_studio_real_version_lifecycle_and_stale_cas
+FAILED tests/integration/test_studio_version_lifecycle.py::test_crash_after_domain_commit_observed_without_replay
+2 failed in 3.13s
+
+[exit 1]

@@ -1,0 +1,5 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py::test_json_domain_ids_preserve_sdk_identity -q --tb=short
+.                                                                        [100%]
+1 passed in 2.02s
+
+[exit 0]

@@ -1,0 +1,16 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py::test_json_domain_ids_preserve_sdk_identity -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_json_domain_ids_preserve_sdk_identity __________________
+tests/studio/test_import_jobs.py:137: in test_json_domain_ids_preserve_sdk_identity
+    assert activation.document_id==' pump / Café ' and activation.version==' v1 ' and activation.expected_current==' v0 '
+E   AssertionError: assert ('pump / Café' == ' pump / Café '
+E     
+E     -  pump / Café 
+E     ? -           -
+E     + pump / Café)
+=========================== short test summary info ============================
+FAILED tests/studio/test_import_jobs.py::test_json_domain_ids_preserve_sdk_identity
+1 failed in 1.62s
+
+[exit 1]

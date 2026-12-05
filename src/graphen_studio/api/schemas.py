@@ -47,3 +47,31 @@ class PrepareInput(RequestModel):
     def overlap_bound(self):
         if self.overlap>=self.chunk_size:raise ValueError('Overlap must be smaller than size')
         return self
+
+from graphen_sdk.versioning.models import Identifier
+DomainIdentifier=Identifier
+
+
+class DomainRequest(RequestModel):
+    model_config=ConfigDict(extra='forbid',str_strip_whitespace=False)
+
+
+class ImportInput(DomainRequest):
+    manifest_id: str
+    document_id: DomainIdentifier
+    version: DomainIdentifier
+    config_generation: str
+    acknowledged_warning_ids: list[str] = Field(default_factory=list)
+    retry_of: str | None = None
+
+
+class ActivationInput(DomainRequest):
+    document_id: DomainIdentifier
+    version: DomainIdentifier
+    expected_current: DomainIdentifier | None
+    retry_of: str | None = None
+
+
+class SnapshotInput(RequestModel):
+    label: str | None = Field(default=None,max_length=200)
+    retry_of: str | None = None

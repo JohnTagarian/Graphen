@@ -9,7 +9,7 @@ from .storage import canonical
 class JobService:
     def __init__(self,store): self.store=store
 
-    def enqueue(self,kind,request,generation,idempotency_key,retry_of=None):
+    def enqueue(self,kind,request,generation,idempotency_key,retry_of=None,*,reservation=None):
         try: key=str(UUID(idempotency_key))
         except (ValueError,TypeError,AttributeError) as exc:
             raise StudioError('IDEMPOTENCY_REQUIRED','A UUID Idempotency-Key is required') from exc
@@ -36,6 +36,7 @@ class JobService:
                 raise StudioError('QUEUE_FULL','Twenty jobs are already queued',429,retryable=True)
             if retry_of and not db.execute("SELECT 1 FROM jobs WHERE id=? AND state IN ('failed','interrupted')",(retry_of,)).fetchone():
                 raise StudioError('INVALID_RETRY','Retry must reference a failed or interrupted job',409)
+            if reservation is not None: reservation(db)
             job_id=str(uuid4())
             db.execute('INSERT INTO jobs(id,kind,state,stage,config_generation,idempotency_key,canonical_request_hash,payload_json,retry_of,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)',
                        (job_id,kind,'queued','queued',generation,key,digest,canonical(request),retry_of,utcnow()))

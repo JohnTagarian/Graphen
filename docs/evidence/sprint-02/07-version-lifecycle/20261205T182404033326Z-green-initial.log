@@ -1,0 +1,28 @@
+$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py tests/integration/test_studio_version_lifecycle.py --run-neo4j -q --tb=short
+......F.                                                                 [100%]
+=================================== FAILURES ===================================
+_______________ test_studio_real_version_lifecycle_and_stale_cas _______________
+src/graphen_sdk/retrieval/query.py:282: in _direct_retrieve
+    rows, trace = _retrieve_in_session(session, engine, config, encoder, question, tool, top_k, revision, view)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/graphen_sdk/retrieval/query.py:214: in _retrieve_in_session
+    kwargs = dict(view=view, query=question, top_k=top_k, encode=encoder.encode)
+                                                                 ^^^^^^^^^^^^^^
+E   AttributeError: 'TinyEmbedder' object has no attribute 'encode'
+
+The above exception was the direct cause of the following exception:
+tests/integration/test_studio_version_lifecycle.py:59: in test_studio_real_version_lifecycle_and_stale_cas
+    result=ws.engine.query('ceramic',output='chunks',top_k=1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/graphen_sdk/engine.py:67: in query
+    return query_engine(
+src/graphen_sdk/retrieval/query.py:123: in query_engine
+    selected, retrieval_trace = _direct_retrieve(
+src/graphen_sdk/retrieval/query.py:286: in _direct_retrieve
+    raise RetrievalBackendError(
+E   graphen_sdk.retrieval.models.RetrievalBackendError: Retrieval failed during vector_retrieval (AttributeError): retrieval query failed
+=========================== short test summary info ============================
+FAILED tests/integration/test_studio_version_lifecycle.py::test_studio_real_version_lifecycle_and_stale_cas
+1 failed, 7 passed in 16.85s
+
+[exit 1]

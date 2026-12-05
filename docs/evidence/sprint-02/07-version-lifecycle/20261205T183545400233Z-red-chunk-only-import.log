@@ -1,0 +1,13 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py::test_chunk_only_config_rejects_import_before_binding -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_chunk_only_config_rejects_import_before_binding _____________
+tests/studio/test_import_jobs.py:145: in test_chunk_only_config_rejects_import_before_binding
+    with pytest.raises(StudioError) as error:service.submit_import({**request,'config_generation':candidate.id},str(uuid4()))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StudioError
+=========================== short test summary info ============================
+FAILED tests/studio/test_import_jobs.py::test_chunk_only_config_rejects_import_before_binding
+1 failed in 2.64s
+
+[exit 1]

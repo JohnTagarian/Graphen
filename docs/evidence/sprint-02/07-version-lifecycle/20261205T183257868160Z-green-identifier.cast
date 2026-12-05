@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796495577, "title": "07-version-lifecycle: green-identifier", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py -q --tb=short\r\n"]
+[16.7364, "o", "..........                                                               [100%]\r\n"]
+[16.7391, "o", "10 passed in 10.85s\r\n"]
+[17.5335, "o", "\r\n[exit 0]\r\n"]

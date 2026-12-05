@@ -50,3 +50,11 @@ def original(request:Request,upload_id:str):
     service=DocumentService(request.app.state.store);upload=service.get_upload(upload_id)
     return Response(service.store.files.read(upload.relative_path),media_type='application/octet-stream',
                     headers={'Content-Disposition':"attachment; filename*=UTF-8''"+quote(upload.original_name,safe=''),'Cache-Control':'no-store'})
+
+
+from ..schemas import ImportInput
+
+
+@router.post('/imports',status_code=202)
+def import_document(request:Request,body:ImportInput,idempotency_key:str=Header(default='')):
+    return DocumentService(request.app.state.store).submit_import(body.model_dump(),idempotency_key)

@@ -1,0 +1,30 @@
+{
+  "task": "07-version-lifecycle",
+  "name": "green-real-sdk",
+  "started_at": "2026-12-05T18:27:44.515856+00:00",
+  "elapsed_seconds": 22.616,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_import_jobs.py",
+    "tests/integration/test_studio_version_lifecycle.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T182744515856Z-green-real-sdk.log",
+  "terminal_recording": "20261205T182744515856Z-green-real-sdk.cast",
+  "commit": "9baf663e0cc65e14c9e96089bf6fdd7a49304c6f"
+}

@@ -8,7 +8,7 @@ from ..models import StudioError
 from ..storage import StudioStore
 from .errors import install_errors,error_response
 from .security import LocalSecurity
-from .routes import status,jobs,settings,documents
+from .routes import status,jobs,settings,documents,catalog
 
 
 def create_app(root:Path,*,adapter_factory=None)->FastAPI:
@@ -26,6 +26,8 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
     app=FastAPI(title='Graphen Studio',docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
     app.state.store=store
     app.state.adapter_factory=adapter_factory
+    from ..catalog import CatalogReader
+    app.state.catalog=CatalogReader(store,adapter_factory)
     install_errors(app)
     @app.middleware('http')
     async def boundary(request,call_next):
@@ -49,6 +51,7 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
     app.include_router(jobs.router,prefix='/api/v1')
     app.include_router(settings.router,prefix='/api/v1')
     app.include_router(documents.router,prefix='/api/v1')
+    app.include_router(catalog.router,prefix='/api/v1')
     @app.api_route('/api/{path:path}',methods=['GET','POST','PUT','PATCH','DELETE','OPTIONS','HEAD'])
     def missing_api(path:str):
         raise StudioError('NOT_FOUND','Resource not found',404)

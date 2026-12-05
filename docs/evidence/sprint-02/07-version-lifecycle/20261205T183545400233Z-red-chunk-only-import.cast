@@ -1,0 +1,13 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796495745, "title": "07-version-lifecycle: red-chunk-only-import", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py::test_chunk_only_config_rejects_import_before_binding -q --tb=short\r\n"]
+[7.0423, "o", "F                                                                        [100%]\r\n"]
+[7.0425, "o", "=================================== FAILURES ===================================\r\n"]
+[7.0425, "o", "_____________ test_chunk_only_config_rejects_import_before_binding _____________\r\n"]
+[7.0425, "o", "tests/studio/test_import_jobs.py:145: in test_chunk_only_config_rejects_import_before_binding\r\n"]
+[7.0426, "o", "    with pytest.raises(StudioError) as error:service.submit_import({**request,'config_generation':candidate.id},str(uuid4()))\r\n"]
+[7.0426, "o", "         ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n"]
+[7.0426, "o", "E   Failed: DID NOT RAISE StudioError\r\n"]
+[7.0426, "o", "=========================== short test summary info ============================\r\n"]
+[7.0427, "o", "FAILED tests/studio/test_import_jobs.py::test_chunk_only_config_rejects_import_before_binding\r\n"]
+[7.0427, "o", "1 failed in 2.64s\r\n"]
+[7.7949, "o", "\r\n[exit 1]\r\n"]

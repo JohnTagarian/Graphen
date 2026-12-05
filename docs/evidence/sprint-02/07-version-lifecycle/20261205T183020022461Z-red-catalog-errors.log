@@ -1,0 +1,17 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py::test_catalog_hides_stored_provider_error_and_validates_blank_id -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_catalog_hides_stored_provider_error_and_validates_blank_id ________
+tests/studio/test_import_jobs.py:130: in test_catalog_hides_stored_provider_error_and_validates_blank_id
+    assert response.status_code==200 and 'secret-test-value' not in response.text
+E   assert (200 == 200 and 'secret-test-value' not in '{"items":[{...,"offset":0}'
+E    +  where 200 = <Response [200 OK]>.status_code
+E     
+E     'secret-test-value' is contained here:
+E       er echoed secret-test-value"}]}],"limit":50,"offset":0}
+E     ?           +++++++++++++++++)
+=========================== short test summary info ============================
+FAILED tests/studio/test_import_jobs.py::test_catalog_hides_stored_provider_error_and_validates_blank_id
+1 failed in 4.98s
+
+[exit 1]

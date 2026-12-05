@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796495264, "title": "07-version-lifecycle: green-real-sdk", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py tests/integration/test_studio_version_lifecycle.py --run-neo4j -q --tb=short\r\n"]
+[21.9254, "o", "...........                                                              [100%]\r\n"]
+[21.9295, "o", "11 passed in 17.38s\r\n"]
+[22.6148, "o", "\r\n[exit 0]\r\n"]

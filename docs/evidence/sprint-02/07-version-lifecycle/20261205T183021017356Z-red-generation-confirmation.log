@@ -1,0 +1,44 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run src/features/documents/ImportForm.test.tsx
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run src/features/documents/ImportForm.test.tsx
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [31m❯[39m src/features/documents/ImportForm.test.tsx [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 445[2mms[22m[39m
+   [33m[2m✓[22m[39m requires cost confirmation and every warning before immutable import [33m 396[2mms[22m[39m
+[31m   [31m×[31m requires new cost confirmation when active generation changes[39m[32m 45[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/documents/ImportForm.test.tsx[2m > [22mrequires new cost confirmation when active generation changes
+[31m[1mError[22m: [2mexpect([22m[31melement[31m[2m).toBeDisabled()[22m
+
+Received element is not disabled:
+  [31m<button
+  type="submit"
+/>[31m[39m
+[36m [2m❯[22m src/features/documents/ImportForm.test.tsx:[2m24:62[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 18:30:25
+[2m   Duration [22m 2.87s[2m (transform 155ms, setup 450ms, import 112ms, tests 445ms, environment 1.54s)[22m
+
+    [90m 22|[39m  expect(screen.getByRole('button',{name:'Import document'})).toBeEnabl…
+    [90m 23|[39m  view.rerender(<ImportForm generation="g2" manifest={manifest} onSubmi…
+    [90m 24|[39m  expect(screen.getByRole('button',{name:'Import document'})).toBeDisab…
+    [90m   |[39m                                                              [31m^[39m
+    [90m 25|[39m })[33m;[39m
+    [90m 26|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 1]

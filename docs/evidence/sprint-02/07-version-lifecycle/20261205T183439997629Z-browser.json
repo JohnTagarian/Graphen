@@ -1,0 +1,26 @@
+{
+  "task": "07-version-lifecycle",
+  "name": "browser",
+  "started_at": "2026-12-05T18:34:39.997629+00:00",
+  "elapsed_seconds": 38.2226,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "node",
+    "tests/e2e/versions.mjs"
+  ],
+  "log": "20261205T183439997629Z-browser.log",
+  "terminal_recording": "20261205T183439997629Z-browser.cast",
+  "commit": "9baf663e0cc65e14c9e96089bf6fdd7a49304c6f"
+}

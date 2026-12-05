@@ -1,0 +1,4 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796495679, "title": "07-version-lifecycle: browser", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/versions.mjs\r\n"]
+[36.6469, "o", "PASS: real Neo4j import / activation / stale CAS / refreshed saved receipt; deterministic models.\r\n"]
+[38.2185, "o", "\r\n[exit 0]\r\n"]

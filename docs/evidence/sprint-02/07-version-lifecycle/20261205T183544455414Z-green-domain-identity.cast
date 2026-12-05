@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796495744, "title": "07-version-lifecycle: green-domain-identity", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py::test_json_domain_ids_preserve_sdk_identity -q --tb=short\r\n"]
+[7.3438, "o", ".                                                                        [100%]\r\n"]
+[7.3516, "o", "1 passed in 2.02s\r\n"]
+[8.2089, "o", "\r\n[exit 0]\r\n"]

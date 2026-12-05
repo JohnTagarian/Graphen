@@ -1,0 +1,16 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_import_jobs.py::test_catalog_close_failure_does_not_leak_slot -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_catalog_close_failure_does_not_leak_slot _________________
+tests/studio/test_import_jobs.py:113: in test_catalog_close_failure_does_not_leak_slot
+    with pytest.raises(RuntimeError,match='close unavailable'):reader.read('list_documents')
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/graphen_studio/catalog.py:17: in read
+    if not self.slots.acquire(blocking=False):raise StudioError('CATALOG_BUSY','Catalog readers are busy; try again',503,retryable=True)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   graphen_studio.models.StudioError: Catalog readers are busy; try again
+=========================== short test summary info ============================
+FAILED tests/studio/test_import_jobs.py::test_catalog_close_failure_does_not_leak_slot
+1 failed in 2.05s
+
+[exit 1]

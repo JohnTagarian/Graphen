@@ -15,7 +15,7 @@ class Worker:
         self.store,self.adapter_factory=store,adapter_factory
         self.configuration=ConfigurationService(store)
         from .documents import DocumentService
-        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job}
+        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job,'ingest':DocumentService(store).ingest_job,'activate':self.activate,'capture_snapshot':self.capture_snapshot}
         self.adapter=None;self.generation=None
         self._stop=threading.Event()
 
@@ -40,6 +40,9 @@ class Worker:
         except Exception as exc:
             if job.kind=='setup' and self.store.installation().setup_state=='initializing':
                 self.configuration.degraded()
+            from graphen_sdk import VersionConflict,VersionNotReady,VersionNotFound
+            if isinstance(exc,VersionConflict):exc=StudioError('VERSION_CONFLICT','Version or expected current changed; refresh and confirm explicitly',409)
+            elif isinstance(exc,(VersionNotReady,VersionNotFound)):exc=StudioError('VERSION_UNAVAILABLE','Requested version is missing or not ready',409)
             error=exc if isinstance(exc,StudioError) else StudioError('OPERATION_FAILED','Operation failed; correct settings or inspect domain recovery before explicitly retrying',503,retryable=True)
             if self.store.jobs.get(job.id).state=='running': self.store.jobs.finish(job.id,None,'failed',error.public())
             return OperationOutcome(state='failed',error=error.public())
@@ -74,8 +77,26 @@ class Worker:
         self.configuration.promote(job.config_generation)
         return OperationOutcome(result_ref=ResultRef(kind='configuration',id=job.config_generation))
 
+    def activate(self,job,adapter):
+        self.store.jobs.set_stage(job.id,'activating explicit version')
+        receipt=adapter.activate(**job.payload)
+        self.store.files.write_json(f'results/{job.id}.json',receipt.model_dump(mode='json'))
+        return OperationOutcome(result_ref=ResultRef(kind='activation',id=job.id))
+
+    def capture_snapshot(self,job,adapter):
+        self.store.jobs.set_stage(job.id,'capturing current snapshot')
+        snapshot=adapter.capture_snapshot()
+        self.store.files.write_json(f'results/{job.id}.json',snapshot.model_dump(mode='json'))
+        if job.payload.get('label'):
+            from .models import utcnow
+            with self.store.transaction() as db:
+                db.execute('INSERT INTO snapshot_labels(snapshot_id,label,observed_at) VALUES(?,?,?) ON CONFLICT(snapshot_id) DO NOTHING',(snapshot.snapshot_id,job.payload['label'],utcnow()))
+        return OperationOutcome(result_ref=ResultRef(kind='snapshot',id=job.id))
+
     def reconcile(self,job):
         if job.state!='interrupted': raise StudioError('JOB_STATE','Recovery observation is for interrupted jobs',409)
+        if job.kind in ('ingest','activate'):
+            return self.adapter_for(job.config_generation).reconcile(job)
         return RecoveryObservation(domain_state='unknown',retry_action='submit_new_job',message='Previous execution was interrupted. No work was automatically replayed; explicitly inspect or retry.')
 
     def run_loop(self,stop_event=None):

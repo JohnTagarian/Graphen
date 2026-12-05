@@ -21,3 +21,12 @@ def install_errors(app):
     @app.exception_handler(Exception)
     async def unexpected(request,exc):
         return error_response(StudioError('BACKEND_UNAVAILABLE','Operation unavailable; inspect saved job status',503,retryable=True))
+
+
+def public_result(value):
+    """Preserve evidence and state; do not expose stored provider diagnostics."""
+    if hasattr(value,'model_dump'):value=value.model_dump(mode='json')
+    if isinstance(value,list):return [public_result(item) for item in value]
+    if isinstance(value,dict):
+        return {key:('Stored execution error; check provider/model and explicitly retry.' if isinstance(item,str) and (key=='error' or key.endswith('_error')) else public_result(item)) for key,item in value.items()}
+    return value

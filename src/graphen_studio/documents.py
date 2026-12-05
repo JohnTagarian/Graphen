@@ -140,3 +140,44 @@ class DocumentService:
         self.store.jobs.set_stage(job.id,'parsing and preparing')
         manifest=self.prepare(**job.payload)
         return OperationOutcome(result_ref=ResultRef(kind='preparation',id=manifest.manifest_id))
+
+    def submit_import(self,request,idempotency_key,retry_of=None):
+        from pydantic import ValidationError
+        from graphen_sdk import Engine
+        from .api.schemas import ImportInput
+        from .configuration import ConfigurationService
+        from .jobs import JobService
+        from .models import ImportBinding
+        try:parsed=ImportInput.model_validate(request)
+        except ValidationError as exc:raise StudioError('VALIDATION_ERROR','Invalid import request',422) from exc
+        manifest=self.get_manifest(parsed.manifest_id)
+        required={w['id'] for w in manifest.warnings}
+        if not required.issubset(set(parsed.acknowledged_warning_ids)):
+            raise StudioError('WARNINGS_UNACKNOWLEDGED','Acknowledge every preparation warning before import',409,details={'warning_ids':sorted(required)})
+        config=ConfigurationService(self.store).load(parsed.config_generation)
+        if config.llm is None:raise StudioError('PROVIDER_NOT_CONFIGURED','Document extraction requires a configured provider',409)
+        source=self.source(manifest.manifest_id)
+        texts=[c.text for c in self.list_chunks(manifest.manifest_id,limit=1000)]
+        # Pure public helper: no driver, model or paid call is constructed.
+        with Engine(config) as engine:
+            expected=engine.document_manifest_id(document_id=parsed.document_id,version=parsed.version,chunks=texts,source=source)
+        binding=ImportBinding(document_id=parsed.document_id,version=parsed.version,prepared_manifest_id=manifest.manifest_id,
+                              expected_sdk_manifest_id=expected,initial_generation=parsed.config_generation,source=source)
+        payload=dict(document_id=parsed.document_id,version=parsed.version,manifest_id=manifest.manifest_id,expected_sdk_manifest_id=expected)
+        return JobService(self.store).enqueue('ingest',payload,parsed.config_generation,idempotency_key,retry_of or parsed.retry_of,
+                                              reservation=lambda db:self.store.reserve_import(binding,db))
+
+    def ingest_job(self,job,adapter):
+        self.store.jobs.set_stage(job.id,'extracting and ingesting')
+        binding=self.store.import_binding(job.payload['document_id'],job.payload['version'])
+        payload=dict(document_id=binding.document_id,version=binding.version,
+                     chunks=[c.text for c in self.list_chunks(binding.prepared_manifest_id,limit=1000)],source=binding.source)
+        report=adapter.ingest(payload)
+        value=report.model_dump(mode='json')
+        # Provider diagnostics are not safe persisted UI output.
+        for item in value['version_record']['outcomes']:
+            if item.get('error'):item['error']='Extraction or embedding failed; check provider/model and explicitly retry.'
+        self.store.files.write_json(f'results/{job.id}.json',value)
+        failed=report.failed_count>0 or report.version_record.status!='ready'
+        error=StudioError('INGESTION_FAILED','Some chunks failed; version was not activated',409,retryable=True).public() if failed else None
+        return OperationOutcome(state='failed' if failed else 'completed',result_ref=ResultRef(kind='ingestion',id=job.id),error=error)

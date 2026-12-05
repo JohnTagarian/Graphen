@@ -15,4 +15,22 @@ def job(request:Request,job_id:str): return request.app.state.store.jobs.get(job
 @router.get('/jobs/{job_id}/recovery')
 def recovery(request:Request,job_id:str):
     from ...worker import Worker
-    return Worker(request.app.state.store).reconcile(request.app.state.store.jobs.get(job_id))
+    from ...sdk_adapter import default_adapter
+    from ...models import StudioError
+    slots=request.app.state.catalog.slots
+    if not slots.acquire(blocking=False):raise StudioError('CATALOG_BUSY','Recovery readers are busy; try again',503,retryable=True)
+    worker=Worker(request.app.state.store,request.app.state.adapter_factory or default_adapter)
+    try:return worker.reconcile(request.app.state.store.jobs.get(job_id))
+    finally:
+        try:
+            if worker.adapter:worker.adapter.close()
+        finally:slots.release()
+
+
+@router.get('/jobs/{job_id}/result')
+def result(request:Request,job_id:str):
+    from ...models import StudioError
+    store=request.app.state.store;job=store.jobs.get(job_id)
+    if not job.result_ref or job.result_ref.kind not in ('ingestion','activation','snapshot') or job.result_ref.id!=job.id:
+        raise StudioError('NOT_FOUND','Saved operation result is unavailable',404)
+    return store.files.read_json(f'results/{job.id}.json')

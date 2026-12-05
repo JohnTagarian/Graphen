@@ -59,6 +59,8 @@ Job {
 
 Only prepare jobs can use null generation. Setup/provider jobs refer to candidate generation; other jobs pin active generation. Worker executes one FIFO job (by SQLite enqueue sequence), updates stage before side effects. Browser polls every 2 seconds while visible and active; stop terminal polling, refetch on focus/reconnect. No WebSocket/SSE contract.
 
+`GET /jobs/{id}/result` reads saved ingestion/activation/capture-snapshot JSON when the job has a corresponding committed result reference; it never reruns an operation. Unknown or unavailable result is 404. Preparations, query executions and reports retain their dedicated read endpoints. Failed ingestion may still have a readable result.
+
 `GET /jobs/{id}/recovery` returns `{observed_at,domain_state:string,can_confirm_domain_success:bool,retry_action:string|null,message}` for interrupted jobs, using operation-specific LLD reconciliation. It observes domain state without changing the original job's execution outcome. Unknown/ambiguous outcomes remain explicitly unknown.
 
 Completed means operation-specific success, not generic SDK call return: failed ingestion or partial/failed report maps to job `failed` with retained result; report semantic uncertainty can coexist with completed. No percentage unless computed from committed report items. On startup both queued/running prior-process jobs become interrupted, paid execution never replayed. Worker-only death follows same policy before restart. Retry routes are operation submissions with new key+`retry_of`; validation follows normal rules.

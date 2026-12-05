@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "database": "marked test-owned Neo4j at 18887",
+  "models": "deterministic extractor/embedder; no paid model calls",
+  "checks": [
+    "v1 ready not current",
+    "explicit v1 activation",
+    "v2 ready keeps v1 current",
+    "stale CAS fails",
+    "explicit v2 activation",
+    "saved receipt after refresh",
+    "no resubmission on refresh",
+    "no browser runtime errors"
+  ]
+}

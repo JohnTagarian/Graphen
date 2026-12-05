@@ -1,0 +1,24 @@
+{
+  "task": "07-version-lifecycle",
+  "name": "green-domain-identity",
+  "started_at": "2026-12-05T18:35:44.455414+00:00",
+  "elapsed_seconds": 8.2095,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_import_jobs.py::test_json_domain_ids_preserve_sdk_identity",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T183544455414Z-green-domain-identity.log",
+  "terminal_recording": "20261205T183544455414Z-green-domain-identity.cast",
+  "commit": "9baf663e0cc65e14c9e96089bf6fdd7a49304c6f"
+}

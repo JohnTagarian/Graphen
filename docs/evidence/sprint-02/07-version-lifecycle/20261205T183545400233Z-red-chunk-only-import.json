@@ -1,0 +1,24 @@
+{
+  "task": "07-version-lifecycle",
+  "name": "red-chunk-only-import",
+  "started_at": "2026-12-05T18:35:45.400233+00:00",
+  "elapsed_seconds": 7.795,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_import_jobs.py::test_chunk_only_config_rejects_import_before_binding",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T183545400233Z-red-chunk-only-import.log",
+  "terminal_recording": "20261205T183545400233Z-red-chunk-only-import.cast",
+  "commit": "9baf663e0cc65e14c9e96089bf6fdd7a49304c6f"
+}

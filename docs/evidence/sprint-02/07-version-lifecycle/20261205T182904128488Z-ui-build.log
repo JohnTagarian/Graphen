@@ -1,0 +1,21 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run build
+
+> graphen-studio-ui@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 36 modules transformed.
+rendering chunks...
+computing gzip size...
+../../src/graphen_studio/web/index.html                   0.36 kB │ gzip:  0.26 kB
+../../src/graphen_studio/web/assets/index-DQNYVqLA.css    3.59 kB │ gzip:  1.36 kB
+../../src/graphen_studio/web/assets/index-CQwtxazs.js   244.40 kB │ gzip: 75.70 kB
+✓ built in 2.44s
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 0]

@@ -1,0 +1,24 @@
+{
+  "task": "12-final-review",
+  "name": "red-backend-recovery",
+  "started_at": "2026-12-05T20:58:37.245201+00:00",
+  "elapsed_seconds": 10.1518,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_review_recovery.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T205837245201Z-red-backend-recovery.log",
+  "terminal_recording": "20261205T205837245201Z-red-backend-recovery.cast",
+  "commit": "ca0c66e9d9cdddc7bb641cc93441eb35e6e8cd44"
+}

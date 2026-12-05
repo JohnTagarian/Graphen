@@ -1,0 +1,19 @@
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 00-first-setup-failed-after-pin
+Checkpoint: 00-pinned-candidate-recovered-after-refresh
+PASS setup-recovery: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for setup-recovery
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (25.6s)
+
+  1 passed (27.9s)
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

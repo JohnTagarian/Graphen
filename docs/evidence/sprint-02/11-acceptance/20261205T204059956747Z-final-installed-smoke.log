@@ -1,0 +1,14 @@
+$ docker run --rm graphen-studio:local sh -c pip check && graphen --help && python -c "from importlib.resources import files;import graphen_sdk;assert files(\"graphen_studio\").joinpath(\"web/index.html\").is_file();assert \"site-packages\" in graphen_sdk.__file__;print(\"PASS installed CLI/static assets\")"
+No broken requirements found.
+usage: graphen [-h] {init,db} ...
+
+positional arguments:
+  {init,db}
+    init      Create an isolated database workspace
+    db        Manage the SDK database
+
+options:
+  -h, --help  show this help message and exit
+PASS installed CLI/static assets
+
+[exit 0]

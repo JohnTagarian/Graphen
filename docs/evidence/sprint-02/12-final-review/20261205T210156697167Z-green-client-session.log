@@ -1,0 +1,26 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run src/api.test.ts src/PendingSubmissions.test.tsx src/features/setup/recovery.test.tsx
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run src/api.test.ts src/PendingSubmissions.test.tsx src/features/setup/recovery.test.tsx
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [32m✓[39m src/api.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 354[2mms[22m[39m
+ [32m✓[39m src/features/setup/recovery.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 574[2mms[22m[39m
+   [33m[2m✓[22m[39m restores the pinned unpromoted candidate and allows explicit initialization after refresh [33m 568[2mms[22m[39m
+ [32m✓[39m src/PendingSubmissions.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 631[2mms[22m[39m
+   [33m[2m✓[22m[39m lets the user resolve an unconfirmed submission and open its accepted job [33m 622[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 21:02:03
+[2m   Duration [22m 10.89s[2m (transform 5.44s, setup 7.23s, import 1.99s, tests 1.56s, environment 17.28s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 0]

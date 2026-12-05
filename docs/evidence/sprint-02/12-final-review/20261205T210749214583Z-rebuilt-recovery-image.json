@@ -1,0 +1,19 @@
+{
+  "task": "12-final-review",
+  "name": "rebuilt-recovery-image",
+  "started_at": "2026-12-05T21:07:49.214583+00:00",
+  "elapsed_seconds": 20.6425,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "build",
+    "-f",
+    "deployment/studio/Dockerfile",
+    "-t",
+    "graphen-studio:local",
+    "."
+  ],
+  "log": "20261205T210749214583Z-rebuilt-recovery-image.log",
+  "terminal_recording": "20261205T210749214583Z-rebuilt-recovery-image.cast",
+  "commit": "ca0c66e9d9cdddc7bb641cc93441eb35e6e8cd44"
+}

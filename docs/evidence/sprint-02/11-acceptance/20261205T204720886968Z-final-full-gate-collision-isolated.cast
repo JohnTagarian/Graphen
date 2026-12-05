@@ -1,0 +1,8 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796503640, "title": "11-acceptance: final-full-gate-collision-isolated", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen -v /usr/bin/docker:/usr/bin/docker:ro -v /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins:ro -v /var/run/docker.sock:/var/run/docker.sock -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -e GRAPHEN_COMPOSE_REPO=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen -e GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1 -e GRAPHEN_STUDIO_PLUGIN_CACHE_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test graphen-studio-dev:sprint02 python -m pytest tests --run-neo4j -q -rs --tb=short --maxfail=1\r\n"]
+[132.9263, "o", "........................................................................ [ 27%]\r\n"]
+[440.4338, "o", "........................................................................ [ 54%]\r\n"]
+[452.9269, "o", "........................................................................ [ 82%]\r\n"]
+[455.0573, "o", "..............................................                           [100%]\r\n"]
+[455.0574, "o", "262 passed in 451.84s (0:07:31)\r\n"]
+[457.2376, "o", "\r\n[exit 0]\r\n"]

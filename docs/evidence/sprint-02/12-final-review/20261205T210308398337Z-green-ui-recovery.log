@@ -1,0 +1,61 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine sh -c npm run test:unit -- --run && npm run build
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [32m✓[39m src/api.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 518[2mms[22m[39m
+ [32m✓[39m src/JobView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 253[2mms[22m[39m
+ [32m✓[39m src/features/activity/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 560[2mms[22m[39m
+   [33m[2m✓[22m[39m reloads stored jobs and does not resubmit operations [33m 505[2mms[22m[39m
+ [32m✓[39m src/features/developer/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 938[2mms[22m[39m
+   [33m[2m✓[22m[39m requires a chosen snapshot and a separate explicit secret action [33m 923[2mms[22m[39m
+ [32m✓[39m src/features/setup/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 1026[2mms[22m[39m
+   [33m[2m✓[22m[39m saves a candidate, clears the key, and requires an explicit provider test [33m 1017[2mms[22m[39m
+ [32m✓[39m src/features/setup/recovery.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 1239[2mms[22m[39m
+   [33m[2m✓[22m[39m restores the pinned unpromoted candidate and allows explicit initialization after refresh [33m 1222[2mms[22m[39m
+ [32m✓[39m src/features/documents/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 1214[2mms[22m[39m
+   [33m[2m✓[22m[39m uploads without SDK calls and requires explicit preparation before preview [33m 1201[2mms[22m[39m
+ [32m✓[39m src/features/documents/ImportForm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1438[2mms[22m[39m
+   [33m[2m✓[22m[39m requires cost confirmation and every warning before immutable import [33m 1335[2mms[22m[39m
+ [32m✓[39m src/features/playground/EvidencePanel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1543[2mms[22m[39m
+   [33m[2m✓[22m[39m links only saved chunk citations and escapes source/model HTML [33m 1299[2mms[22m[39m
+ [32m✓[39m src/PendingSubmissions.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 1387[2mms[22m[39m
+   [33m[2m✓[22m[39m lets the user resolve an unconfirmed submission and open its accepted job [33m 1372[2mms[22m[39m
+ [32m✓[39m src/features/playground/index.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1910[2mms[22m[39m
+   [33m[2m✓[22m[39m opening history and changing form scope never reruns or rewrites the saved answer [33m 1368[2mms[22m[39m
+   [33m[2m✓[22m[39m can select snapshots beyond the first page [33m 535[2mms[22m[39m
+ [32m✓[39m src/features/documents/recovery.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 1938[2mms[22m[39m
+   [33m[2m✓[22m[39m reopens the exact prepared original and import draft after navigation and a key-only generation change [33m 1922[2mms[22m[39m
+ [32m✓[39m src/features/impact/index.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 2582[2mms[22m[39m
+   [33m[2m✓[22m[39m shows independent evidence/text/uncertainty/errors instead of one impact flag [33m 1372[2mms[22m[39m
+   [33m[2m✓[22m[39m requires saving edited questions before running the loaded revision [33m 571[2mms[22m[39m
+   [33m[2m✓[22m[39m can page to older sets and reports [33m 632[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 21:03:14
+[2m   Duration [22m 15.55s[2m (transform 30.79s, setup 53.67s, import 12.54s, tests 16.55s, environment 82.95s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> graphen-studio-ui@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+../../src/graphen_studio/web/index.html                   0.36 kB │ gzip:  0.26 kB
+../../src/graphen_studio/web/assets/index-DGUBtkpA.css    3.86 kB │ gzip:  1.43 kB
+../../src/graphen_studio/web/assets/index-DTAgS3TA.js   272.69 kB │ gzip: 82.76 kB
+✓ built in 1.38s
+
+[exit 0]

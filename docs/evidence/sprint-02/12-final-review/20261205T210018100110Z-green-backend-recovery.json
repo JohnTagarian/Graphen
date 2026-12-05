@@ -1,0 +1,26 @@
+{
+  "task": "12-final-review",
+  "name": "green-backend-recovery",
+  "started_at": "2026-12-05T21:00:18.100110+00:00",
+  "elapsed_seconds": 18.2137,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_review_recovery.py",
+    "tests/studio/test_jobs.py",
+    "tests/studio/test_import_jobs.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T210018100110Z-green-backend-recovery.log",
+  "terminal_recording": "20261205T210018100110Z-green-backend-recovery.cast",
+  "commit": "ca0c66e9d9cdddc7bb641cc93441eb35e6e8cd44"
+}

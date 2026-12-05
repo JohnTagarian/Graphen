@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796504418, "title": "12-final-review: green-backend-recovery", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_review_recovery.py tests/studio/test_jobs.py tests/studio/test_import_jobs.py -q --tb=short\r\n"]
+[17.3715, "o", ".........................                                                [100%]\r\n"]
+[17.3716, "o", "25 passed in 14.20s\r\n"]
+[18.2133, "o", "\r\n[exit 0]\r\n"]

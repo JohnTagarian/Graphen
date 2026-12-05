@@ -1,0 +1,19 @@
+{
+  "task": "11-acceptance",
+  "name": "final-installed-smoke",
+  "started_at": "2026-12-05T20:40:59.956747+00:00",
+  "elapsed_seconds": 10.7787,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "graphen-studio:local",
+    "sh",
+    "-c",
+    "pip check && graphen --help && python -c \"from importlib.resources import files;import graphen_sdk;assert files(\\\"graphen_studio\\\").joinpath(\\\"web/index.html\\\").is_file();assert \\\"site-packages\\\" in graphen_sdk.__file__;print(\\\"PASS installed CLI/static assets\\\")\""
+  ],
+  "log": "20261205T204059956747Z-final-installed-smoke.log",
+  "terminal_recording": "20261205T204059956747Z-final-installed-smoke.cast",
+  "commit": "67d2e7fff1cab734eb2c795fc76a3c8325d818ba"
+}

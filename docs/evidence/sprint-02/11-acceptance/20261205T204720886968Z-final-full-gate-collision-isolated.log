@@ -1,0 +1,8 @@
+$ docker run --rm --network host -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen -v /usr/bin/docker:/usr/bin/docker:ro -v /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins:ro -v /var/run/docker.sock:/var/run/docker.sock -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -e GRAPHEN_COMPOSE_REPO=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen -e GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1 -e GRAPHEN_STUDIO_PLUGIN_CACHE_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test graphen-studio-dev:sprint02 python -m pytest tests --run-neo4j -q -rs --tb=short --maxfail=1
+........................................................................ [ 27%]
+........................................................................ [ 54%]
+........................................................................ [ 82%]
+..............................................                           [100%]
+262 passed in 451.84s (0:07:31)
+
+[exit 0]

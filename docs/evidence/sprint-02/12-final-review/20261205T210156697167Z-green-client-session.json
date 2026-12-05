@@ -1,0 +1,28 @@
+{
+  "task": "12-final-review",
+  "name": "green-client-session",
+  "started_at": "2026-12-05T21:01:56.697167+00:00",
+  "elapsed_seconds": 21.6057,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/api.test.ts",
+    "src/PendingSubmissions.test.tsx",
+    "src/features/setup/recovery.test.tsx"
+  ],
+  "log": "20261205T210156697167Z-green-client-session.log",
+  "terminal_recording": "20261205T210156697167Z-green-client-session.cast",
+  "commit": "ca0c66e9d9cdddc7bb641cc93441eb35e6e8cd44"
+}

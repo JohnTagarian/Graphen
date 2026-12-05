@@ -1,0 +1,24 @@
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 01-fresh-setup
+Checkpoint: 02-pdf-v1-current
+Checkpoint: 03-graph-answer-verified-pdf
+Checkpoint: 04-manual-question-registration
+Checkpoint: 05-v2-ready-keeps-v1
+Checkpoint: 06-historical-query-after-v2
+Checkpoint: 07-impact-10-to-15-days
+PASS lifecycle: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for lifecycle
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (49.5s)
+
+  1 passed (51.6s)
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

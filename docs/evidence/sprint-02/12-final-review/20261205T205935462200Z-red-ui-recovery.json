@@ -1,0 +1,28 @@
+{
+  "task": "12-final-review",
+  "name": "red-ui-recovery",
+  "started_at": "2026-12-05T20:59:35.462200+00:00",
+  "elapsed_seconds": 6.4439,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/features/documents/recovery.test.tsx",
+    "src/features/setup/recovery.test.tsx",
+    "src/PendingSubmissions.test.tsx"
+  ],
+  "log": "20261205T205935462200Z-red-ui-recovery.log",
+  "terminal_recording": "20261205T205935462200Z-red-ui-recovery.cast",
+  "commit": "ca0c66e9d9cdddc7bb641cc93441eb35e6e8cd44"
+}

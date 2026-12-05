@@ -1,5 +1,7 @@
 # Sprint 2 — validation record
 
+**Final verified 2026-12-06:** 269 Python tests passed with Neo4j + Compose opt-ins, no skips; 21 frontend tests + production build passed; all 5 installed-browser phases passed. Source implementation `912f976`, runtime image `5026d73`. One fresh Terra/xhigh review; all five Important findings fixed by root with RED→GREEN, one Minor deferred.
+
 Implementation branch: `codex/graphen-studio-sprint-02`, based on `0286018`. Task 1–10 commits end at `49c071c`; Task 11 completes installed delivery and final review. Source of truth for exact tested revisions, UTC times, commands, exit codes and unedited output: [evidence index](evidence/sprint-02/index.html). A pre-commit test records its parent revision; the following delivery commit contains the tested diff.
 
 ## What exists
@@ -44,3 +46,11 @@ Tests substitute extraction/embedding/synthesis/comparison models; they establis
 Build note: the first replacement image build was cancelled when root storage filled; only two owned obsolete Sprint 2 images and their exact cache layer were removed. The locked rebuild then passed. A test-server import initially depended on pytest, which is correctly absent from the delivered runtime; acceptance doubles were made self-contained. These are harness/build corrections, not feature RED evidence.
 
 The complete opt-in suite after test dependency repair ran **260 passed / 1 failed**; the remaining failure was the acceptance reader racing first browser-session establishment after restart. The reader now waits for UI readiness. The final rebuilt-image whole-suite gate below supersedes this candidate result when it passes. Failed attempts and their actual results remain in Task 11.
+
+## Final fresh review
+
+Terra/xhigh reviewed frozen code `0286018..ca0c66e` read-only. Candidate installed whole-suite gate subsequently passed **262 tests**, no skips, with both real-Neo4j and Compose acceptance enabled. The reviewer found five Important GUI/session/idempotency recovery gaps; the root accepted all five and implemented one TDD fix pass in `912f976`. Backend recovery regression: **7 RED → 25 targeted GREEN** including existing queue/import checks. Client/GUI regressions: **4 + 3 RED → GREEN**; complete frontend now **21 passed + build passed**. Installed image rebuilt with these fixes; final full-suite verdict is **269 passed in 487.64s**, with all five installed-browser phases green.
+
+Deferred Minor: activation recovery reads only the first 1,000 documents and may describe a later document's current version as None. This affects the recovery message; activation writes still enforce CAS. No scale/throughput SLA is claimed. [Review/fix evidence](evidence/sprint-02/12-final-review/report.md).
+
+Test storage note: this host has little free root/Docker storage. Acceptance uses marker-owned bind data on `/home` and deterministic tiny embeddings. A fresh ordinary installation still needs space for Neo4j data and real embedding downloads; the test result does not establish that this nearly-full host can provision those default volumes. No unrelated images or user databases were cleaned.

@@ -1,0 +1,26 @@
+{
+  "task": "12-final-review",
+  "name": "red-client-recovery",
+  "started_at": "2026-12-05T20:58:38.347676+00:00",
+  "elapsed_seconds": 5.8833,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/api.test.ts"
+  ],
+  "log": "20261205T205838347676Z-red-client-recovery.log",
+  "terminal_recording": "20261205T205838347676Z-red-client-recovery.cast",
+  "commit": "ca0c66e9d9cdddc7bb641cc93441eb35e6e8cd44"
+}

@@ -21,4 +21,5 @@ Implementation: branch `codex/graphen-studio-sprint-02` in the managed Sprint 2 
 | 08 Query/evidence | 72 Python + 9 UI passed; real-Neo4j browser passed | [report and footage](08-query-evidence/report.md) |
 | 09 Impact | 88 Python + 13 UI passed; real-Neo4j browser passed | [report and footage](09-impact-reports/report.md) |
 | 10 SDK handoff | 92-case suite + filename fix/installed consumer passed; 14 UI passed | [report and footage](10-sdk-handoff/report.md) |
-| 11 Acceptance | Pending | Added when run |
+| 11 Acceptance | 262 passed, installed Compose/SDK/browser | [report and footage](11-acceptance/report.md) |
+| 12 Final review fixes | 269 passed + 21 UI/build + 5 browser phases | [review/fixes and footage](12-final-review/report.md) |

@@ -66,6 +66,12 @@ docker compose -f studio.compose.yaml up -d
 
 ข้อมูลอยู่ใน named volumes ห้ามใช้ `down -v` กับ installation ที่ต้องการเก็บ สำรอง Studio และ Neo4j volumes เป็นชุดเดียวกัน การลบเฉพาะ Studio identity แต่เก็บ DB จะเปิดต่อไม่ได้เพื่อป้องกันการสร้างรหัสใหม่ผิดชุด
 
+## ทำต่อเมื่อมีงานล้มเหลว
+
+- **Setup ล้มเหลวหลังล็อก embedding:** กลับหน้า Setup หรือ reload ระบบจะโหลด candidate ที่ตรงกับ pin เดิมให้ กด Initialize workspace เพื่อ retry แบบชัดเจน ไม่ต้องใส่ embedding ค่าเริ่มต้นทับ
+- **แก้ API key แล้ว retry import:** Save candidate → Test provider → Initialize workspace แล้วกลับ Documents → Saved previews → Reopen ต้นฉบับเดิม ใช้ Document ID/Version เดิมและยินยอมนำเข้าอีกครั้ง ห้ามอัปโหลดใหม่เพื่อ retry version เดิม เพราะ upload ใหม่เป็นคนละ source
+- **Response หาย/ไม่แน่ใจว่างานถูกรับแล้วหรือยัง:** ดู Unconfirmed requests → Check accepted job → Open accepted job ระบบอ่าน Job เดิมก่อน ไม่รัน RAG ใหม่ หากยังไม่พบ สามารถเลือก Retry original request โดยชัดเจน ซึ่งอาจเริ่มงานและเสียค่า API ได้ ฟอร์มที่เปลี่ยนคำถามจะถูกกันไว้จนแก้คำขอเดิมเสร็จ
+
 ## ถ้าติด
 
 ```bash

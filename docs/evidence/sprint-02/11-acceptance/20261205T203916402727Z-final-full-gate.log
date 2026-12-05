@@ -1,0 +1,54 @@
+$ docker run --rm --network host -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen -v /usr/bin/docker:/usr/bin/docker:ro -v /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins:ro -v /var/run/docker.sock:/var/run/docker.sock -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -e GRAPHEN_COMPOSE_REPO=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen -e GRAPHEN_STUDIO_RUN_COMPOSE_TESTS=1 -e GRAPHEN_STUDIO_PLUGIN_CACHE_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test graphen-studio-dev:sprint02 python -m pytest tests --run-neo4j -q -rs --tb=short
+........................................................................ [ 27%]
+.F...................................................................... [ 54%]
+........................................................................ [ 82%]
+..............................................                           [100%]
+=================================== FAILURES ===================================
+_____________ test_installed_compose_browser_lifecycle_and_restart _____________
+tests/studio/acceptance/test_compose_lifecycle.py:92: in test_installed_compose_browser_lifecycle_and_restart
+    collision.bind(('127.0.0.1', lab['port']))
+E   OSError: [Errno 98] Address already in use
+----------------------------- Captured stdout call -----------------------------
+Installed package paths: /usr/local/lib/python3.12/site-packages/graphen_sdk/__init__.py
+/usr/local/lib/python3.12/site-packages/graphen_studio/__init__.py
+
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 01-fresh-setup
+Checkpoint: 02-pdf-v1-current
+Checkpoint: 03-graph-answer-verified-pdf
+Checkpoint: 04-manual-question-registration
+Checkpoint: 05-v2-ready-keeps-v1
+Checkpoint: 06-historical-query-after-v2
+Checkpoint: 07-impact-10-to-15-days
+PASS lifecycle: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for lifecycle
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (1.1m)
+
+  1 passed (1.1m)
+
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 08-restored-original-query
+Checkpoint: 09-restored-report-no-replay
+PASS restore: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for restore
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (9.6s)
+
+  1 passed (11.6s)
+
+PASS installed host-style SDK reads exported historical 10-day snapshot while Studio current is 15 days
+
+1 failed, 261 passed in 392.93s (0:06:32)
+
+[exit 1]

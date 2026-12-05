@@ -1,0 +1,23 @@
+{
+  "task": "12-final-review",
+  "name": "green-ui-recovery",
+  "started_at": "2026-12-05T21:03:08.398337+00:00",
+  "elapsed_seconds": 28.0067,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "sh",
+    "-c",
+    "npm run test:unit -- --run && npm run build"
+  ],
+  "log": "20261205T210308398337Z-green-ui-recovery.log",
+  "terminal_recording": "20261205T210308398337Z-green-ui-recovery.cast",
+  "commit": "ca0c66e9d9cdddc7bb641cc93441eb35e6e8cd44"
+}

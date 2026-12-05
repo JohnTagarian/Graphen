@@ -1,0 +1,54 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_review_recovery.py -q --tb=short
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_______ test_saved_preparations_reopen_original_after_new_configuration ________
+tests/studio/test_review_recovery.py:24: in test_saved_preparations_reopen_original_after_new_configuration
+    assert response.status_code==200
+E   assert 404 == 200
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_______ test_pinned_failed_first_setup_exposes_matching_public_candidate _______
+tests/studio/test_review_recovery.py:44: in test_pinned_failed_first_setup_exposes_matching_public_candidate
+    recovered=response.json()['recovery_candidate']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'recovery_candidate'
+_ test_identical_transport_retry_after_settings_promotion_returns_original[/queries-body0] _
+tests/studio/test_review_recovery.py:68: in test_identical_transport_retry_after_settings_promotion_returns_original
+    assert second.status_code==202,second.text
+E   AssertionError: {"error":{"code":"IDEMPOTENCY_CONFLICT","message":"Key already used for different input","retryable":false,"job_id":null,"details":{}}}
+E   assert 409 == 202
+E    +  where 409 = <Response [409 Conflict]>.status_code
+_ test_identical_transport_retry_after_settings_promotion_returns_original[/activations-body1] _
+tests/studio/test_review_recovery.py:68: in test_identical_transport_retry_after_settings_promotion_returns_original
+    assert second.status_code==202,second.text
+E   AssertionError: {"error":{"code":"IDEMPOTENCY_CONFLICT","message":"Key already used for different input","retryable":false,"job_id":null,"details":{}}}
+E   assert 409 == 202
+E    +  where 409 = <Response [409 Conflict]>.status_code
+_ test_identical_transport_retry_after_settings_promotion_returns_original[/snapshots-body2] _
+tests/studio/test_review_recovery.py:68: in test_identical_transport_retry_after_settings_promotion_returns_original
+    assert second.status_code==202,second.text
+E   AssertionError: {"error":{"code":"IDEMPOTENCY_CONFLICT","message":"Key already used for different input","retryable":false,"job_id":null,"details":{}}}
+E   assert 409 == 202
+E    +  where 409 = <Response [409 Conflict]>.status_code
+_ test_identical_transport_retry_after_settings_promotion_returns_original[/reports-body3] _
+tests/studio/test_review_recovery.py:68: in test_identical_transport_retry_after_settings_promotion_returns_original
+    assert second.status_code==202,second.text
+E   AssertionError: {"error":{"code":"IDEMPOTENCY_CONFLICT","message":"Key already used for different input","retryable":false,"job_id":null,"details":{}}}
+E   assert 409 == 202
+E    +  where 409 = <Response [409 Conflict]>.status_code
+_ test_identical_transport_retry_after_settings_promotion_returns_original[/question-sets-body4] _
+tests/studio/test_review_recovery.py:68: in test_identical_transport_retry_after_settings_promotion_returns_original
+    assert second.status_code==202,second.text
+E   AssertionError: {"error":{"code":"IDEMPOTENCY_CONFLICT","message":"Key already used for different input","retryable":false,"job_id":null,"details":{}}}
+E   assert 409 == 202
+E    +  where 409 = <Response [409 Conflict]>.status_code
+=========================== short test summary info ============================
+FAILED tests/studio/test_review_recovery.py::test_saved_preparations_reopen_original_after_new_configuration
+FAILED tests/studio/test_review_recovery.py::test_pinned_failed_first_setup_exposes_matching_public_candidate
+FAILED tests/studio/test_review_recovery.py::test_identical_transport_retry_after_settings_promotion_returns_original[/queries-body0]
+FAILED tests/studio/test_review_recovery.py::test_identical_transport_retry_after_settings_promotion_returns_original[/activations-body1]
+FAILED tests/studio/test_review_recovery.py::test_identical_transport_retry_after_settings_promotion_returns_original[/snapshots-body2]
+FAILED tests/studio/test_review_recovery.py::test_identical_transport_retry_after_settings_promotion_returns_original[/reports-body3]
+FAILED tests/studio/test_review_recovery.py::test_identical_transport_retry_after_settings_promotion_returns_original[/question-sets-body4]
+7 failed in 4.79s
+
+[exit 1]

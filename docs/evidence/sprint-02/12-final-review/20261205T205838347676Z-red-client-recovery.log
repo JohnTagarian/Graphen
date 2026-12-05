@@ -1,0 +1,83 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run src/api.test.ts
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run src/api.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [31m❯[39m src/api.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 92[2mms[22m[39m
+[31m   [31m×[31m shares one in-flight session bootstrap for concurrent reads[39m[32m 60[2mms[22m[39m
+[31m   [31m×[31m refreshes stale cross-tab CSRF once and retries with the same job key[39m[32m 11[2mms[22m[39m
+[31m   [31m×[31m blocks changed input after a lost response until the accepted original job is resolved[39m[32m 4[2mms[22m[39m
+[31m   [31m×[31m clears a definitively rejected request so corrected input can use a fresh key[39m[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/api.test.ts[2m > [22mshares one in-flight session bootstrap for concurrent reads
+[31m[1mAssertionError[22m: expected 2 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m src/api.test.ts:[2m6:114[22m[39m
+    [90m  4|[39m it('shares one in-flight session bootstrap for concurrent reads',async…
+    [90m  5|[39m  let boot=0;vi.stubGlobal('fetch',vi.fn(async(url:string)=>{if(url.end…
+    [90m  6|[39m  const {api}=await import('./api');await Promise.all([api.request('/st…
+    [90m   |[39m                                                                                                                  [31m^[39m
+    [90m  7|[39m })[33m;[39m
+    [90m  8|[39m it('refreshes stale cross-tab CSRF once and retries with the same job …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/api.test.ts[2m > [22mrefreshes stale cross-tab CSRF once and retries with the same job key
+[31m[1mAssertionError[22m: promise rejected "Error: stale { …(2) }" instead of resolving[39m
+[36m [2m❯[22m src/api.test.ts:[2m10:87[22m[39m
+
+
+[31m[1mCaused by: Error[22m: stale[39m
+[36m [2m❯[22m Object.request src/api.ts:[2m10:58[22m[39m
+[90m [2m❯[22m submit src/api.ts:[2m22:154[22m[39m
+[90m [2m❯[22m src/api.test.ts:[2m10:39[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'CSRF_REJECTED', status: 403 }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/api.test.ts[2m > [22mblocks changed input after a lost response until the accepted original job is resolved
+[31m[1mAssertionError[22m: expected [Function] to throw error matching /previous|pending|unconfirmed/i but got 'response lost after accept'[39m
+
+[32m- Expected:[39m
+/previous|pending|unconfirmed/i
+
+[31m+ Received:[39m
+"response lost after accept"
+
+[36m [2m❯[22m src/api.test.ts:[2m14:176[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/api.test.ts[2m > [22mclears a definitively rejected request so corrected input can use a fresh key
+[31m[1mAssertionError[22m: expected '64849f5b-23df-4f55-83ff-cac0c6a7c78f' not to be '64849f5b-23df-4f55-83ff-cac0c6a7c78f' // Object.is equality[39m
+[36m [2m❯[22m src/api.test.ts:[2m19:172[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[90m (4)[39m
+[2m   Start at [22m 20:58:41
+[2m   Duration [22m 2.36s[2m (transform 129ms, setup 366ms, import 51ms, tests 92ms, environment 1.56s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 1]

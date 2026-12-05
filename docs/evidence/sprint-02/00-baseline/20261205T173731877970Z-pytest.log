@@ -1,0 +1,7 @@
+$ env PYTHONPATH=src /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests -q -p no:cacheprovider --tb=short
+ssssssssssssssssssssssssssssssssssssssssssssssssssss.................... [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+95 passed, 52 skipped in 9.43s
+
+[exit 0]

@@ -1,0 +1,24 @@
+# Sprint 2 evidence
+
+User authorized implementation on 2026-12-06, with test reports and footage for retrospective review.
+
+[Open the offline terminal replay viewer](index.html).
+
+Every command run through `scripts/evidence_run.py` stores an unedited combined-output `.log`, command/exit/time/revision `.json`, and timestamped asciicast `.cast` terminal recording. A failing RED run is expected TDD evidence, not a successful test result. No GUI footage is claimed for SDK-only steps. GUI tasks will add actual Playwright screenshots, video and traces, labelled with deterministic model use.
+
+Implementation: branch `codex/graphen-studio-sprint-02` in the managed Sprint 2 worktree. The plan/architecture define the target; task folders and this index report only observed results. Evidence is retained rather than deleted with Superpowers scratch state, per the user's explicit request.
+
+| Task | Status | Evidence |
+|---|---|---|
+| 00 baseline | 95 passed / 52 opt-in tests skipped | [baseline folder](00-baseline/) |
+| 01 SDK catalog/identity | Pending | Added when run |
+| 02 Report creation callback | Pending | Added when run |
+| 03 Persistent jobs/storage | Pending | Added when run |
+| 04 Local startup/API/UI | Pending | Added when run |
+| 05 Worker/setup | Pending | Added when run |
+| 06 Upload/preview | Pending | Added when run |
+| 07 Ingest/activation | Pending | Added when run |
+| 08 Query/evidence | Pending | Added when run |
+| 09 Impact | Pending | Added when run |
+| 10 SDK handoff | Pending | Added when run |
+| 11 Acceptance | Pending | Added when run |

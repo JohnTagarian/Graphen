@@ -1,0 +1,60 @@
+{
+  "retrieved": "2026-12-05",
+  "assets": {
+    "python": {
+      "source": "https://www.python.org/community/logos/",
+      "url": "https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/community/logos/python-logo-only.png",
+      "file": "python.png",
+      "display_file": "python.png"
+    },
+    "fastapi": {
+      "source": "https://fastapi.tiangolo.com/",
+      "url": "https://fastapi.tiangolo.com/img/logo-margin/logo-teal.png",
+      "file": "fastapi.png",
+      "display_file": "fastapi.png"
+    },
+    "vite": {
+      "source": "https://vite.dev/",
+      "url": "https://vite.dev/assets/vite-dark.D2ACe7TL.svg",
+      "file": "vite.svg",
+      "display_file": "vite.png",
+      "processing": "Official vector rasterized to PNG with PyMuPDF; no redrawing"
+    },
+    "neo4j": {
+      "source": "https://neo4j.com/",
+      "url": "https://dist.neo4j.com/wp-content/uploads/20230926084108/Logo_FullColor_RGB_TransBG.svg",
+      "file": "neo4j.svg",
+      "display_file": "neo4j.png",
+      "processing": "Official vector rasterized to PNG with PyMuPDF; no redrawing"
+    },
+    "sqlite": {
+      "source": "https://www.sqlite.org/",
+      "url": "https://sqlite.org/images/sqlite370_banner.svg",
+      "file": "sqlite.svg",
+      "display_file": "sqlite.png",
+      "processing": "Official vector rasterized to PNG with PyMuPDF; no redrawing"
+    },
+    "react": {
+      "source": "https://react.dev/",
+      "file": "react.svg",
+      "extraction": "official-page inline SVG; standalone dimensions; currentColor retained",
+      "display_file": "react.png",
+      "processing": "Official vector rasterized to PNG with PyMuPDF; no redrawing"
+    },
+    "typescript": {
+      "source": "https://www.typescriptlang.org/branding/",
+      "url": "https://www.typescriptlang.org/branding/typescript-design-assets.zip",
+      "archive_member": "ts-logo-512.png",
+      "file": "typescript.png",
+      "display_file": "typescript.png",
+      "vector_member": "ts-logo-512.svg"
+    },
+    "docker": {
+      "source": "https://www.docker.com/company/newsroom/media-resources/",
+      "file": "docker.svg",
+      "extraction": "official-page inline SVG; standalone dimensions; currentColor retained",
+      "display_file": "docker.png",
+      "processing": "Official vector rasterized to PNG with PyMuPDF; no redrawing"
+    }
+  }
+}

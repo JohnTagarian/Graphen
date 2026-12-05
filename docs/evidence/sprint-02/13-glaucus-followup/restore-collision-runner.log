@@ -1,0 +1,19 @@
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 08-restored-original-query
+Checkpoint: 09-restored-report-no-replay
+PASS restore-collision: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for restore-collision
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (4.2s)
+
+  1 passed (5.7s)
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

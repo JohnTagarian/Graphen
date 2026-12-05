@@ -205,7 +205,7 @@ label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { flex-dir
 fieldset { margin: var(--space-4) 0; padding: var(--space-4) var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-control); }
 legend { padding: 0 var(--space-2); color: var(--color-muted); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
 
-details { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-bg); }
+details { min-width: 0; overflow-wrap: anywhere; margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-bg); }
 summary { min-height: 28px; color: var(--color-heading); cursor: pointer; }
 details[open] > summary { margin-bottom: var(--space-3); }
 

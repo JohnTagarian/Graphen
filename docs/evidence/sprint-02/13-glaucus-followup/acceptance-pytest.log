@@ -1,0 +1,91 @@
+Installed package paths: /usr/local/lib/python3.12/site-packages/graphen_sdk/__init__.py
+/usr/local/lib/python3.12/site-packages/graphen_studio/__init__.py
+
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 00-first-setup-failed-after-pin
+Checkpoint: 00-pinned-candidate-recovered-after-refresh
+PASS setup-recovery: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for setup-recovery
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (24.7s)
+
+  1 passed (27.4s)
+
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 01-fresh-setup
+Checkpoint: 02-pdf-v1-current
+Checkpoint: 03-graph-answer-verified-pdf
+Checkpoint: 04-manual-question-registration
+Checkpoint: 05-v2-ready-keeps-v1
+Checkpoint: 06-historical-query-after-v2
+Checkpoint: 07-impact-10-to-15-days
+PASS lifecycle: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for lifecycle
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (52.8s)
+
+  1 passed (55.5s)
+
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 10-import-failed-revoked-key
+Checkpoint: 11-same-original-retried-after-key-correction
+Checkpoint: 12-cross-tab-cookie-change-recovered
+Checkpoint: 13-changed-request-blocked-until-resolution
+Checkpoint: 14-accepted-original-resolved-explicit-new-request
+PASS recovery: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for recovery
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (27.1s)
+
+  1 passed (29.4s)
+
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 08-restored-original-query
+Checkpoint: 09-restored-report-no-replay
+PASS restore: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for restore
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (9.6s)
+
+  1 passed (11.3s)
+
+PASS installed host-style SDK reads exported historical 10-day snapshot while Studio current is 15 days
+
+
+> graphen-studio-ui@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+Checkpoint: 08-restored-original-query
+Checkpoint: 09-restored-report-no-replay
+PASS restore-collision: installed Studio/SDK + real Neo4j/APOC/GDS; deterministic model doubles, zero paid calls
+Runner retains trace and video for restore-collision
+  ✓  1 tests/e2e/studio.spec.ts:9:1 › installed local Studio lifecycle and retained results (4.2s)
+
+  1 passed (5.7s)
+
+PASS retained volumes after restart and port collision; no auth rotation
+.
+1 passed in 274.67s (0:04:34)

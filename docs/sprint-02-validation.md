@@ -54,3 +54,7 @@ Terra/xhigh reviewed frozen code `0286018..ca0c66e` read-only. Candidate install
 Former deferred Minor (fixed 2026-12-06 follow-up): activation recovery read only the first 1,000 documents. It now pages the SDK catalog until the document is found; covered by `tests/studio/test_activation_recovery.py` (RED→GREEN, dev-image default suite 197 passed / 74 opt-in skipped). The real-Neo4j/Compose/browser gates and image `5026d73` predate this change and were not re-run. Activation writes still enforce CAS. No scale/throughput SLA is claimed. [Review/fix evidence](evidence/sprint-02/12-final-review/report.md).
 
 Test storage note: this host has little free root/Docker storage. Acceptance uses marker-owned bind data on `/home` and deterministic tiny embeddings. A fresh ordinary installation still needs space for Neo4j data and real embedding downloads; the test result does not establish that this nearly-full host can provision those default volumes. No unrelated images or user databases were cleaned.
+
+## Glaucus follow-up 2026-12-06
+
+GUI restyled to the React-Portfolio design system and activation-recovery paging fixed on branch `JohnTagarian/continue-handoff-kb`. Rebuilt image passed the installed Compose acceptance with all five browser phases (274.67s, model doubles, no paid calls); frontend 21 tests + build passed. Whole-suite real-Neo4j gate not re-run. Evidence: [13-glaucus-followup](evidence/sprint-02/13-glaucus-followup/README.md).

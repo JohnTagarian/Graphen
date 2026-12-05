@@ -1,0 +1,24 @@
+{
+  "task": "06-document-preview",
+  "name": "green-suite",
+  "started_at": "2026-12-05T18:16:35.699151+00:00",
+  "elapsed_seconds": 40.5306,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T181635699151Z-green-suite.log",
+  "terminal_recording": "20261205T181635699151Z-green-suite.cast",
+  "commit": "4f0c6149059a6a83bbd0b516cbeb5bc815d10a11"
+}

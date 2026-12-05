@@ -1,0 +1,4 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796494727, "title": "06-document-preview: browser", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/documents.mjs\r\n"]
+[7.2969, "o", "PASS: upload / exact preview / rejected format through HTTP and serial worker; no model calls.\r\n"]
+[8.1465, "o", "\r\n[exit 0]\r\n"]

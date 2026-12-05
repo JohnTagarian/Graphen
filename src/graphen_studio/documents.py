@@ -1,0 +1,142 @@
+"""Bounded uploads and deterministic page-local preparation, without model calls."""
+from bisect import bisect_right,bisect_left
+import codecs
+import hashlib
+from io import BytesIO
+from pathlib import Path
+import re
+import unicodedata
+from uuid import uuid4
+from pypdf import PdfReader
+from .models import Upload,PreparedChunk,PreparedManifest,OperationOutcome,ResultRef,StudioError
+from .storage import canonical
+
+MAX_UPLOAD_BYTES=20*1024*1024
+MAX_PAGES=200
+MAX_TEXT=5_000_000
+MAX_CHUNKS=1000
+CHUNKER_VERSION='page-paragraph-v1'
+
+
+def normalize(text): return unicodedata.normalize('NFC',text.replace('\r\n','\n').replace('\r','\n'))
+
+
+def chunk_config(chunk_size,overlap):
+    if type(chunk_size) is not int or not 200<=chunk_size<=4000 or type(overlap) is not int or not 0<=overlap<=min(500,chunk_size-1):
+        raise StudioError('INVALID_CHUNK_CONFIG','Chunk size must be 200..4000; overlap 0..min(500,size-1)',422)
+
+
+def _chunks(text,*,chunk_size,overlap,page_number):
+    chunk_config(chunk_size,overlap)
+    boundaries=[match.end() for match in re.finditer(r'\n{2,}',text)]
+    start=0;index=0
+    while start<len(text):
+        hard_end=min(start+chunk_size,len(text));end=hard_end
+        if hard_end<len(text):
+            floor=start+max(overlap+1,chunk_size//2)
+            candidate=bisect_right(boundaries,hard_end)-1
+            if candidate>=0 and boundaries[candidate]>=floor:end=boundaries[candidate]
+        chunk=text[start:end]
+        if chunk.strip():
+            yield PreparedChunk(input_index=index,text=chunk,page_number=page_number,source_start=start,source_end=end)
+            index+=1
+        if end==len(text):break
+        start=end-overlap
+
+
+def chunk_page(text,*,chunk_size,overlap,page_number):
+    return list(_chunks(text,chunk_size=chunk_size,overlap=overlap,page_number=page_number))
+
+
+class DocumentService:
+    def __init__(self,store):self.store=store
+
+    def upload(self,stream,original_name):
+        name=unicodedata.normalize('NFC',original_name)
+        if not name or len(name)>255 or name in ('.','..') or any(c in name for c in '/\\') or any(ord(c)<32 or ord(c)==127 for c in name):
+            raise StudioError('INVALID_FILENAME','Use a filename without paths or control characters',422)
+        suffix=Path(name).suffix.lower()
+        if suffix not in ('.txt','.md','.pdf'):raise StudioError('UNSUPPORTED_FORMAT','Use UTF-8 TXT/MD or a text PDF',415)
+        decoder=codecs.getincrementaldecoder('utf-8-sig')('strict') if suffix!='.pdf' else None
+        prefix=bytearray()
+        def validate(block,final):
+            if len(prefix)<5:prefix.extend(block[:5-len(prefix)])
+            if decoder:
+                try:
+                    text=decoder.decode(block,final=final)
+                    if '\x00' in text: raise UnicodeError('binary text')
+                except UnicodeError as exc:raise StudioError('INVALID_ENCODING','Text files must contain UTF-8 text',415) from exc
+            elif (len(prefix)>=5 or final) and prefix!=b'%PDF-':
+                raise StudioError('INVALID_PDF','File does not have a PDF header',415)
+        uid=str(uuid4());relative=f'uploads/{uid}/original'
+        size,digest=self.store.files.copy_stream(relative,stream,limit=MAX_UPLOAD_BYTES,validate=validate)
+        upload=Upload(id=uid,original_name=name,size=size,sha256=digest,relative_path=relative)
+        self.store.insert_record('uploads',uid,upload)
+        return upload
+
+    def get_upload(self,upload_id):return self.store.record('uploads',upload_id,Upload)
+
+    def get_manifest(self,manifest_id):return self.store.record('prepared_manifests',manifest_id,PreparedManifest)
+
+    def list_chunks(self,manifest_id,*,limit=50,offset=0):
+        if type(limit)is not int or not 1<=limit<=1000 or type(offset)is not int or offset<0:
+            raise StudioError('INVALID_PAGE','Invalid chunk pagination',422)
+        manifest=self.get_manifest(manifest_id)
+        values=self.store.files.read_json(manifest.chunks_path)
+        return [PreparedChunk.model_validate(value) for value in values[offset:offset+limit]]
+
+    def _pages(self,upload):
+        raw=self.store.files.read(upload.relative_path)
+        suffix=Path(upload.original_name).suffix.lower()
+        if suffix!='.pdf':
+            try:yield None,normalize(raw.decode('utf-8-sig'))
+            except UnicodeError as exc:raise StudioError('INVALID_ENCODING','Text must be UTF-8',415) from exc
+        else:
+            try:
+                reader=PdfReader(BytesIO(raw))
+                if reader.is_encrypted:raise StudioError('PDF_ENCRYPTED','Encrypted PDFs are unsupported; upload an unencrypted copy',415)
+                if len(reader.pages)>MAX_PAGES:raise StudioError('PDF_TOO_MANY_PAGES','PDF exceeds 200 pages',413)
+                for index,page in enumerate(reader.pages):yield index+1,normalize(page.extract_text() or '')
+            except StudioError:raise
+            except Exception as exc:raise StudioError('INVALID_PDF','Unable to extract PDF text; use a valid text PDF',415) from exc
+
+    def prepare(self,upload_id,*,chunk_size=1200,overlap=150):
+        chunk_config(chunk_size,overlap)
+        upload=self.get_upload(upload_id)
+        pages=[];chunks=[];warnings=[];total=0
+        for page_number,text in self._pages(upload):
+            total+=len(text)
+            if total>MAX_TEXT:raise StudioError('TEXT_TOO_LARGE','Normalized text exceeds 5,000,000 code points',413)
+            pages.append(dict(page_number=page_number,text=text))
+            if not text.strip():
+                warnings.append(dict(id=f'empty-page:{page_number}',code='EMPTY_PAGE',page_number=page_number,message='No text extracted on this page; OCR is not supported'))
+            for chunk in _chunks(text,chunk_size=chunk_size,overlap=overlap,page_number=page_number):
+                chunks.append(chunk.model_copy(update={'input_index':len(chunks)}))
+                if len(chunks)>MAX_CHUNKS:raise StudioError('TOO_MANY_CHUNKS','Preparation exceeds 1000 chunks; split the document or adjust chunking',413)
+        if not chunks:raise StudioError('NO_TEXT','No usable text found; scanned PDFs require OCR outside Studio',422)
+        parser='pypdf-v1' if Path(upload.original_name).suffix.lower()=='.pdf' else 'utf8-v1'
+        params=dict(chunk_size=chunk_size,overlap=overlap)
+        identity=dict(upload_id=upload.id,original_name=upload.original_name,upload_sha256=upload.sha256,parser_version=parser,chunker_version=CHUNKER_VERSION,chunk_params=params,pages_with_normalized_text=pages,chunks_with_offsets=[c.model_dump() for c in chunks])
+        mid=hashlib.sha256(canonical(identity).encode()).hexdigest()
+        # The single worker serializes preparation. A repeated upload/config reuses the saved record.
+        try:return self.get_manifest(mid)
+        except StudioError as exc:
+            if exc.status!=404:raise
+        pages_path=f'prepared/{mid}/pages.json';chunks_path=f'prepared/{mid}/chunks.json'
+        for path,value in [(pages_path,pages),(chunks_path,[c.model_dump() for c in chunks])]:
+            try:self.store.files.write_json(path,value)
+            except StudioError as exc:
+                # Crash after immutable file publication may leave an unreferenced, exact file.
+                if exc.code!='IMMUTABLE_FILE' or self.store.files.read_json(path)!=value:raise
+        manifest=PreparedManifest(manifest_id=mid,upload_id=upload.id,parser_version=parser,chunker_version=CHUNKER_VERSION,config=params,normalized_pages_path=pages_path,chunks_path=chunks_path,warnings=warnings,chunk_count=len(chunks))
+        self.store.insert_record('prepared_manifests',mid,manifest,extra={'upload_id':upload.id})
+        return manifest
+
+    def source(self,manifest_id):
+        manifest=self.get_manifest(manifest_id);upload=self.get_upload(manifest.upload_id)
+        return dict(studio_upload_id=upload.id,original_name=upload.original_name,file_sha256=upload.sha256,prepared_manifest_id=manifest.manifest_id,parser_version=manifest.parser_version,chunker_version=manifest.chunker_version)
+
+    def prepare_job(self,job,adapter):
+        self.store.jobs.set_stage(job.id,'parsing and preparing')
+        manifest=self.prepare(**job.payload)
+        return OperationOutcome(result_ref=ResultRef(kind='preparation',id=manifest.manifest_id))

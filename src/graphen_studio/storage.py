@@ -51,6 +51,29 @@ class FileStore:
                 os.unlink(temp,dir_fd=parent)
         return relative
 
+    def copy_stream(self, relative, stream, *, limit, validate=None):
+        import hashlib
+        size=0;digest=hashlib.sha256()
+        with self.parent(relative,create=True) as (parent,name):
+            temp='.tmp-'+str(uuid4())
+            fd=os.open(temp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=parent)
+            try:
+                with os.fdopen(fd,'wb') as output:
+                    while True:
+                        block=stream.read(65536)
+                        if not block: break
+                        size+=len(block)
+                        if size>limit: raise StudioError('UPLOAD_TOO_LARGE','File exceeds the 20 MiB limit',413)
+                        if validate: validate(block,False)
+                        output.write(block);digest.update(block)
+                    if validate: validate(b'',True)
+                    output.flush();os.fsync(output.fileno())
+                try: os.link(temp,name,src_dir_fd=parent,dst_dir_fd=parent,follow_symlinks=False)
+                except FileExistsError as exc: raise StudioError('IMMUTABLE_FILE','Stored file already exists',409) from exc
+                os.fsync(parent)
+            finally: os.unlink(temp,dir_fd=parent)
+        return size,digest.hexdigest()
+
     def read(self, relative: str) -> bytes:
         with self.parent(relative) as (parent,name):
             fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent)

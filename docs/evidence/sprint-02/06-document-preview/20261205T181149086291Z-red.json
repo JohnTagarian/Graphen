@@ -1,0 +1,25 @@
+{
+  "task": "06-document-preview",
+  "name": "red",
+  "started_at": "2026-12-05T18:11:49.086291+00:00",
+  "elapsed_seconds": 7.3167,
+  "exit_code": 2,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_document_preparation.py",
+    "tests/studio/test_upload_api.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T181149086291Z-red.log",
+  "terminal_recording": "20261205T181149086291Z-red.cast",
+  "commit": "4f0c6149059a6a83bbd0b516cbeb5bc815d10a11"
+}

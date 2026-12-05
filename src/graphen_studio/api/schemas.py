@@ -37,3 +37,13 @@ class CandidateInput(RequestModel):
 
 class CandidateRef(RequestModel):
     candidate_id: str
+
+
+class PrepareInput(RequestModel):
+    chunk_size: int = Field(default=1200,ge=200,le=4000)
+    overlap: int = Field(default=150,ge=0,le=500)
+
+    @model_validator(mode='after')
+    def overlap_bound(self):
+        if self.overlap>=self.chunk_size:raise ValueError('Overlap must be smaller than size')
+        return self

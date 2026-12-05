@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796494647, "title": "06-document-preview: green-wire-stream", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_document_preparation.py tests/studio/test_upload_api.py -q --tb=short\r\n"]
+[15.1353, "o", ".................                                                        [100%]\r\n"]
+[15.14, "o", "17 passed in 10.85s\r\n"]
+[15.9244, "o", "\r\n[exit 0]\r\n"]

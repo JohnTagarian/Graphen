@@ -1,0 +1,25 @@
+{
+  "task": "06-document-preview",
+  "name": "green-ui-final",
+  "started_at": "2026-12-05T18:17:52.811067+00:00",
+  "elapsed_seconds": 8.1307,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run"
+  ],
+  "log": "20261205T181752811067Z-green-ui-final.log",
+  "terminal_recording": "20261205T181752811067Z-green-ui-final.cast",
+  "commit": "4f0c6149059a6a83bbd0b516cbeb5bc815d10a11"
+}

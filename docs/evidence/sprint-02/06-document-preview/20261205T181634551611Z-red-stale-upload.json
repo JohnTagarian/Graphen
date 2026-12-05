@@ -1,0 +1,26 @@
+{
+  "task": "06-document-preview",
+  "name": "red-stale-upload",
+  "started_at": "2026-12-05T18:16:34.551611+00:00",
+  "elapsed_seconds": 6.7886,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/features/documents/index.test.tsx"
+  ],
+  "log": "20261205T181634551611Z-red-stale-upload.log",
+  "terminal_recording": "20261205T181634551611Z-red-stale-upload.cast",
+  "commit": "4f0c6149059a6a83bbd0b516cbeb5bc815d10a11"
+}

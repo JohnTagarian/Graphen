@@ -1,0 +1,26 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [32m✓[39m src/JobView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 100[2mms[22m[39m
+ [32m✓[39m src/features/setup/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 530[2mms[22m[39m
+   [33m[2m✓[22m[39m saves a candidate, clears the key, and requires an explicit provider test [33m 525[2mms[22m[39m
+ [32m✓[39m src/features/documents/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 540[2mms[22m[39m
+   [33m[2m✓[22m[39m uploads without SDK calls and requires explicit preparation before preview [33m 530[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 18:17:56
+[2m   Duration [22m 3.88s[2m (transform 663ms, setup 1.01s, import 677ms, tests 1.17s, environment 7.08s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 0]

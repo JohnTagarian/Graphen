@@ -1,0 +1,52 @@
+from urllib.parse import quote
+from fastapi import APIRouter,Request,UploadFile,File,Header
+from fastapi.responses import Response
+from fastapi.concurrency import run_in_threadpool
+from starlette.datastructures import UploadFile as StarletteUploadFile
+from starlette.exceptions import HTTPException
+from ...models import StudioError
+from ...documents import DocumentService
+from ...jobs import JobService
+from ..schemas import PrepareInput,Limit,Offset
+router=APIRouter()
+
+
+@router.post('/uploads',status_code=201)
+async def upload(request:Request):
+    try: form=await request.form(max_files=1,max_fields=0)
+    except HTTPException as exc:
+        if exc.status_code==413:raise StudioError('UPLOAD_TOO_LARGE','Upload exceeds the request budget',413) from exc
+        raise StudioError('VALIDATION_ERROR','Upload one file field named file',422) from exc
+    try:
+        values=list(form.multi_items())
+        if len(values)!=1 or values[0][0]!='file' or not isinstance(values[0][1],StarletteUploadFile):
+            raise StudioError('VALIDATION_ERROR','Upload one file field named file',422)
+        file=values[0][1]
+        value=await run_in_threadpool(DocumentService(request.app.state.store).upload,file.file,file.filename or '')
+        return dict(upload_id=value.id,name=value.original_name,size=value.size,sha256=value.sha256)
+    finally:await form.close()
+
+
+@router.post('/uploads/{upload_id}/prepare',status_code=202)
+def prepare(request:Request,upload_id:str,body:PrepareInput,idempotency_key:str=Header(default='')):
+    service=DocumentService(request.app.state.store)
+    service.get_upload(upload_id)
+    return JobService(service.store).enqueue('prepare',{'upload_id':upload_id,**body.model_dump()},None,idempotency_key)
+
+
+@router.get('/preparations/{manifest_id}')
+def preparation(request:Request,manifest_id:str):
+    value=DocumentService(request.app.state.store).get_manifest(manifest_id)
+    return value.model_dump(exclude={'normalized_pages_path','chunks_path','created_at'})
+
+
+@router.get('/preparations/{manifest_id}/chunks')
+def chunks(request:Request,manifest_id:str,limit:Limit=50,offset:Offset=0):
+    return dict(items=DocumentService(request.app.state.store).list_chunks(manifest_id,limit=limit,offset=offset),limit=limit,offset=offset)
+
+
+@router.get('/uploads/{upload_id}/original')
+def original(request:Request,upload_id:str):
+    service=DocumentService(request.app.state.store);upload=service.get_upload(upload_id)
+    return Response(service.store.files.read(upload.relative_path),media_type='application/octet-stream',
+                    headers={'Content-Disposition':"attachment; filename*=UTF-8''"+quote(upload.original_name,safe=''),'Cache-Control':'no-store'})

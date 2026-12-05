@@ -8,7 +8,7 @@ from ..models import StudioError
 from ..storage import StudioStore
 from .errors import install_errors,error_response
 from .security import LocalSecurity
-from .routes import status,jobs,settings
+from .routes import status,jobs,settings,documents
 
 
 def create_app(root:Path,*,adapter_factory=None)->FastAPI:
@@ -48,6 +48,7 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
     app.include_router(status.router,prefix='/api/v1')
     app.include_router(jobs.router,prefix='/api/v1')
     app.include_router(settings.router,prefix='/api/v1')
+    app.include_router(documents.router,prefix='/api/v1')
     @app.api_route('/api/{path:path}',methods=['GET','POST','PUT','PATCH','DELETE','OPTIONS','HEAD'])
     def missing_api(path:str):
         raise StudioError('NOT_FOUND','Resource not found',404)
@@ -60,6 +61,8 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
         if not path or not file.is_file(): file=web/'index.html'
         if not file.is_file(): raise StudioError('UI_NOT_BUILT','Build the Studio UI first',503)
         return FileResponse(file)
+    from .security import UploadBudgetMiddleware
+    app.add_middleware(UploadBudgetMiddleware,root=store.root,security=security)
     return app
 
 

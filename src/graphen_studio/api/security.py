@@ -37,3 +37,48 @@ class LocalSecurity:
         if request.method not in ('GET','HEAD','OPTIONS'):
             if origin!=self.origin or not cookie or not hmac.compare_digest(request.headers.get('x-csrf-token',''),self.csrf(cookie)):
                 raise StudioError('CSRF_REJECTED','Reload Studio and submit from its local page',403)
+
+
+class UploadBudgetMiddleware:
+    """Bound ASGI upload bytes before multipart parsing; spool only on local storage."""
+    def __init__(self,app,*,root,security):
+        self.app,self.root,self.security=app,root,security
+
+    async def __call__(self,scope,receive,send):
+        if scope['type']!='http' or scope['method']!='POST' or scope['path']!='/api/v1/uploads':
+            return await self.app(scope,receive,send)
+        from starlette.requests import Request
+        from tempfile import SpooledTemporaryFile
+        from ..documents import MAX_UPLOAD_BYTES
+        from .errors import error_response
+        try:
+            request=Request(scope)
+            self.security.check(request)
+            budget=MAX_UPLOAD_BYTES+65536
+            length=request.headers.get('content-length')
+            if length is not None:
+                try:size=int(length)
+                except ValueError:raise StudioError('MALFORMED_REQUEST','Invalid content length',400)
+                if size<0:raise StudioError('MALFORMED_REQUEST','Invalid content length',400)
+                if size>budget:raise StudioError('UPLOAD_TOO_LARGE','Upload exceeds the request budget',413)
+            with SpooledTemporaryFile(max_size=1024*1024,dir=self.root) as spool:
+                received=0
+                while True:
+                    message=await receive()
+                    if message['type']=='http.disconnect':raise StudioError('UPLOAD_INTERRUPTED','Upload was disconnected',400)
+                    block=message.get('body',b'');received+=len(block)
+                    if received>budget:raise StudioError('UPLOAD_TOO_LARGE','Upload exceeds the request budget',413)
+                    spool.write(block)
+                    if not message.get('more_body',False):break
+                spool.seek(0)
+                remaining=received
+                delivered=False
+                async def replay_receive():
+                    nonlocal remaining,delivered
+                    if delivered:return await receive()
+                    block=spool.read(min(65536,remaining));remaining-=len(block)
+                    delivered=remaining==0
+                    return {'type':'http.request','body':block,'more_body':remaining>0}
+                await self.app(scope,replay_receive,send)
+        except StudioError as exc:
+            await error_response(exc)(scope,receive,send)

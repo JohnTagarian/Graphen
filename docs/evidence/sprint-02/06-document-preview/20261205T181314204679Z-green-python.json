@@ -1,0 +1,25 @@
+{
+  "task": "06-document-preview",
+  "name": "green-python",
+  "started_at": "2026-12-05T18:13:14.204679+00:00",
+  "elapsed_seconds": 10.0772,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_document_preparation.py",
+    "tests/studio/test_upload_api.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T181314204679Z-green-python.log",
+  "terminal_recording": "20261205T181314204679Z-green-python.cast",
+  "commit": "4f0c6149059a6a83bbd0b516cbeb5bc815d10a11"
+}

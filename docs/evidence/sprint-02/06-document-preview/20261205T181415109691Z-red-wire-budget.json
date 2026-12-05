@@ -1,0 +1,24 @@
+{
+  "task": "06-document-preview",
+  "name": "red-wire-budget",
+  "started_at": "2026-12-05T18:14:15.109691+00:00",
+  "elapsed_seconds": 9.4192,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_upload_api.py::test_upload_wire_budget_and_unknown_multipart_fields",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T181415109691Z-red-wire-budget.log",
+  "terminal_recording": "20261205T181415109691Z-red-wire-budget.cast",
+  "commit": "4f0c6149059a6a83bbd0b516cbeb5bc815d10a11"
+}

@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796494522, "title": "06-document-preview: green-api-budget", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_document_preparation.py tests/studio/test_upload_api.py -q --tb=short\r\n"]
+[12.0222, "o", "...............                                                          [100%]\r\n"]
+[12.0224, "o", "15 passed in 8.39s\r\n"]
+[12.8304, "o", "\r\n[exit 0]\r\n"]

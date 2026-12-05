@@ -14,7 +14,8 @@ class Worker:
     def __init__(self,store,adapter_factory=default_adapter):
         self.store,self.adapter_factory=store,adapter_factory
         self.configuration=ConfigurationService(store)
-        self.handlers={'setup':self.setup,'provider_test':self.provider_test}
+        from .documents import DocumentService
+        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job}
         self.adapter=None;self.generation=None
         self._stop=threading.Event()
 

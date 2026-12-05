@@ -1,0 +1,13 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796494455, "title": "06-document-preview: red-wire-budget", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_upload_api.py::test_upload_wire_budget_and_unknown_multipart_fields -q --tb=short\r\n"]
+[8.6397, "o", "F                                                                        [100%]\r\n"]
+[8.6399, "o", "=================================== FAILURES ===================================\r\n"]
+[8.6399, "o", "_____________ test_upload_wire_budget_and_unknown_multipart_fields _____________\r\n"]
+[8.64, "o", "tests/studio/test_upload_api.py:36: in test_upload_wire_budget_and_unknown_multipart_fields\r\n"]
+[8.64, "o", "    assert response.status_code==413\r\n"]
+[8.64, "o", "E   assert 422 == 413\r\n"]
+[8.6401, "o", "E    +  where 422 = <Response [422 Unprocessable Content]>.status_code\r\n"]
+[8.6401, "o", "=========================== short test summary info ============================\r\n"]
+[8.6401, "o", "FAILED tests/studio/test_upload_api.py::test_upload_wire_budget_and_unknown_multipart_fields\r\n"]
+[8.6402, "o", "1 failed in 4.49s\r\n"]
+[9.4189, "o", "\r\n[exit 1]\r\n"]

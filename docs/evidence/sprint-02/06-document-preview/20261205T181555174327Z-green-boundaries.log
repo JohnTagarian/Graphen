@@ -1,0 +1,166 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_document_preparation.py tests/studio/test_upload_api.py -q --tb=short
+................F                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_chunked_upload_without_content_length_is_bounded _____________
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 125, in receive_or_disconnect
+    message = await wrap(wrapped_receive)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 120, in wrap
+    result = await func()
+             ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 84, in wrapped_receive
+    chunk = await stream.__anext__()
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/starlette/requests.py", line 243, in stream
+    message = await self._receive()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/graphen_studio/api/app.py", line 50, in bounded_receive
+    if received>budget:raise HTTPException(413)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+starlette.exceptions.HTTPException: 413: Request Entity Too Large
+
+The above exception was the direct cause of the following exception:
+
+  + Exception Group Traceback (most recent call last):
+  |   File "/app/tests/studio/test_upload_api.py", line 48, in test_chunked_upload_without_content_length_is_bounded
+  |     response=client.post('/api/v1/uploads',content=body(),headers={'Origin':'http://127.0.0.1:17300','X-CSRF-Token':csrf,'Content-Type':'multipart/form-data; boundary=boundary'})
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/httpx2/_client.py", line 1204, in post
+  |     return self.request(
+  |            ^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/testclient.py", line 518, in request
+  |     return super().request(
+  |            ^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/httpx2/_client.py", line 794, in request
+  |     return self.send(request, auth=auth, follow_redirects=follow_redirects)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/httpx2/_client.py", line 991, in send
+  |     raise exc
+  |   File "/usr/local/lib/python3.12/site-packages/httpx2/_client.py", line 985, in send
+  |     response.read()
+  |   File "/usr/local/lib/python3.12/site-packages/httpx2/_models.py", line 891, in read
+  |     self._content = b"".join(self.iter_bytes())
+  |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/httpx2/_models.py", line 907, in iter_bytes
+  |     for raw_bytes in self.iter_raw():
+  |                      ^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/httpx2/_models.py", line 962, in iter_raw
+  |     for raw_stream_bytes in self.stream:
+  |                             ^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/httpx2/_client.py", line 138, in __iter__
+  |     yield from self._stream
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/testclient.py", line 384, in iter_body
+  |     exit_stack.close()
+  |   File "/usr/local/lib/python3.12/contextlib.py", line 618, in close
+  |     self.__exit__(None, None, None)
+  |   File "/usr/local/lib/python3.12/contextlib.py", line 610, in __exit__
+  |     raise exc_details[1]
+  |   File "/usr/local/lib/python3.12/contextlib.py", line 595, in __exit__
+  |     if cb(*exc_details):
+  |        ^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/testclient.py", line 399, in close_app
+  |     raise exception
+  |   File "/usr/local/lib/python3.12/site-packages/anyio/from_thread.py", line 272, in _call_func
+  |     retval = await retval_or_awaitable
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/testclient.py", line 366, in run_app
+  |     await self.app(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+  |     await super().__call__(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+  |     await self.middleware_stack(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+  |     raise exc
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+  |     await self.app(scope, receive, _send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+  |     await self.app(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+  |     await self.app(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+  |     response = await self.dispatch_func(request, call_next)
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/app/src/graphen_studio/api/app.py", line 53, in boundary
+  |     response=await call_next(request)
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+  |     raise app_exc from app_exc.__cause__ or app_exc.__context__
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+  |     await self.app(scope, receive_or_disconnect, send_no_error)
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+  |     raise exc
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+  |     await app(scope, receive, sender)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+  |     await self.app(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+  |     await self.middleware_stack(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 2930, in app
+  |     await route.handle(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 1917, in handle
+  |     await self.original_router.handle(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 3016, in handle
+  |     await included_router._handle_selected(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 1946, in _handle_selected
+  |     await original_route.handle(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 1374, in handle
+  |     await effective_context.app(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 176, in app
+  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+  |     raise exc
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+  |     await app(scope, receive, sender)
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 162, in app
+  |     response = await f(request)
+  |                ^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 763, in app
+  |     raw_response = await run_endpoint_function(
+  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 382, in run_endpoint_function
+  |     return await dependant.call(**values)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/app/src/graphen_studio/api/routes/documents.py", line 16, in upload
+  |     try: form=await request.form(max_files=1,max_fields=0)
+  |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/requests.py", line 294, in _get_form
+  |     self._form = await multipart_parser.parse()
+  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/formparsers.py", line 265, in parse
+  |     async for chunk in self.stream:
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/requests.py", line 243, in stream
+  |     message = await self._receive()
+  |               ^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 117, in receive_or_disconnect
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 125, in receive_or_disconnect
+    |     message = await wrap(wrapped_receive)
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 120, in wrap
+    |     result = await func()
+    |              ^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/base.py", line 84, in wrapped_receive
+    |     chunk = await stream.__anext__()
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.12/site-packages/starlette/requests.py", line 243, in stream
+    |     message = await self._receive()
+    |               ^^^^^^^^^^^^^^^^^^^^^
+    |   File "/app/src/graphen_studio/api/app.py", line 50, in bounded_receive
+    |     if received>budget:raise HTTPException(413)
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^
+    | starlette.exceptions.HTTPException: 413: Request Entity Too Large
+    +------------------------------------
+=========================== short test summary info ============================
+FAILED tests/studio/test_upload_api.py::test_chunked_upload_without_content_length_is_bounded
+1 failed, 16 passed in 14.07s
+
+[exit 1]

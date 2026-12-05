@@ -1,0 +1,26 @@
+{
+  "task": "06-document-preview",
+  "name": "browser",
+  "started_at": "2026-12-05T18:18:47.267582+00:00",
+  "elapsed_seconds": 8.148,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "node",
+    "tests/e2e/documents.mjs"
+  ],
+  "log": "20261205T181847267582Z-browser.log",
+  "terminal_recording": "20261205T181847267582Z-browser.cast",
+  "commit": "4f0c6149059a6a83bbd0b516cbeb5bc815d10a11"
+}

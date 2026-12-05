@@ -1,0 +1,13 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_upload_api.py::test_upload_wire_budget_and_unknown_multipart_fields -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_upload_wire_budget_and_unknown_multipart_fields _____________
+tests/studio/test_upload_api.py:36: in test_upload_wire_budget_and_unknown_multipart_fields
+    assert response.status_code==413
+E   assert 422 == 413
+E    +  where 422 = <Response [422 Unprocessable Content]>.status_code
+=========================== short test summary info ============================
+FAILED tests/studio/test_upload_api.py::test_upload_wire_budget_and_unknown_multipart_fields
+1 failed in 4.49s
+
+[exit 1]

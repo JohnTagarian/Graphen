@@ -1,0 +1,4 @@
+$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/documents.mjs
+PASS: upload / exact preview / rejected format through HTTP and serial worker; no model calls.
+
+[exit 0]

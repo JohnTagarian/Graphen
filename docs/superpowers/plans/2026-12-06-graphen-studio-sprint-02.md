@@ -180,7 +180,7 @@ assert reopened.get(job_id).state == "interrupted"
 
 **Interfaces:** `DocumentService(store).upload(stream,original_name)->Upload`, `prepare(upload_id,*,chunk_size=1200,overlap=150)->PreparedManifest`, `get_manifest(id)`, `list_chunks(id,*,limit=50,offset=0)`. Pure `chunk_page(text,*,chunk_size,overlap,page_number)->list[PreparedChunk]` implements LLD §3 verbatim. Register prepare handler (generation null permitted); upload/prepare/preview/original endpoints exactly K-04/08.
 
-- [ ] **Step 1 — Write failing tests:** UTF-8 BOM/CRLF/NFC; `test_chunk_offsets_cover_normalized_page_and_always_advance` with overlap=size-1, whitespace/paragraph boundaries and page separation; `test_equal_bytes_distinct_uploads_keep_their_originals`; `test_reprepare_same_upload_same_manifest`; encrypted/all-empty/mixed-empty PDFs; exceed each exact 20MiB/200-page/5M-code-point/1000-chunk budget without truncation; original filename/path traversal rejected.
+- [x] **Step 1 — Write failing tests:** UTF-8 BOM/CRLF/NFC; `test_chunk_offsets_cover_normalized_page_and_always_advance` with overlap=size-1, whitespace/paragraph boundaries and page separation; `test_equal_bytes_distinct_uploads_keep_their_originals`; `test_reprepare_same_upload_same_manifest`; encrypted/all-empty/mixed-empty PDFs; exceed each exact 20MiB/200-page/5M-code-point/1000-chunk budget without truncation; original filename/path traversal rejected.
 
 ```python
 assert first_upload_manifest.id != second_upload_manifest.id
@@ -188,10 +188,10 @@ assert each.text == normalized_page[each.source_start:each.source_end]
 assert sdk_calls == []  # preview never extracts with LLM
 ```
 
-- [ ] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/studio/test_document_preparation.py tests/studio/test_upload_api.py -q`.
-- [ ] **Step 3 — Implement:** bounded spool and UUID paths; page-normalize once, precompute paragraph ends, enforce limits before publishing immutable prepared files. Hash includes upload_id/name; compact source references manifest, never duplicate all locations per occurrence. UI previews saved exact text and warnings; no in-place text edits. Original uses same-origin attachment, safe headers and missing-file 404.
-- [ ] **Step 4 — Verify:** Python + Documents UI tests and frontend build. Expected accurate page/index offsets, separate equal-byte provenance, no SDK call before explicit import confirmation. Synthetic PDF fixtures created in tests, no user documents sent externally.
-- [ ] **Step 5 — Commit:** `feat: prepare uploaded documents with traceable chunk previews`. Done: user can preview supported files and see actionable parser failures.
+- [x] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/studio/test_document_preparation.py tests/studio/test_upload_api.py -q`.
+- [x] **Step 3 — Implement:** bounded spool and UUID paths; page-normalize once, precompute paragraph ends, enforce limits before publishing immutable prepared files. Hash includes upload_id/name; compact source references manifest, never duplicate all locations per occurrence. UI previews saved exact text and warnings; no in-place text edits. Original uses same-origin attachment, safe headers and missing-file 404.
+- [x] **Step 4 — Verify:** Python + Documents UI tests and frontend build. Expected accurate page/index offsets, separate equal-byte provenance, no SDK call before explicit import confirmation. Synthetic PDF fixtures created in tests, no user documents sent externally.
+- [x] **Step 5 — Commit:** `feat: prepare uploaded documents with traceable chunk previews`. Done: user can preview supported files and see actionable parser failures.
 
 ### Task 7: Connect ingestion, catalogs and manual activation
 

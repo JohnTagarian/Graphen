@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "modelCalls": 0,
+  "adapter": "test fixture; prepare uses no SDK adapter",
+  "checks": [
+    "Unicode filename",
+    "bounded upload",
+    "explicit preparation",
+    "exact normalized chunk text",
+    "HTML escaped",
+    "completed job",
+    "unsupported format error",
+    "stale preview cleared"
+  ]
+}

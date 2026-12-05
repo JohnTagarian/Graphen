@@ -1,0 +1,24 @@
+{
+  "task": "08-query-evidence",
+  "name": "red",
+  "started_at": "2026-12-05T18:40:00.581674+00:00",
+  "elapsed_seconds": 5.4821,
+  "exit_code": 2,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_query_runs.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T184000581674Z-red.log",
+  "terminal_recording": "20261205T184000581674Z-red.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

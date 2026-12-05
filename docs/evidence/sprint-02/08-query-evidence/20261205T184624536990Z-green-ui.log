@@ -1,0 +1,33 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [32m✓[39m src/JobView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 112[2mms[22m[39m
+ [32m✓[39m src/features/activity/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 132[2mms[22m[39m
+ [32m✓[39m src/features/playground/EvidencePanel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 560[2mms[22m[39m
+   [33m[2m✓[22m[39m links only saved chunk citations and escapes source/model HTML [33m 549[2mms[22m[39m
+ [32m✓[39m src/features/documents/ImportForm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 788[2mms[22m[39m
+   [33m[2m✓[22m[39m requires cost confirmation and every warning before immutable import [33m 702[2mms[22m[39m
+ [32m✓[39m src/features/setup/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 799[2mms[22m[39m
+   [33m[2m✓[22m[39m saves a candidate, clears the key, and requires an explicit provider test [33m 791[2mms[22m[39m
+ [32m✓[39m src/features/documents/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 760[2mms[22m[39m
+   [33m[2m✓[22m[39m uploads without SDK calls and requires explicit preparation before preview [33m 747[2mms[22m[39m
+ [32m✓[39m src/features/playground/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 873[2mms[22m[39m
+   [33m[2m✓[22m[39m opening history and changing form scope never reruns or rewrites the saved answer [33m 864[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 18:46:30
+[2m   Duration [22m 7.23s[2m (transform 4.34s, setup 2.21s, import 6.91s, tests 4.02s, environment 26.59s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 0]

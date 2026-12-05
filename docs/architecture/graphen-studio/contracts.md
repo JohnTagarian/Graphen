@@ -89,6 +89,8 @@ Completed means operation-specific success, not generic SDK call return: failed 
 
 Worker persists one `QueryExecution {id:UUID,job_id,config_generation,snapshot_id,elapsed_ms,result:RetrievalResult}`. Elapsed measured with monotonic clock across snapshot resolution+SDK query, excludes queue waiting, includes retrieval/answer overhead; no pure-retrieval latency label. `GET /queries[/{id}]` reads saved rows, never reruns. RetrievalResult fields and nested EvidenceSource are existing SDK models, serialized with JSON enum values. No evidence is valid completed data; provider/backend errors fail job.
 
+`GET /queries/{id}/source?chunk_id=...&occurrence_id=...` returns the saved text/source plus optional verified upload/page/offset mapping (LLD EvidenceView); missing returned occurrence is 404. It never queries by similarity or reruns retrieval.
+
 UI resolves citations only against that saved result's chunk IDs. Source resolution uses `document_id,version,input_index` and SDK source JSON. Page/file maps only when Studio recognizes a corresponding immutable manifest and source hash. No page or source inferred from vector similarity/rank. `GET /uploads/{id}/original` is same-origin attachment; missing file 404 does not remove result text. No exposed HTML or embedded PDF viewer.
 
 ## K-07 — Question sets and reports

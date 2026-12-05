@@ -128,3 +128,12 @@ class RecoveryObservation(Record):
     can_confirm_domain_success: bool = False
     retry_action: str | None = None
     message: str
+
+
+class EvidenceView(Record):
+    text: str
+    source: dict
+    upload_id: str | None = None
+    page_number: int | None = None
+    source_start: int | None = None
+    source_end: int | None = None

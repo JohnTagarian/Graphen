@@ -1,0 +1,26 @@
+{
+  "task": "08-query-evidence",
+  "name": "red-ui",
+  "started_at": "2026-12-05T18:44:54.787928+00:00",
+  "elapsed_seconds": 7.4832,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/features/playground"
+  ],
+  "log": "20261205T184454787928Z-red-ui.log",
+  "terminal_recording": "20261205T184454787928Z-red-ui.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

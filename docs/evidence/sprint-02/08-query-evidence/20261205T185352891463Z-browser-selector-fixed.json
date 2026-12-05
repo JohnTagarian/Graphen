@@ -1,0 +1,26 @@
+{
+  "task": "08-query-evidence",
+  "name": "browser-selector-fixed",
+  "started_at": "2026-12-05T18:53:52.891463+00:00",
+  "elapsed_seconds": 14.5678,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "node",
+    "tests/e2e/queries.mjs"
+  ],
+  "log": "20261205T185352891463Z-browser-selector-fixed.log",
+  "terminal_recording": "20261205T185352891463Z-browser-selector-fixed.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

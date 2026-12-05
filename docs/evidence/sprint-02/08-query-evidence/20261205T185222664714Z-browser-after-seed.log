@@ -1,0 +1,17 @@
+$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/queries.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('Retrieval', { exact: true })
+
+    at /app/studio/frontend/tests/e2e/queries.mjs:22:50 {
+  log: [ "  - waiting for getByLabel('Retrieval', { exact: true })" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.23.0
+
+[exit 1]

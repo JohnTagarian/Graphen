@@ -1,0 +1,24 @@
+{
+  "task": "08-query-evidence",
+  "name": "green-unit",
+  "started_at": "2026-12-05T18:41:28.202420+00:00",
+  "elapsed_seconds": 18.5736,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_query_runs.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T184128202420Z-green-unit.log",
+  "terminal_recording": "20261205T184128202420Z-green-unit.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

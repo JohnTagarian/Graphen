@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "database": "marked test-owned Neo4j",
+  "models": "deterministic extraction, embedding and synthesis; no paid calls",
+  "missingOriginalHttpStatus": 404,
+  "checks": [
+    "graph current answer with page1",
+    "form snapshot change keeps old answer",
+    "explicit v2 vector chunks page2",
+    "missing original retains saved text",
+    "refresh does not rerun",
+    "empty snapshot completes no_evidence",
+    "no browser runtime errors"
+  ]
+}

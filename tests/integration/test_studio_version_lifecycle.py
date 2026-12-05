@@ -13,14 +13,37 @@ from graphen_studio.worker import Worker
 from .support import PumpExtractor,TinyEmbedder
 
 
+class FixtureModel:
+    def bind(self,**kwargs):return self
+    def invoke(self,messages):
+        from types import SimpleNamespace
+        last=messages[-1]
+        content=last.get('content','') if isinstance(last,dict) else last[1]
+        try:payload=json.loads(content)
+        except (ValueError,TypeError):payload={}
+        if 'selected_evidence' in payload:
+            evidence=payload['selected_evidence']
+            answer=' '.join(item['text']+' ['+item['chunk_id']+']' for item in evidence)
+            return SimpleNamespace(content=json.dumps({'parts':[],'final_answer':answer}))
+        return SimpleNamespace(content=json.dumps({'verdict':'uncertain','reason':'Deterministic test comparison'}))
+
+
 class ModelDoubleAdapter(SDKAdapter):
     extractor_type=PumpExtractor
+    def __init__(self,config):
+        super().__init__(config)
+        from graphen_sdk.retrieval.encoder import QueryEncoder
+        self.engine._query_encoder=QueryEncoder(config.embedding,embedder=TinyEmbedder())
     def validate_embedding(self):pass
     def provider_test(self):pass
     def ingest(self,payload):
         from graphen_sdk.versioning import ingestion
         with patch.object(ingestion,'build_extractor',lambda c:self.extractor_type()),patch.object(ingestion,'SentenceTransformerEmbedder',lambda c:TinyEmbedder()):
             return super().ingest(payload)
+    def query(self,*args,**kwargs):
+        from graphen_sdk.retrieval import query
+        with patch.object(query,'_build_llm',lambda config:FixtureModel()):
+            return super().query(*args,**kwargs)
 
 
 def configured(ws,root,monkeypatch):

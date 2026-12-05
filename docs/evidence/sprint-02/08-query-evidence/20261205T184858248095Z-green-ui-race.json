@@ -1,0 +1,25 @@
+{
+  "task": "08-query-evidence",
+  "name": "green-ui-race",
+  "started_at": "2026-12-05T18:48:58.248095+00:00",
+  "elapsed_seconds": 10.2885,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run"
+  ],
+  "log": "20261205T184858248095Z-green-ui-race.log",
+  "terminal_recording": "20261205T184858248095Z-green-ui-race.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

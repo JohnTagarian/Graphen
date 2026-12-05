@@ -1,0 +1,24 @@
+{
+  "task": "08-query-evidence",
+  "name": "green-atomic-provenance",
+  "started_at": "2026-12-05T18:46:47.848976+00:00",
+  "elapsed_seconds": 17.2356,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_query_runs.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T184647848976Z-green-atomic-provenance.log",
+  "terminal_recording": "20261205T184647848976Z-green-atomic-provenance.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

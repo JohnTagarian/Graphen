@@ -1,0 +1,13 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796496135, "title": "08-query-evidence: red-snapshot-mismatch", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_query_runs.py::test_wrong_snapshot_result_is_not_saved_as_requested_scope -q --tb=short\r\n"]
+[5.0052, "o", "F                                                                        [100%]\r\n"]
+[5.0053, "o", "=================================== FAILURES ===================================\r\n"]
+[5.0053, "o", "__________ test_wrong_snapshot_result_is_not_saved_as_requested_scope __________\r\n"]
+[5.0053, "o", "tests/studio/test_query_runs.py:118: in test_wrong_snapshot_result_is_not_saved_as_requested_scope\r\n"]
+[5.0054, "o", "    with pytest.raises(StudioError) as error:query.execute(query_job(service.store,generation,'requested-snapshot'))\r\n"]
+[5.0054, "o", "         ^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n"]
+[5.0054, "o", "E   Failed: DID NOT RAISE StudioError\r\n"]
+[5.0055, "o", "=========================== short test summary info ============================\r\n"]
+[5.0055, "o", "FAILED tests/studio/test_query_runs.py::test_wrong_snapshot_result_is_not_saved_as_requested_scope\r\n"]
+[5.0055, "o", "1 failed in 1.98s\r\n"]
+[5.7321, "o", "\r\n[exit 1]\r\n"]

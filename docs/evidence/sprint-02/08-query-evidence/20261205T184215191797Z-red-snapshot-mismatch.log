@@ -1,0 +1,13 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_query_runs.py::test_wrong_snapshot_result_is_not_saved_as_requested_scope -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_wrong_snapshot_result_is_not_saved_as_requested_scope __________
+tests/studio/test_query_runs.py:118: in test_wrong_snapshot_result_is_not_saved_as_requested_scope
+    with pytest.raises(StudioError) as error:query.execute(query_job(service.store,generation,'requested-snapshot'))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE StudioError
+=========================== short test summary info ============================
+FAILED tests/studio/test_query_runs.py::test_wrong_snapshot_result_is_not_saved_as_requested_scope
+1 failed in 1.98s
+
+[exit 1]

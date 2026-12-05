@@ -1,0 +1,29 @@
+{
+  "task": "08-query-evidence",
+  "name": "red-integration",
+  "started_at": "2026-12-05T18:42:45.826388+00:00",
+  "elapsed_seconds": 13.2172,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/integration/test_studio_query_evidence.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T184245826388Z-red-integration.log",
+  "terminal_recording": "20261205T184245826388Z-red-integration.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

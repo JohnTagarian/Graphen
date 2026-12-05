@@ -1,0 +1,24 @@
+{
+  "task": "08-query-evidence",
+  "name": "red-snapshot-mismatch",
+  "started_at": "2026-12-05T18:42:15.191797+00:00",
+  "elapsed_seconds": 5.7323,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_query_runs.py::test_wrong_snapshot_result_is_not_saved_as_requested_scope",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T184215191797Z-red-snapshot-mismatch.log",
+  "terminal_recording": "20261205T184215191797Z-red-snapshot-mismatch.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

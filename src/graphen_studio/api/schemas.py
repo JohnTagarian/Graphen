@@ -75,3 +75,12 @@ class ActivationInput(DomainRequest):
 class SnapshotInput(RequestModel):
     label: str | None = Field(default=None,max_length=200)
     retry_of: str | None = None
+
+
+class QueryInput(RequestModel):
+    question: str = Field(min_length=1,max_length=20000)
+    tool: Literal['graph','vector'] = 'graph'
+    output: Literal['answer','chunks'] = 'answer'
+    top_k: int = Field(default=5,ge=1,le=100,strict=True)
+    snapshot_id: DomainIdentifier | None = None
+    retry_of: str | None = None

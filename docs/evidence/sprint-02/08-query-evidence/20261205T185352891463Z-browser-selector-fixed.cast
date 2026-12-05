@@ -1,0 +1,4 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796496832, "title": "08-query-evidence: browser-selector-fixed", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/queries.mjs\r\n"]
+[13.5465, "o", "PASS: graph/vector snapshot queries, verified PDF pages, saved evidence after original 404, no_evidence completed.\r\n"]
+[14.5676, "o", "\r\n[exit 0]\r\n"]

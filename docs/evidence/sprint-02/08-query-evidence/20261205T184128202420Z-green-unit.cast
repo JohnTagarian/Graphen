@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796496088, "title": "08-query-evidence: green-unit", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_query_runs.py -q --tb=short\r\n"]
+[17.5957, "o", "......                                                                   [100%]\r\n"]
+[17.6002, "o", "6 passed in 13.42s\r\n"]
+[18.5722, "o", "\r\n[exit 0]\r\n"]

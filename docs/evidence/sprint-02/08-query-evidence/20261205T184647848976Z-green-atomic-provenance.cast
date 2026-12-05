@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796496407, "title": "08-query-evidence: green-atomic-provenance", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_query_runs.py -q --tb=short\r\n"]
+[16.4267, "o", "........                                                                 [100%]\r\n"]
+[16.4305, "o", "8 passed in 12.15s\r\n"]
+[17.2349, "o", "\r\n[exit 0]\r\n"]

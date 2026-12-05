@@ -1,0 +1,23 @@
+{
+  "task": "08-query-evidence",
+  "name": "ui-build-delivery",
+  "started_at": "2026-12-05T18:56:59.564830+00:00",
+  "elapsed_seconds": 10.4196,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "build"
+  ],
+  "log": "20261205T185659564830Z-ui-build-delivery.log",
+  "terminal_recording": "20261205T185659564830Z-ui-build-delivery.cast",
+  "commit": "4379d6c6c9034cdfb3fc68883de61dd32958f30e"
+}

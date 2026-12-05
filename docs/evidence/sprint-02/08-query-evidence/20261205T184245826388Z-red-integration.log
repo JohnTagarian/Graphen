@@ -1,0 +1,25 @@
+$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/integration/test_studio_query_evidence.py --run-neo4j -q --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_saved_historical_query_and_source_survive_current_change[graph] _____
+tests/integration/test_studio_query_evidence.py:20: in test_saved_historical_query_and_source_survive_current_change
+    job=execute(worker,store);assert job.state=='completed'
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'failed' == 'completed'
+E     
+E     - completed
+E     + failed
+____ test_saved_historical_query_and_source_survive_current_change[vector] _____
+tests/integration/test_studio_query_evidence.py:20: in test_saved_historical_query_and_source_survive_current_change
+    job=execute(worker,store);assert job.state=='completed'
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'failed' == 'completed'
+E     
+E     - completed
+E     + failed
+=========================== short test summary info ============================
+FAILED tests/integration/test_studio_query_evidence.py::test_saved_historical_query_and_source_survive_current_change[graph]
+FAILED tests/integration/test_studio_query_evidence.py::test_saved_historical_query_and_source_survive_current_change[vector]
+2 failed in 10.02s
+
+[exit 1]

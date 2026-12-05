@@ -15,7 +15,8 @@ class Worker:
         self.store,self.adapter_factory=store,adapter_factory
         self.configuration=ConfigurationService(store)
         from .documents import DocumentService
-        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job,'ingest':DocumentService(store).ingest_job,'activate':self.activate,'capture_snapshot':self.capture_snapshot}
+        from .queries import QueryService
+        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job,'ingest':DocumentService(store).ingest_job,'activate':self.activate,'capture_snapshot':self.capture_snapshot,'query':QueryService(store,None).job_handler}
         self.adapter=None;self.generation=None
         self._stop=threading.Event()
 

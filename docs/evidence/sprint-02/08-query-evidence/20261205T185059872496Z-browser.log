@@ -1,0 +1,12 @@
+$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/queries.mjs
+file:///app/studio/frontend/tests/e2e/queries.mjs:11
+ for(let i=0;i<50;i++){try{const r=await fetch(origin+'/',{signal:AbortSignal.timeout(1000)});if(r.ok)break}catch{}if(i===49)throw new Error('Fixture not ready');await new Promise(r=>setTimeout(r,200))}
+                                                                                                                                   ^
+
+Error: Fixture not ready
+    at file:///app/studio/frontend/tests/e2e/queries.mjs:11:132
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.23.0
+
+[exit 1]

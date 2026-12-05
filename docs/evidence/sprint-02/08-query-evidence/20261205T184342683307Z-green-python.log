@@ -1,0 +1,5 @@
+$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_query_runs.py tests/integration/test_studio_query_evidence.py --run-neo4j -q --tb=short
+.........                                                                [100%]
+9 passed in 29.25s
+
+[exit 0]

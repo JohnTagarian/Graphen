@@ -1,0 +1,30 @@
+{
+  "task": "05-worker-setup",
+  "name": "green-final",
+  "started_at": "2026-12-05T18:09:13.128327+00:00",
+  "elapsed_seconds": 29.432,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio",
+    "tests/integration/test_studio_setup.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T180913128327Z-green-final.log",
+  "terminal_recording": "20261205T180913128327Z-green-final.cast",
+  "commit": "0feb4a5b61e395621f292d32771a11478f308f86"
+}

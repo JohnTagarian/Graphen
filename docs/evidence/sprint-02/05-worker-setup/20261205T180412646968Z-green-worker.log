@@ -1,0 +1,5 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_configuration.py tests/studio/test_worker.py tests/studio/test_setup_api.py -q --tb=short
+........                                                                 [100%]
+8 passed in 8.14s
+
+[exit 0]

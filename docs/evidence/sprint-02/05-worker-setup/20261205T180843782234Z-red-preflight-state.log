@@ -1,0 +1,15 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_worker.py::test_failure_before_pin_preserves_previous_active_state -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_failure_before_pin_preserves_previous_active_state ____________
+tests/studio/test_worker.py:107: in test_failure_before_pin_preserves_previous_active_state
+    assert store.installation().setup_state=='ready'
+E   AssertionError: assert 'degraded' == 'ready'
+E     
+E     - ready
+E     + degraded
+=========================== short test summary info ============================
+FAILED tests/studio/test_worker.py::test_failure_before_pin_preserves_previous_active_state
+1 failed in 1.74s
+
+[exit 1]

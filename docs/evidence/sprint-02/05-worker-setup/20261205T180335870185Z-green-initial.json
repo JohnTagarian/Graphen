@@ -1,0 +1,26 @@
+{
+  "task": "05-worker-setup",
+  "name": "green-initial",
+  "started_at": "2026-12-05T18:03:35.870185+00:00",
+  "elapsed_seconds": 6.2962,
+  "exit_code": 2,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_configuration.py",
+    "tests/studio/test_worker.py",
+    "tests/studio/test_setup_api.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T180335870185Z-green-initial.log",
+  "terminal_recording": "20261205T180335870185Z-green-initial.cast",
+  "commit": "9c2d1c02baa30e30f217fa6d6042eae2bf8c9de8"
+}

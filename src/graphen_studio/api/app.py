@@ -8,7 +8,7 @@ from ..models import StudioError
 from ..storage import StudioStore
 from .errors import install_errors,error_response
 from .security import LocalSecurity
-from .routes import status,jobs
+from .routes import status,jobs,settings
 
 
 def create_app(root:Path,*,adapter_factory=None)->FastAPI:
@@ -17,7 +17,12 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
     security=LocalSecurity(store.files.read('private/session-key'),os.environ.get('GRAPHEN_STUDIO_ORIGIN','http://127.0.0.1:17300'))
     @asynccontextmanager
     async def lifespan(app):
-        yield
+        from ..worker import Supervisor
+        from ..sdk_adapter import default_adapter
+        supervisor=Supervisor(store,adapter_factory or default_adapter)
+        supervisor.start();app.state.supervisor=supervisor
+        try: yield
+        finally: supervisor.stop()
     app=FastAPI(title='Graphen Studio',docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
     app.state.store=store
     app.state.adapter_factory=adapter_factory
@@ -42,6 +47,7 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
         return response
     app.include_router(status.router,prefix='/api/v1')
     app.include_router(jobs.router,prefix='/api/v1')
+    app.include_router(settings.router,prefix='/api/v1')
     @app.api_route('/api/{path:path}',methods=['GET','POST','PUT','PATCH','DELETE','OPTIONS','HEAD'])
     def missing_api(path:str):
         raise StudioError('NOT_FOUND','Resource not found',404)

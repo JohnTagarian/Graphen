@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "adapter": "test-only deterministic FakeAdapter, no DB or external provider calls",
+  "checks": [
+    "candidate form",
+    "write-only key cleared",
+    "explicit test",
+    "setup job",
+    "ready state",
+    "embedding lock",
+    "no browser runtime errors"
+  ]
+}

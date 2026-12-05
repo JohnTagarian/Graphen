@@ -1,0 +1,26 @@
+{
+  "task": "05-worker-setup",
+  "name": "red-ui",
+  "started_at": "2026-12-05T18:04:37.333392+00:00",
+  "elapsed_seconds": 5.5502,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/features/setup/index.test.tsx"
+  ],
+  "log": "20261205T180437333392Z-red-ui.log",
+  "terminal_recording": "20261205T180437333392Z-red-ui.cast",
+  "commit": "0feb4a5b61e395621f292d32771a11478f308f86"
+}

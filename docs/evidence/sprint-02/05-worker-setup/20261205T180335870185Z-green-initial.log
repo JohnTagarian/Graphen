@@ -1,0 +1,35 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_configuration.py tests/studio/test_worker.py tests/studio/test_setup_api.py -q --tb=short
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting tests/studio/test_setup_api.py ________________
+/usr/local/lib/python3.12/site-packages/_pytest/python.py:528: in importtestmodule
+    mod = import_path(
+/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:640: in import_path
+    importlib.import_module(module_name)
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests/studio/test_setup_api.py:2: in <module>
+    from graphen_studio.api.app import create_app
+src/graphen_studio/api/app.py:11: in <module>
+    from .routes import status,jobs,settings
+E     File "/app/src/graphen_studio/api/routes/status.py", line 12
+E       checks=[json.loads(r[0]) for r in db.execute('SELECT record_json FROM checks WHERE name IN ('database','plugins','indexes','embedding','provider') ORDER BY name')]
+E                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   SyntaxError: invalid syntax. Perhaps you forgot a comma?
+=========================== short test summary info ============================
+ERROR tests/studio/test_setup_api.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.92s
+
+[exit 2]

@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796493988, "title": "05-worker-setup: green-suite", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio tests/integration/test_studio_setup.py --run-neo4j -q --tb=short\r\n"]
+[35.3277, "o", ".............................                                            [100%]\r\n"]
+[35.3407, "o", "29 passed in 28.90s\r\n"]
+[36.6691, "o", "\r\n[exit 0]\r\n"]

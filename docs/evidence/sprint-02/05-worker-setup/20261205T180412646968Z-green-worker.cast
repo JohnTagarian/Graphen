@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796493852, "title": "05-worker-setup: green-worker", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_configuration.py tests/studio/test_worker.py tests/studio/test_setup_api.py -q --tb=short\r\n"]
+[11.3674, "o", "........                                                                 [100%]\r\n"]
+[11.371, "o", "8 passed in 8.14s\r\n"]
+[12.1432, "o", "\r\n[exit 0]\r\n"]

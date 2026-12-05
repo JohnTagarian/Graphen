@@ -1,0 +1,24 @@
+{
+  "task": "05-worker-setup",
+  "name": "red-preflight-state",
+  "started_at": "2026-12-05T18:08:43.782234+00:00",
+  "elapsed_seconds": 5.0494,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_worker.py::test_failure_before_pin_preserves_previous_active_state",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T180843782234Z-red-preflight-state.log",
+  "terminal_recording": "20261205T180843782234Z-red-preflight-state.cast",
+  "commit": "0feb4a5b61e395621f292d32771a11478f308f86"
+}

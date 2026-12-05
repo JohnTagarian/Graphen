@@ -1,0 +1,42 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run src/features/setup/index.test.tsx
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run src/features/setup/index.test.tsx
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [31m❯[39m src/features/setup/index.test.tsx [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 491[2mms[22m[39m
+[31m   [31m×[31m saves a candidate, clears the key, and requires an explicit provider test[39m[33m 485[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/setup/index.test.tsx[2m > [22msaves a candidate, clears the key, and requires an explicit provider test
+[31m[1mError[22m: [2mexpect([22m[31melement[31m[2m).not.toBeInTheDocument()[22m
+
+[31mexpected document not to contain element, found <h2>
+  Candidate saved
+</h2> instead[31m[39m
+[36m [2m❯[22m src/features/setup/index.test.tsx:[2m18:52[22m[39m
+    [90m 16|[39m  expect(JSON.stringify(sessionStorage)).not.toContain('private-test-ke…
+    [90m 17|[39m  fireEvent.change(screen.getByLabelText('Model ID'),{target:{value:'di…
+    [90m 18|[39m  [34mexpect[39m(screen[33m.[39m[34mqueryByText[39m([32m'Candidate saved'[39m))[33m.[39mnot[33m.[39m[34mtoBeInTheDocument[39m()[33m;[39m
+    [90m   |[39m                                                    [31m^[39m
+    [90m 19|[39m })[33m;[39m
+    [90m 20|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 18:07:40
+[2m   Duration [22m 2.63s[2m (transform 249ms, setup 430ms, import 201ms, tests 491ms, environment 1.20s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 1]

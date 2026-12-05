@@ -10,3 +10,9 @@ def jobs(request:Request,limit:Limit=50,offset:Offset=0):
 
 @router.get('/jobs/{job_id}')
 def job(request:Request,job_id:str): return request.app.state.store.jobs.get(job_id)
+
+
+@router.get('/jobs/{job_id}/recovery')
+def recovery(request:Request,job_id:str):
+    from ...worker import Worker
+    return Worker(request.app.state.store).reconcile(request.app.state.store.jobs.get(job_id))

@@ -1,0 +1,43 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_configuration.py tests/studio/test_worker.py tests/studio/test_setup_api.py -q --tb=short
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/studio/test_configuration.py ______________
+ImportError while importing test module '/app/tests/studio/test_configuration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/studio/test_configuration.py:7: in <module>
+    from graphen_studio.configuration import ConfigurationService
+E   ModuleNotFoundError: No module named 'graphen_studio.configuration'
+_________________ ERROR collecting tests/studio/test_worker.py _________________
+ImportError while importing test module '/app/tests/studio/test_worker.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/studio/test_worker.py:7: in <module>
+    from graphen_studio.configuration import ConfigurationService
+E   ModuleNotFoundError: No module named 'graphen_studio.configuration'
+_______________ ERROR collecting tests/studio/test_setup_api.py ________________
+ImportError while importing test module '/app/tests/studio/test_setup_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/studio/test_setup_api.py:3: in <module>
+    from test_configuration import settings
+tests/studio/test_configuration.py:7: in <module>
+    from graphen_studio.configuration import ConfigurationService
+E   ModuleNotFoundError: No module named 'graphen_studio.configuration'
+=========================== short test summary info ============================
+ERROR tests/studio/test_configuration.py
+ERROR tests/studio/test_worker.py
+ERROR tests/studio/test_setup_api.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.62s
+
+[exit 2]

@@ -1,0 +1,19 @@
+$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/setup.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:18301/
+Call log:
+  - navigating to "http://127.0.0.1:18301/", waiting until "load"
+
+    at /app/studio/frontend/tests/e2e/setup.mjs:10:13 {
+  log: [
+    '  - navigating to "http://127.0.0.1:18301/", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.23.0
+
+[exit 1]

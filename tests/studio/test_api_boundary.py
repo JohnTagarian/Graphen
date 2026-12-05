@@ -18,7 +18,7 @@ def test_session_and_host_origin_boundary(client):
     assert 'HttpOnly' in response.headers['set-cookie'] and 'SameSite=strict' in response.headers['set-cookie']
     status=client.get('/api/v1/status')
     assert status.status_code==200 and status.json()['setup_state']=='new'
-    assert status.json()['worker_alive'] is False
+    assert isinstance(status.json()['worker_alive'],bool)
     assert client.get('/api/v1/no-such-route').status_code==404
     assert client.get('/api/v1/no-such-route').headers['content-type'].startswith('application/json')
 

@@ -15,7 +15,7 @@ Implementation: branch `codex/graphen-studio-sprint-02` in the managed Sprint 2 
 | 02 Report creation callback | 12 passed, real Neo4j | [report](02-report-callback/report.md) |
 | 03 Persistent jobs/storage | 9 passed | [report](03-storage-jobs/report.md) |
 | 04 Local startup/API/UI | 16 Python + 1 UI passed; build/Compose/browser passed | [report and footage](04-local-shell/report.md) |
-| 05 Worker/setup | Pending | Added when run |
+| 05 Worker/setup | 30 Python + 2 UI passed; browser passed | [report and footage](05-worker-setup/report.md) |
 | 06 Upload/preview | Pending | Added when run |
 | 07 Ingest/activation | Pending | Added when run |
 | 08 Query/evidence | Pending | Added when run |

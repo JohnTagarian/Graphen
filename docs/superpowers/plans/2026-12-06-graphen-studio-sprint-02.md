@@ -117,11 +117,11 @@ assert changed_model_id != helper_id
 
 **Interfaces:** Add keyword `on_created:Callable[[str],None]|None=None`; export `ReportObserverError(report_id:str,message:str)`. Keep existing ReportPersistenceError and default behavior.
 
-- [ ] **Step 1 — Write failing tests:** `test_on_created_runs_after_commit_before_queries` reads the report in callback and observes zero items; `test_observer_failure_preserves_report_and_runs_no_questions` raises callback error and checks readable running report / returned ID / no query calls. Existing callback=None lifecycle unchanged.
-- [ ] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/test_impact_runner.py -q`; expected missing optional callback contract.
-- [ ] **Step 3 — Implement:** callback exactly once after create_report commits, before loop; catch observer exception into typed ReportObserverError carrying committed ID. Do not finalize, replay or swallow callback failure.
-- [ ] **Step 4 — Verify:** `PYTHONPATH=src:tests/integration python -m pytest tests/integration/test_impact_reports.py --run-neo4j -q`; expect both callback ordering/failure and existing pinning/checkpoint semantics to pass.
-- [ ] **Step 5 — Commit:** `feat: expose durable impact execution creation callback`. Done: a caller can link a running report without waiting for completion.
+- [x] **Step 1 — Write failing tests:** `test_on_created_runs_after_commit_before_queries` reads the report in callback and observes zero items; `test_observer_failure_preserves_report_and_runs_no_questions` raises callback error and checks readable running report / returned ID / no query calls. Existing callback=None lifecycle unchanged.
+- [x] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/test_impact_runner.py -q`; expected missing optional callback contract.
+- [x] **Step 3 — Implement:** callback exactly once after create_report commits, before loop; catch observer exception into typed ReportObserverError carrying committed ID. Do not finalize, replay or swallow callback failure.
+- [x] **Step 4 — Verify:** `PYTHONPATH=src:tests/integration python -m pytest tests/integration/test_impact_reports.py --run-neo4j -q`; expect both callback ordering/failure and existing pinning/checkpoint semantics to pass.
+- [x] **Step 5 — Commit:** `feat: expose durable impact execution creation callback`. Done: a caller can link a running report without waiting for completion.
 
 ### Task 3: Build durable Studio storage and atomic FIFO jobs
 

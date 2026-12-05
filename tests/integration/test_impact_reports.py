@@ -139,3 +139,38 @@ def test_persistence_failure_keeps_committed_items(neo4j_workspace, monkeypatch)
         ws.engine.impact_report(**kwargs)
     report = ws.engine.get_report(error.value.report_id)
     assert report.state == "running" and len(report.items) == 1
+
+
+def test_on_created_runs_after_commit_before_queries(neo4j_workspace, monkeypatch):
+    ws = neo4j_workspace
+    runner, kwargs = prepare(ws, monkeypatch, count=1)
+    observed, queries = [], []
+    def observer(report_id):
+        with Engine(ws.config) as reopened:
+            report = reopened.get_report(report_id)
+            assert report.state == 'running' and report.items == []
+        assert queries == []
+        observed.append(report_id)
+    def query(engine, question, *, view, **opts):
+        assert len(observed) == 1
+        queries.append(question)
+        return answer(question, view)
+    monkeypatch.setattr(runner, 'query_snapshot', query)
+    report = ws.engine.impact_report(**kwargs, on_created=observer)
+    assert observed == [report.id] and len(queries) == 2
+    assert report.state == 'complete'
+
+
+def test_observer_failure_preserves_report_and_runs_no_questions(neo4j_workspace, monkeypatch):
+    from graphen_sdk import ReportObserverError
+    ws = neo4j_workspace
+    runner, kwargs = prepare(ws, monkeypatch, count=1)
+    monkeypatch.setattr(runner, 'query_snapshot', lambda *a, **kw: pytest.fail('query after failed observer'))
+    def observer(report_id):
+        assert ws.engine.get_report(report_id).items == []
+        raise RuntimeError('observer unavailable')
+    with pytest.raises(ReportObserverError) as error:
+        ws.engine.impact_report(**kwargs, on_created=observer)
+    report = ws.engine.get_report(error.value.report_id)
+    assert report.state == 'running' and report.items == [] and report.finished_at is None
+    assert isinstance(error.value.__cause__, RuntimeError)

@@ -1,0 +1,20 @@
+{
+  "task": "02-report-callback",
+  "name": "red",
+  "started_at": "2026-12-05T17:45:38.048641+00:00",
+  "elapsed_seconds": 7.0387,
+  "exit_code": 1,
+  "command": [
+    "env",
+    "PYTHONPATH=src",
+    "/home/kantinan/miniconda3/envs/senior_project_py312/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_impact_runner.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T174538048641Z-red.log",
+  "terminal_recording": "20261205T174538048641Z-red.cast",
+  "commit": "de01487ebd89bee47973b7a5ab95f4d6efe30b02"
+}

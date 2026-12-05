@@ -1,0 +1,13 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796492738, "title": "02-report-callback: red", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ env PYTHONPATH=src /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/test_impact_runner.py -q --tb=short\r\n"]
+[6.6954, "o", ".F                                                                       [100%]\r\n"]
+[6.6955, "o", "=================================== FAILURES ===================================\r\n"]
+[6.6955, "o", "________________ test_observer_contract_is_public_and_optional _________________\r\n"]
+[6.6955, "o", "tests/test_impact_runner.py:17: in test_observer_contract_is_public_and_optional\r\n"]
+[6.6956, "o", "    assert inspect.signature(Engine.impact_report).parameters['on_created'].default is None\r\n"]
+[6.6956, "o", "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n"]
+[6.6956, "o", "E   KeyError: 'on_created'\r\n"]
+[6.6956, "o", "=========================== short test summary info ============================\r\n"]
+[6.6957, "o", "FAILED tests/test_impact_runner.py::test_observer_contract_is_public_and_optional\r\n"]
+[6.6957, "o", "1 failed, 1 passed in 3.12s\r\n"]
+[7.0385, "o", "\r\n[exit 1]\r\n"]

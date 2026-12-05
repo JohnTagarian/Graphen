@@ -200,10 +200,10 @@ class Engine:
     def __enter__(self) -> Engine:
         return self
 
-    def impact_report(self, *, question_set_id: str, before_snapshot: str, after_snapshot: str, question_set_revision: int | None = None):
+    def impact_report(self, *, question_set_id: str, before_snapshot: str, after_snapshot: str, question_set_revision: int | None = None, on_created=None):
         """Rerun a named question revision against two immutable snapshots."""
         from .impact.runner import run_impact_report
-        return run_impact_report(self, question_set_id=question_set_id, before_snapshot=before_snapshot, after_snapshot=after_snapshot, question_set_revision=question_set_revision)
+        return run_impact_report(self, question_set_id=question_set_id, before_snapshot=before_snapshot, after_snapshot=after_snapshot, question_set_revision=question_set_revision, on_created=on_created)
 
     def get_report(self, report_id: str):
         from .impact.store import get_report

@@ -1,0 +1,13 @@
+$ env PYTHONPATH=src /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/test_impact_runner.py -q --tb=short
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_observer_contract_is_public_and_optional _________________
+tests/test_impact_runner.py:17: in test_observer_contract_is_public_and_optional
+    assert inspect.signature(Engine.impact_report).parameters['on_created'].default is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'on_created'
+=========================== short test summary info ============================
+FAILED tests/test_impact_runner.py::test_observer_contract_is_public_and_optional
+1 failed, 1 passed in 3.12s
+
+[exit 1]

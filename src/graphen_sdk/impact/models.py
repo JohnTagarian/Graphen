@@ -19,6 +19,13 @@ class ReportPersistenceError(VersioningError):
         super().__init__(f"Report {report_id}: {message}")
 
 
+class ReportObserverError(VersioningError):
+    """Creation observer failed after the report was durably committed."""
+    def __init__(self, report_id: str, message: str):
+        self.report_id = report_id
+        super().__init__(f"Report {report_id}: {message}")
+
+
 class SemanticComparison(FrozenModel):
     verdict: Literal["changed", "equivalent", "uncertain"]
     reason: Identifier

@@ -5,11 +5,11 @@ from ..versioning.identity import identity
 from ..versioning.store import require_versioning
 from ..versioning.views import resolve_view
 from .compare import compare_results
-from .models import QuestionImpact, ReportPersistenceError
+from .models import QuestionImpact, ReportPersistenceError, ReportObserverError
 from .store import create_report, save_item, finish_report
 
 
-def run_impact_report(engine, *, question_set_id, before_snapshot, after_snapshot, question_set_revision=None):
+def run_impact_report(engine, *, question_set_id, before_snapshot, after_snapshot, question_set_revision=None, on_created=None):
     config = engine.config
     require_versioning(config)
     revision = get_question_set(engine, question_set_id, revision=question_set_revision)
@@ -29,6 +29,11 @@ def run_impact_report(engine, *, question_set_id, before_snapshot, after_snapsho
                            "temperature": 0, "synthesis_version": 1, "comparer_version": 1},
     }
     report = create_report(engine._driver, config, set_revision=revision, before=before, after=after, settings=settings)
+    if on_created is not None:
+        try:
+            on_created(report.id)
+        except Exception as exc:
+            raise ReportObserverError(report.id, "creation observer failed; report remains stored") from exc
     for question in revision.questions:
         values, errors = {}, {}
         for side, view in (("before", before), ("after", after)):

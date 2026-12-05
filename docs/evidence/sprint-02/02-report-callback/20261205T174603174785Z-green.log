@@ -1,0 +1,5 @@
+$ env GRAPHEN_TEST_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test PYTHONPATH=src:tests/integration /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/test_impact_runner.py tests/integration/test_impact_reports.py --run-neo4j -q --tb=short
+............                                                             [100%]
+12 passed in 21.94s
+
+[exit 0]

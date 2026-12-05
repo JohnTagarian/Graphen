@@ -6,7 +6,7 @@ from .ingestion.models import FailureKind, IngestionReport, ItemOutcome
 from .versioning.models import EvidenceSource, CorpusSnapshot, ActivationReceipt, VersionIngestionReport, DocumentSummary
 from .versioning.errors import VersioningError, VersioningRequired, VersionConflict, VersionNotFound, VersionNotReady, SnapshotNotFound, WorkspaceBusy, LeaseLost
 from .questions.models import Question, QueryOptions, QuestionSetRevision, QuestionSetConflict, QuestionSetNotFound
-from .impact.models import ImpactReport, ImpactReportSummary, QuestionImpact, SemanticComparison, ReportNotFound, ReportPersistenceError
+from .impact.models import ImpactReport, ImpactReportSummary, QuestionImpact, SemanticComparison, ReportNotFound, ReportPersistenceError, ReportObserverError
 from .retrieval.models import (
     CorpusChangedError,
     CorpusNotReadyError,
@@ -25,7 +25,7 @@ from .retrieval.models import (
 
 __all__ = [
     "DocumentSummary",
-    "ImpactReport", "ImpactReportSummary", "QuestionImpact", "SemanticComparison", "ReportNotFound", "ReportPersistenceError",
+    "ImpactReport", "ImpactReportSummary", "QuestionImpact", "SemanticComparison", "ReportNotFound", "ReportPersistenceError", "ReportObserverError",
     "Question", "QueryOptions", "QuestionSetRevision", "QuestionSetConflict", "QuestionSetNotFound",
     "EvidenceSource", "CorpusSnapshot", "ActivationReceipt", "VersionIngestionReport",
     "VersioningError", "VersioningRequired", "VersionConflict", "VersionNotFound", "VersionNotReady", "SnapshotNotFound", "WorkspaceBusy", "LeaseLost",

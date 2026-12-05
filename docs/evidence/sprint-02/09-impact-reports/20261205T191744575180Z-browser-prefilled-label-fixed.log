@@ -1,0 +1,28 @@
+$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/impact.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+apiRequestContext.get: read ECONNRESET
+Call log:
+  - → GET http://127.0.0.1:18301/api/v1/snapshots
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/138.0.0.0 Safari/537.36
+    - accept: */*
+    - accept-encoding: gzip,deflate,br
+    - cookie: graphen_session=93f84b425951970834f7877ae5af128646b4e613f4a5623181eafc47c9a2b2f8.25afb021cba957dc54242a37286ca619706e1464990a175fb0f11fd86644e00b
+
+    at /app/studio/frontend/tests/e2e/impact.mjs:18:48 {
+  log: [
+    '  - → GET http://127.0.0.1:18301/api/v1/snapshots',
+    '    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/138.0.0.0 Safari/537.36',
+    '    - accept: */*',
+    '    - accept-encoding: gzip,deflate,br',
+    '    - cookie: graphen_session=93f84b425951970834f7877ae5af128646b4e613f4a5623181eafc47c9a2b2f8.25afb021cba957dc54242a37286ca619706e1464990a175fb0f11fd86644e00b'
+  ],
+  name: 'Error',
+  code: 'ECONNRESET'
+}
+
+Node.js v24.23.0
+
+[exit 1]

@@ -16,7 +16,8 @@ class Worker:
         self.configuration=ConfigurationService(store)
         from .documents import DocumentService
         from .queries import QueryService
-        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job,'ingest':DocumentService(store).ingest_job,'activate':self.activate,'capture_snapshot':self.capture_snapshot,'query':QueryService(store,None).job_handler}
+        from .reports import ReportService
+        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job,'ingest':DocumentService(store).ingest_job,'activate':self.activate,'capture_snapshot':self.capture_snapshot,'query':QueryService(store,None).job_handler,'question_set_write':ReportService(store,None).write_handler,'report':ReportService(store,None).job_handler}
         self.adapter=None;self.generation=None
         self._stop=threading.Event()
 
@@ -41,8 +42,10 @@ class Worker:
         except Exception as exc:
             if job.kind=='setup' and self.store.installation().setup_state=='initializing':
                 self.configuration.degraded()
-            from graphen_sdk import VersionConflict,VersionNotReady,VersionNotFound
-            if isinstance(exc,VersionConflict):exc=StudioError('VERSION_CONFLICT','Version or expected current changed; refresh and confirm explicitly',409)
+            from graphen_sdk import VersionConflict,VersionNotReady,VersionNotFound,QuestionSetConflict,QuestionSetNotFound,SnapshotNotFound
+            if isinstance(exc,QuestionSetConflict):exc=StudioError('QUESTION_SET_CONFLICT','Question set revision changed; refresh and confirm an explicit revision',409)
+            elif isinstance(exc,(QuestionSetNotFound,SnapshotNotFound)):exc=StudioError('REFERENCE_UNAVAILABLE','Requested question revision or snapshot does not exist',409)
+            elif isinstance(exc,VersionConflict):exc=StudioError('VERSION_CONFLICT','Version or expected current changed; refresh and confirm explicitly',409)
             elif isinstance(exc,(VersionNotReady,VersionNotFound)):exc=StudioError('VERSION_UNAVAILABLE','Requested version is missing or not ready',409)
             error=exc if isinstance(exc,StudioError) else StudioError('OPERATION_FAILED','Operation failed; correct settings or inspect domain recovery before explicitly retrying',503,retryable=True)
             if self.store.jobs.get(job.id).state=='running': self.store.jobs.finish(job.id,None,'failed',error.public())
@@ -96,7 +99,7 @@ class Worker:
 
     def reconcile(self,job):
         if job.state!='interrupted': raise StudioError('JOB_STATE','Recovery observation is for interrupted jobs',409)
-        if job.kind in ('ingest','activate'):
+        if job.kind in ('ingest','activate','report'):
             return self.adapter_for(job.config_generation).reconcile(job)
         return RecoveryObservation(domain_state='unknown',retry_action='submit_new_job',message='Previous execution was interrupted. No work was automatically replayed; explicitly inspect or retry.')
 

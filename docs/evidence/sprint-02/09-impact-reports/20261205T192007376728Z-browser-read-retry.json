@@ -1,0 +1,26 @@
+{
+  "task": "09-impact-reports",
+  "name": "browser-read-retry",
+  "started_at": "2026-12-05T19:20:07.376728+00:00",
+  "elapsed_seconds": 29.0035,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "node",
+    "tests/e2e/impact.mjs"
+  ],
+  "log": "20261205T192007376728Z-browser-read-retry.log",
+  "terminal_recording": "20261205T192007376728Z-browser-read-retry.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

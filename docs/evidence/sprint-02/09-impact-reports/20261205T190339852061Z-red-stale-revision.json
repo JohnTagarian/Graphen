@@ -1,0 +1,29 @@
+{
+  "task": "09-impact-reports",
+  "name": "red-stale-revision",
+  "started_at": "2026-12-05T19:03:39.852061+00:00",
+  "elapsed_seconds": 12.1368,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/integration/test_studio_impact.py::test_stale_question_set_revision_does_not_override",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T190339852061Z-red-stale-revision.log",
+  "terminal_recording": "20261205T190339852061Z-red-stale-revision.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

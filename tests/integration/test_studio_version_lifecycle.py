@@ -40,6 +40,10 @@ class ModelDoubleAdapter(SDKAdapter):
         from graphen_sdk.versioning import ingestion
         with patch.object(ingestion,'build_extractor',lambda c:self.extractor_type()),patch.object(ingestion,'SentenceTransformerEmbedder',lambda c:TinyEmbedder()):
             return super().ingest(payload)
+    def report(self,*args,**kwargs):
+        from graphen_sdk.impact import runner
+        with patch.object(runner,'_build_llm',lambda config:FixtureModel()):
+            return super().report(*args,**kwargs)
     def query(self,*args,**kwargs):
         from graphen_sdk.retrieval import query
         with patch.object(query,'_build_llm',lambda config:FixtureModel()):

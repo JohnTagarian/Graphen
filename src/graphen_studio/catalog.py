@@ -22,9 +22,10 @@ class CatalogReader:
             return public_result(adapter.catalog(operation,**params))
         except StudioError:raise
         except Exception as exc:
-            from graphen_sdk import VersionNotFound,SnapshotNotFound
-            if isinstance(exc,(VersionNotFound,SnapshotNotFound)):
+            from graphen_sdk import VersionNotFound,SnapshotNotFound,ReportNotFound,QuestionSetNotFound
+            if isinstance(exc,(VersionNotFound,SnapshotNotFound,ReportNotFound,QuestionSetNotFound)):
                 raise StudioError('NOT_FOUND','Requested corpus resource does not exist',404) from exc
+            if isinstance(exc,ValueError):raise StudioError('VALIDATION_ERROR','Invalid corpus identifier or revision',422) from exc
             raise StudioError('BACKEND_UNAVAILABLE','Corpus catalog is unavailable',503,retryable=True) from exc
         finally:
             try:

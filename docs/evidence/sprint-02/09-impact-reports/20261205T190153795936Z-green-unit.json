@@ -1,0 +1,24 @@
+{
+  "task": "09-impact-reports",
+  "name": "green-unit",
+  "started_at": "2026-12-05T19:01:53.795936+00:00",
+  "elapsed_seconds": 18.5177,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_report_jobs.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T190153795936Z-green-unit.log",
+  "terminal_recording": "20261205T190153795936Z-green-unit.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

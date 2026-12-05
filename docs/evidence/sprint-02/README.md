@@ -19,6 +19,6 @@ Implementation: branch `codex/graphen-studio-sprint-02` in the managed Sprint 2 
 | 06 Upload/preview | 43 Python + 3 UI passed; browser passed | [report and footage](06-document-preview/report.md) |
 | 07 Ingest/activation | 61 Python + 6 UI passed; real-Neo4j browser passed | [report and footage](07-version-lifecycle/report.md) |
 | 08 Query/evidence | 72 Python + 9 UI passed; real-Neo4j browser passed | [report and footage](08-query-evidence/report.md) |
-| 09 Impact | Pending | Added when run |
+| 09 Impact | 88 Python + 13 UI passed; real-Neo4j browser passed | [report and footage](09-impact-reports/report.md) |
 | 10 SDK handoff | Pending | Added when run |
 | 11 Acceptance | Pending | Added when run |

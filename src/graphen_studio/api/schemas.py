@@ -84,3 +84,39 @@ class QueryInput(RequestModel):
     top_k: int = Field(default=5,ge=1,le=100,strict=True)
     snapshot_id: DomainIdentifier | None = None
     retry_of: str | None = None
+
+
+class StudioQuestion(DomainRequest):
+    id: Identifier
+    text: Identifier = Field(max_length=20000)
+
+
+class StudioQueryOptions(RequestModel):
+    tool: Literal['graph','vector'] = 'graph'
+    agent: Literal['none'] = 'none'
+    top_k: int = Field(default=5,ge=1,le=100,strict=True)
+
+
+class QuestionSetCreate(DomainRequest):
+    id: Identifier
+    name: Identifier
+    questions: list[StudioQuestion] = Field(min_length=1,max_length=100)
+    options: StudioQueryOptions = Field(default_factory=StudioQueryOptions)
+    retry_of: str | None = None
+
+    @model_validator(mode='after')
+    def unique_questions(self):
+        if len({q.id for q in self.questions})!=len(self.questions):raise ValueError('Question IDs must be unique')
+        return self
+
+
+class QuestionSetReplace(QuestionSetCreate):
+    expected_revision: int = Field(ge=1,strict=True)
+
+
+class ReportInput(DomainRequest):
+    question_set_id: Identifier
+    question_set_revision: int = Field(ge=1,strict=True)
+    before_snapshot: Identifier
+    after_snapshot: Identifier
+    retry_of: str | None = None

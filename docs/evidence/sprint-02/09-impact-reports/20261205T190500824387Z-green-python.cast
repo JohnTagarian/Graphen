@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796497500, "title": "09-impact-reports: green-python", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_report_jobs.py tests/integration/test_studio_impact.py --run-neo4j -q --tb=short\r\n"]
+[47.6763, "o", "...............                                                          [100%]\r\n"]
+[47.6804, "o", "15 passed in 39.74s\r\n"]
+[48.3275, "o", "\r\n[exit 0]\r\n"]

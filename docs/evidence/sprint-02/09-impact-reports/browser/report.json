@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "database": "marked test-owned Neo4j",
+  "models": "deterministic synthesis/comparison with explicit simulated failure; no paid calls",
+  "reportIds": {
+    "first": "e050b8a957684067829594225168b372",
+    "partial": "787c6dd429e945cda4f6bf1d591d2bfa",
+    "fresh": "621562fee7fe4d04bc0a1db5fe0f7a01"
+  },
+  "checks": [
+    "manual add from Playground",
+    "set revision CAS",
+    "exact before/after snapshots",
+    "independent flags and uncertain",
+    "before/after evidence",
+    "old report immutable after set edit",
+    "partial SDK report with failed Studio job",
+    "new execution instead of resume",
+    "old saved answer unchanged",
+    "no browser runtime errors"
+  ]
+}

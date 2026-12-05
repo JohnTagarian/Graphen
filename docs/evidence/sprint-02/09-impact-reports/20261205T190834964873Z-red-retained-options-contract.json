@@ -1,0 +1,29 @@
+{
+  "task": "09-impact-reports",
+  "name": "red-retained-options-contract",
+  "started_at": "2026-12-05T19:08:34.964873+00:00",
+  "elapsed_seconds": 10.1194,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/integration/test_studio_impact.py::test_edit_preserves_frozen_retrieval_fields_not_exposed_in_gui",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T190834964873Z-red-retained-options-contract.log",
+  "terminal_recording": "20261205T190834964873Z-red-retained-options-contract.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

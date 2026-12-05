@@ -1,0 +1,30 @@
+{
+  "task": "09-impact-reports",
+  "name": "green-python",
+  "started_at": "2026-12-05T19:05:00.824387+00:00",
+  "elapsed_seconds": 48.3287,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_report_jobs.py",
+    "tests/integration/test_studio_impact.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T190500824387Z-green-python.log",
+  "terminal_recording": "20261205T190500824387Z-green-python.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

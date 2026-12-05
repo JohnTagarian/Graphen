@@ -1,0 +1,19 @@
+$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/integration/test_studio_impact.py::test_stale_question_set_revision_does_not_override --run-neo4j -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_stale_question_set_revision_does_not_override ______________
+tests/integration/test_studio_impact.py:58: in test_stale_question_set_revision_does_not_override
+    assert job.state=='failed' and job.error['code']=='QUESTION_SET_CONFLICT'
+E   AssertionError: assert ('failed' == 'failed'
+E     
+E       failed and 'VERSION_CONFLICT' == 'QUESTION_SET_CONFLICT'
+E     
+E     - QUESTION_SET_CONFLICT
+E     ? ^^  -   ----
+E     + VERSION_CONFLICT
+E     ? ^ +)
+=========================== short test summary info ============================
+FAILED tests/integration/test_studio_impact.py::test_stale_question_set_revision_does_not_override
+1 failed in 8.04s
+
+[exit 1]

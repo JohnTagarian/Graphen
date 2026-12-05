@@ -12,4 +12,4 @@ export const api={async request<T>(path:string,options:RequestInit={}):Promise<T
 }};
 export type Job={id:string,kind:string,state:string,stage:string,report_id?:string,result_ref?:{kind:string,id:string},error?:{message:string}};
 export function submissionKey(action:string):string{let key=sessionStorage.getItem('pending:'+action);if(!key){key=crypto.randomUUID();sessionStorage.setItem('pending:'+action,key)}return key}
-export async function submit<T>(path:string,body:unknown,action=path):Promise<T>{const key=submissionKey(action);const result=await api.request<T>(path,{method:'POST',headers:{'Idempotency-Key':key},body:JSON.stringify(body)});sessionStorage.removeItem('pending:'+action);return result}
+export async function submit<T>(path:string,body:unknown,action=path,method:'POST'|'PUT'='POST'):Promise<T>{const key=submissionKey(action);const result=await api.request<T>(path,{method,headers:{'Idempotency-Key':key},body:JSON.stringify(body)});sessionStorage.removeItem('pending:'+action);return result}

@@ -1,0 +1,33 @@
+{
+  "task": "09-impact-reports",
+  "name": "green-suite",
+  "started_at": "2026-12-05T19:12:01.288291+00:00",
+  "elapsed_seconds": 101.6386,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio",
+    "tests/integration/test_studio_impact.py",
+    "tests/integration/test_studio_query_evidence.py",
+    "tests/integration/test_studio_version_lifecycle.py",
+    "tests/integration/test_studio_setup.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T191201288291Z-green-suite.log",
+  "terminal_recording": "20261205T191201288291Z-green-suite.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

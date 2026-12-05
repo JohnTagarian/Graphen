@@ -1,0 +1,29 @@
+{
+  "task": "09-impact-reports",
+  "name": "green-retained-options",
+  "started_at": "2026-12-05T19:10:11.878989+00:00",
+  "elapsed_seconds": 30.9565,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "host",
+    "-e",
+    "GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/integration/test_studio_impact.py",
+    "--run-neo4j",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T191011878989Z-green-retained-options.log",
+  "terminal_recording": "20261205T191011878989Z-green-retained-options.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

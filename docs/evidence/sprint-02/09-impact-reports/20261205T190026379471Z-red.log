@@ -1,0 +1,19 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio/test_report_jobs.py -q --tb=short
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/studio/test_report_jobs.py _______________
+ImportError while importing test module '/app/tests/studio/test_report_jobs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/studio/test_report_jobs.py:8: in <module>
+    from graphen_studio.reports import ReportService
+E   ModuleNotFoundError: No module named 'graphen_studio.reports'
+=========================== short test summary info ============================
+ERROR tests/studio/test_report_jobs.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.58s
+
+[exit 2]

@@ -15,3 +15,10 @@ it('opening history and changing form scope never reruns or rewrites the saved a
  expect(screen.getByText('Saved answer',{exact:true})).toBeInTheDocument();
  expect(submit).not.toHaveBeenCalled();
 });
+it('can select snapshots beyond the first page',async()=>{
+ history.replaceState(null,'','/');
+ vi.mocked(api.request).mockImplementation(async path=>path.startsWith('/snapshots')?{items:Array.from({length:50},(_,i)=>({snapshot_id:'snapshot-'+i,versions:{}}))}:{items:[]});
+ render(<Playground ready/>);await screen.findByRole('option',{name:/snapshot-0/});
+ fireEvent.click(screen.getByRole('button',{name:'Next snapshots'}));
+ await waitFor(()=>expect(api.request).toHaveBeenCalledWith('/snapshots?limit=50&offset=50'));
+});

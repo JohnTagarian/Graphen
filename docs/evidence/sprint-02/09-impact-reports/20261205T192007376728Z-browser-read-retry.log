@@ -1,0 +1,4 @@
+$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/impact.mjs
+PASS: manual question registration, pinned complete/partial reports, preserved history and explicit new execution.
+
+[exit 0]

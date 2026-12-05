@@ -1,0 +1,19 @@
+$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/integration/test_studio_impact.py::test_edit_preserves_frozen_retrieval_fields_not_exposed_in_gui --run-neo4j -q --tb=short
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_edit_preserves_frozen_retrieval_fields_not_exposed_in_gui ________
+tests/integration/test_studio_impact.py:117: in test_edit_preserves_frozen_retrieval_fields_not_exposed_in_gui
+    assert ws.engine.get_question_set('custom').options.retrieval.graph.damping==0.7
+E   AssertionError: assert 0.5 == 0.7
+E    +  where 0.5 = GraphRetrievalConfig(seed_mode='triple', seed_k=10, min_seed_score=None, damping=0.5, max_iterations=20, top_k_entities_in_trace=20).damping
+E    +    where GraphRetrievalConfig(seed_mode='triple', seed_k=10, min_seed_score=None, damping=0.5, max_iterations=20, top_k_entities_in_trace=20) = RetrievalConfig(per_search_k=10, max_top_k=100, vector=VectorRetrievalConfig(min_score=None), graph=GraphRetrievalConf..., agent=AgentRetrievalConfig(max_planned_tasks=3, max_attempts_per_task=2, max_parallel_tasks=2, max_relation_hints=8)).graph
+E    +      where RetrievalConfig(per_search_k=10, max_top_k=100, vector=VectorRetrievalConfig(min_score=None), graph=GraphRetrievalConf..., agent=AgentRetrievalConfig(max_planned_tasks=3, max_attempts_per_task=2, max_parallel_tasks=2, max_relation_hints=8)) = QueryOptions(tool='vector', agent='none', top_k=2, retrieval=RetrievalConfig(per_search_k=10, max_top_k=100, vector=Ve... agent=AgentRetrievalConfig(max_planned_tasks=3, max_attempts_per_task=2, max_parallel_tasks=2, max_relation_hints=8))).retrieval
+E    +        where QueryOptions(tool='vector', agent='none', top_k=2, retrieval=RetrievalConfig(per_search_k=10, max_top_k=100, vector=Ve... agent=AgentRetrievalConfig(max_planned_tasks=3, max_attempts_per_task=2, max_parallel_tasks=2, max_relation_hints=8))) = QuestionSetRevision(id='custom', name='Custom', revision=2, questions=[Question(id='q', text='Changed question')], opt..., max_relation_hints=8))), fingerprint='question_set_d34db1470514ce733bb02f8119c39b36d0eaf28f4fe323d8e29dade5fbc6e627').options
+E    +          where QuestionSetRevision(id='custom', name='Custom', revision=2, questions=[Question(id='q', text='Changed question')], opt..., max_relation_hints=8))), fingerprint='question_set_d34db1470514ce733bb02f8119c39b36d0eaf28f4fe323d8e29dade5fbc6e627') = get_question_set('custom')
+E    +            where get_question_set = <graphen_sdk.engine.Engine object at 0x7f2999d1fc50>.get_question_set
+E    +              where <graphen_sdk.engine.Engine object at 0x7f2999d1fc50> = Workspace(config=SDKConfig(workspace_id='graphensdk-09b8f4220dfc', database=DatabaseConfig(uri='bolt://127.0.0.1:18887...7f2999ed2540>, engine=<graphen_sdk.engine.Engine object at 0x7f2999d1fc50>, path=PosixPath('/app/.scratch/neo4j-test')).engine
+=========================== short test summary info ============================
+FAILED tests/integration/test_studio_impact.py::test_edit_preserves_frozen_retrieval_fields_not_exposed_in_gui
+1 failed in 6.41s
+
+[exit 1]

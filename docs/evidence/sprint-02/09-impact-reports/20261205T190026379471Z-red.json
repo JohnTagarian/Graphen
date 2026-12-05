@@ -1,0 +1,24 @@
+{
+  "task": "09-impact-reports",
+  "name": "red",
+  "started_at": "2026-12-05T19:00:26.379471+00:00",
+  "elapsed_seconds": 5.0873,
+  "exit_code": 2,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "graphen-studio-dev:sprint02",
+    "python",
+    "-m",
+    "pytest",
+    "tests/studio/test_report_jobs.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T190026379471Z-red.log",
+  "terminal_recording": "20261205T190026379471Z-red.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

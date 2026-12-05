@@ -44,6 +44,19 @@ class SDKAdapter:
         if operation not in allowed:raise ValueError('Unsupported catalog operation')
         return getattr(self.engine,operation)(**params)
 
+    def write_question_set(self,*,operation,id,name,questions,options,expected_revision=None):
+        if operation=='create':return self.engine.create_question_set(id,name=name,questions=questions,options=options)
+        if operation=='replace':
+            from graphen_sdk import QueryOptions
+            previous=self.engine.get_question_set(id,revision=expected_revision)
+            if previous.options.agent!='none':raise StudioError('UNSUPPORTED_OPTIONS','External Agent options are read-only in Studio',409)
+            updated=QueryOptions.model_validate(options).model_copy(update={'retrieval':previous.options.retrieval})
+            return self.engine.replace_question_set(id,name=name,questions=questions,options=updated,expected_revision=expected_revision)
+        raise ValueError('Unsupported question-set write')
+
+    def report(self,*,question_set_id,question_set_revision,before_snapshot,after_snapshot,on_created):
+        return self.engine.impact_report(question_set_id=question_set_id,question_set_revision=question_set_revision,before_snapshot=before_snapshot,after_snapshot=after_snapshot,on_created=on_created)
+
     def reconcile(self,job):
         from graphen_sdk import VersionNotFound
         from .models import RecoveryObservation
@@ -54,6 +67,9 @@ class SDKAdapter:
             matching=record.manifest_id==job.payload['expected_sdk_manifest_id']
             if not matching:return RecoveryObservation(domain_state='conflict',message='Stored SDK manifest differs; use a new version. No work was replayed.')
             return RecoveryObservation(domain_state=record.status,can_confirm_domain_success=record.status=='ready',retry_action=None if record.status=='ready' else 'retry_after_lease_release',message='Observed exact SDK manifest. Original Studio execution remains interrupted; no work was replayed.')
+        if job.kind=='report' and job.report_id:
+            report=self.engine.get_report(job.report_id)
+            return RecoveryObservation(domain_state=report.state,message='Stored report has '+str(len(report.items))+' committed items. Interrupted job remains interrupted; no resume or replay occurred.')
         if job.kind=='activate':
             docs=self.engine.list_documents(limit=1000)
             current=next((d.current_version for d in docs if d.document_id==job.payload['document_id']),None)

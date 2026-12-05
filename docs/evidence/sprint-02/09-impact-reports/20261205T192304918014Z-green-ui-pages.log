@@ -1,0 +1,37 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [32m✓[39m src/JobView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m src/features/activity/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m src/features/playground/EvidencePanel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 592[2mms[22m[39m
+   [33m[2m✓[22m[39m links only saved chunk citations and escapes source/model HTML [33m 447[2mms[22m[39m
+ [32m✓[39m src/features/setup/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 619[2mms[22m[39m
+   [33m[2m✓[22m[39m saves a candidate, clears the key, and requires an explicit provider test [33m 610[2mms[22m[39m
+ [32m✓[39m src/features/documents/ImportForm.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 676[2mms[22m[39m
+   [33m[2m✓[22m[39m requires cost confirmation and every warning before immutable import [33m 600[2mms[22m[39m
+ [32m✓[39m src/features/documents/index.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 613[2mms[22m[39m
+   [33m[2m✓[22m[39m uploads without SDK calls and requires explicit preparation before preview [33m 608[2mms[22m[39m
+ [32m✓[39m src/features/playground/index.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 949[2mms[22m[39m
+   [33m[2m✓[22m[39m opening history and changing form scope never reruns or rewrites the saved answer [33m 695[2mms[22m[39m
+ [32m✓[39m src/features/impact/index.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 1473[2mms[22m[39m
+   [33m[2m✓[22m[39m shows independent evidence/text/uncertainty/errors instead of one impact flag [33m 509[2mms[22m[39m
+   [33m[2m✓[22m[39m requires saving edited questions before running the loaded revision [33m 322[2mms[22m[39m
+   [33m[2m✓[22m[39m can page to older sets and reports [33m 635[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 19:23:06
+[2m   Duration [22m 4.50s[2m (transform 4.03s, setup 3.61s, import 3.29s, tests 5.13s, environment 13.42s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 0]

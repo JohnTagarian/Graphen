@@ -1,0 +1,2174 @@
+$ docker run --rm -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine npm run test:unit -- --run src/features/impact/index.test.tsx src/features/playground/index.test.tsx
+
+> graphen-studio-ui@0.1.0 test:unit
+> vitest --run src/features/impact/index.test.tsx src/features/playground/index.test.tsx
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/app/studio/frontend[39m
+
+ [31m❯[39m src/features/playground/index.test.tsx [2m([22m[2m2 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 905[2mms[22m[39m
+   [33m[2m✓[22m[39m opening history and changing form scope never reruns or rewrites the saved answer [33m 468[2mms[22m[39m
+[31m   [31m×[31m can select snapshots beyond the first page[39m[33m 429[2mms[22m[39m
+ [31m❯[39m src/features/impact/index.test.tsx [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1517[2mms[22m[39m
+   [32m✓[39m shows independent evidence/text/uncertainty/errors instead of one impact flag[32m 296[2mms[22m[39m
+   [33m[2m✓[22m[39m requires saving edited questions before running the loaded revision [33m 309[2mms[22m[39m
+[31m   [31m×[31m can page to older sets and reports[39m[33m 904[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/impact/index.test.tsx[2m > [22mcan page to older sets and reports
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find an accessible element with the role "button" and name "Next sets"
+
+Here are the accessible roles:
+
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"lead"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"muted"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Question sets":
+  [36m<h2 />[39m
+
+  Name "Run impact report":
+  [36m<h2 />[39m
+
+  Name "Saved reports":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Load question set":
+  [36m<select />[39m
+
+  Name "Set retrieval":
+  [36m<select />[39m
+
+  Name "Before snapshot":
+  [36m<select />[39m
+
+  Name "After snapshot":
+  [36m<select />[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "Choose a set":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Set 0 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s0"[39m
+  [36m/>[39m
+
+  Name "Set 1 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s1"[39m
+  [36m/>[39m
+
+  Name "Set 2 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s2"[39m
+  [36m/>[39m
+
+  Name "Set 3 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s3"[39m
+  [36m/>[39m
+
+  Name "Set 4 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s4"[39m
+  [36m/>[39m
+
+  Name "Set 5 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s5"[39m
+  [36m/>[39m
+
+  Name "Set 6 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s6"[39m
+  [36m/>[39m
+
+  Name "Set 7 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s7"[39m
+  [36m/>[39m
+
+  Name "Set 8 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s8"[39m
+  [36m/>[39m
+
+  Name "Set 9 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s9"[39m
+  [36m/>[39m
+
+  Name "Set 10 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s10"[39m
+  [36m/>[39m
+
+  Name "Set 11 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s11"[39m
+  [36m/>[39m
+
+  Name "Set 12 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s12"[39m
+  [36m/>[39m
+
+  Name "Set 13 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s13"[39m
+  [36m/>[39m
+
+  Name "Set 14 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s14"[39m
+  [36m/>[39m
+
+  Name "Set 15 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s15"[39m
+  [36m/>[39m
+
+  Name "Set 16 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s16"[39m
+  [36m/>[39m
+
+  Name "Set 17 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s17"[39m
+  [36m/>[39m
+
+  Name "Set 18 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s18"[39m
+  [36m/>[39m
+
+  Name "Set 19 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s19"[39m
+  [36m/>[39m
+
+  Name "Set 20 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s20"[39m
+  [36m/>[39m
+
+  Name "Set 21 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s21"[39m
+  [36m/>[39m
+
+  Name "Set 22 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s22"[39m
+  [36m/>[39m
+
+  Name "Set 23 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s23"[39m
+  [36m/>[39m
+
+  Name "Set 24 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s24"[39m
+  [36m/>[39m
+
+  Name "Set 25 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s25"[39m
+  [36m/>[39m
+
+  Name "Set 26 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s26"[39m
+  [36m/>[39m
+
+  Name "Set 27 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s27"[39m
+  [36m/>[39m
+
+  Name "Set 28 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s28"[39m
+  [36m/>[39m
+
+  Name "Set 29 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s29"[39m
+  [36m/>[39m
+
+  Name "Set 30 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s30"[39m
+  [36m/>[39m
+
+  Name "Set 31 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s31"[39m
+  [36m/>[39m
+
+  Name "Set 32 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s32"[39m
+  [36m/>[39m
+
+  Name "Set 33 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s33"[39m
+  [36m/>[39m
+
+  Name "Set 34 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s34"[39m
+  [36m/>[39m
+
+  Name "Set 35 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s35"[39m
+  [36m/>[39m
+
+  Name "Set 36 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s36"[39m
+  [36m/>[39m
+
+  Name "Set 37 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s37"[39m
+  [36m/>[39m
+
+  Name "Set 38 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s38"[39m
+  [36m/>[39m
+
+  Name "Set 39 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s39"[39m
+  [36m/>[39m
+
+  Name "Set 40 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s40"[39m
+  [36m/>[39m
+
+  Name "Set 41 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s41"[39m
+  [36m/>[39m
+
+  Name "Set 42 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s42"[39m
+  [36m/>[39m
+
+  Name "Set 43 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s43"[39m
+  [36m/>[39m
+
+  Name "Set 44 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s44"[39m
+  [36m/>[39m
+
+  Name "Set 45 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s45"[39m
+  [36m/>[39m
+
+  Name "Set 46 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s46"[39m
+  [36m/>[39m
+
+  Name "Set 47 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s47"[39m
+  [36m/>[39m
+
+  Name "Set 48 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s48"[39m
+  [36m/>[39m
+
+  Name "Set 49 · revision 1":
+  [36m<option[39m
+    [33mvalue[39m=[32m"s49"[39m
+  [36m/>[39m
+
+  Name "Graph":
+  [36m<option[39m
+    [33mvalue[39m=[32m"graph"[39m
+  [36m/>[39m
+
+  Name "Vector":
+  [36m<option[39m
+    [33mvalue[39m=[32m"vector"[39m
+  [36m/>[39m
+
+  Name "Choose before":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Choose after":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "New question set":
+  [36m<button />[39m
+
+  Name "Remove question 1":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Add question":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "Create question set":
+  [36m<button[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Run impact report":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Refresh reports":
+  [36m<button />[39m
+
+  Name "Open report r0":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r0"[39m
+  [36m/>[39m
+
+  Name "Open report r1":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r1"[39m
+  [36m/>[39m
+
+  Name "Open report r2":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r2"[39m
+  [36m/>[39m
+
+  Name "Open report r3":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r3"[39m
+  [36m/>[39m
+
+  Name "Open report r4":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r4"[39m
+  [36m/>[39m
+
+  Name "Open report r5":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r5"[39m
+  [36m/>[39m
+
+  Name "Open report r6":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r6"[39m
+  [36m/>[39m
+
+  Name "Open report r7":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r7"[39m
+  [36m/>[39m
+
+  Name "Open report r8":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r8"[39m
+  [36m/>[39m
+
+  Name "Open report r9":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r9"[39m
+  [36m/>[39m
+
+  Name "Open report r10":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r10"[39m
+  [36m/>[39m
+
+  Name "Open report r11":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r11"[39m
+  [36m/>[39m
+
+  Name "Open report r12":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r12"[39m
+  [36m/>[39m
+
+  Name "Open report r13":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r13"[39m
+  [36m/>[39m
+
+  Name "Open report r14":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r14"[39m
+  [36m/>[39m
+
+  Name "Open report r15":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r15"[39m
+  [36m/>[39m
+
+  Name "Open report r16":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r16"[39m
+  [36m/>[39m
+
+  Name "Open report r17":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r17"[39m
+  [36m/>[39m
+
+  Name "Open report r18":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r18"[39m
+  [36m/>[39m
+
+  Name "Open report r19":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r19"[39m
+  [36m/>[39m
+
+  Name "Open report r20":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r20"[39m
+  [36m/>[39m
+
+  Name "Open report r21":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r21"[39m
+  [36m/>[39m
+
+  Name "Open report r22":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r22"[39m
+  [36m/>[39m
+
+  Name "Open report r23":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r23"[39m
+  [36m/>[39m
+
+  Name "Open report r24":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r24"[39m
+  [36m/>[39m
+
+  Name "Open report r25":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r25"[39m
+  [36m/>[39m
+
+  Name "Open report r26":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r26"[39m
+  [36m/>[39m
+
+  Name "Open report r27":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r27"[39m
+  [36m/>[39m
+
+  Name "Open report r28":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r28"[39m
+  [36m/>[39m
+
+  Name "Open report r29":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r29"[39m
+  [36m/>[39m
+
+  Name "Open report r30":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r30"[39m
+  [36m/>[39m
+
+  Name "Open report r31":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r31"[39m
+  [36m/>[39m
+
+  Name "Open report r32":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r32"[39m
+  [36m/>[39m
+
+  Name "Open report r33":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r33"[39m
+  [36m/>[39m
+
+  Name "Open report r34":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r34"[39m
+  [36m/>[39m
+
+  Name "Open report r35":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r35"[39m
+  [36m/>[39m
+
+  Name "Open report r36":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r36"[39m
+  [36m/>[39m
+
+  Name "Open report r37":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r37"[39m
+  [36m/>[39m
+
+  Name "Open report r38":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r38"[39m
+  [36m/>[39m
+
+  Name "Open report r39":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r39"[39m
+  [36m/>[39m
+
+  Name "Open report r40":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r40"[39m
+  [36m/>[39m
+
+  Name "Open report r41":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r41"[39m
+  [36m/>[39m
+
+  Name "Open report r42":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r42"[39m
+  [36m/>[39m
+
+  Name "Open report r43":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r43"[39m
+  [36m/>[39m
+
+  Name "Open report r44":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r44"[39m
+  [36m/>[39m
+
+  Name "Open report r45":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r45"[39m
+  [36m/>[39m
+
+  Name "Open report r46":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r46"[39m
+  [36m/>[39m
+
+  Name "Open report r47":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r47"[39m
+  [36m/>[39m
+
+  Name "Open report r48":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r48"[39m
+  [36m/>[39m
+
+  Name "Open report r49":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Open report r49"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Question set ID":
+  [36m<input[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Question set name":
+  [36m<input[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Question 1 ID":
+  [36m<input[39m
+    [33mrequired[39m=[32m""[39m
+    [33mvalue[39m=[32m"q1"[39m
+  [36m/>[39m
+
+  Name "Question 1 text":
+  [36m<textarea[39m
+    [33mrequired[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "Set top k":
+  [36m<input[39m
+    [33mmax[39m=[32m"100"[39m
+    [33mmin[39m=[32m"1"[39m
+    [33mtype[39m=[32m"number"[39m
+    [33mvalue[39m=[32m"5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Allow report queries and comparisons (may incur cost)":
+  [36m<input[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  article:
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  Name "":
+  [36m<article />[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<p[39m
+      [33mclass[39m=[32m"lead"[39m
+    [36m>[39m
+      [0mRegister the questions you choose, then compare an explicit revision against two saved snapshots. Reports keep earlier answers unchanged.[0m
+    [36m</p>[39m
+    [36m<section[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0mQuestion sets[0m
+      [36m</h2>[39m
+      [36m<label>[39m
+        [0mLoad question set[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m""[39m
+          [36m>[39m
+            [0mChoose a set[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s0"[39m
+          [36m>[39m
+            [0mSet 0[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s1"[39m
+          [36m>[39m
+            [0mSet 1[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s2"[39m
+          [36m>[39m
+            [0mSet 2[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s3"[39m
+          [36m>[39m
+            [0mSet 3[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s4"[39m
+          [36m>[39m
+            [0mSet 4[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s5"[39m
+          [36m>[39m
+            [0mSet 5[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s6"[39m
+          [36m>[39m
+            [0mSet 6[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s7"[39m
+          [36m>[39m
+            [0mSet 7[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s8"[39m
+          [36m>[39m
+            [0mSet 8[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s9"[39m
+          [36m>[39m
+            [0mSet 9[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s10"[39m
+          [36m>[39m
+            [0mSet 10[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s11"[39m
+          [36m>[39m
+            [0mSet 11[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s12"[39m
+          [36m>[39m
+            [0mSet 12[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s13"[39m
+          [36m>[39m
+            [0mSet 13[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s14"[39m
+          [36m>[39m
+            [0mSet 14[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s15"[39m
+          [36m>[39m
+            [0mSet 15[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s16"[39m
+          [36m>[39m
+            [0mSet 16[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s17"[39m
+          [36m>[39m
+            [0mSet 17[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s18"[39m
+          [36m>[39m
+            [0mSet 18[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s19"[39m
+          [36m>[39m
+            [0mSet 19[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s20"[39m
+          [36m>[39m
+            [0mSet 20[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s21"[39m
+          [36m>[39m
+            [0mSet 21[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s22"[39m
+          [36m>[39m
+            [0mSet 22[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s23"[39m
+          [36m>[39m
+            [0mSet 23[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s24"[39m
+          [36m>[39m
+            [0mSet 24[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s25"[39m
+          [36m>[39m
+            [0mSet 25[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s26"[39m
+          [36m>[39m
+            [0mSet 26[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s27"[39m
+          [36m>[39m
+            [0mSet 27[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s28"[39m
+          [36m>[39m
+            [0mSet 28[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s29"[39m
+          [36m>[39m
+            [0mSet 29[0m
+            [0m · revision [0m
+            [0m1[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"s30"[39m
+          [36m>[39m
+            [0mSet 30[0m
+            [0m · revision [0m
+            [0m1...
+[90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2m❯[22m src/features/impact/index.test.tsx:[2m36:25[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/features/playground/index.test.tsx[2m > [22mcan select snapshots beyond the first page
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find an accessible element with the role "button" and name "Next snapshots"
+
+Here are the accessible roles:
+
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"lead"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"muted"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Question":
+  [36m<textarea[39m
+    [33mrequired[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Retrieval":
+  [36m<select />[39m
+
+  Name "Output":
+  [36m<select />[39m
+
+  Name "Query snapshot":
+  [36m<select />[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "Graph":
+  [36m<option[39m
+    [33mvalue[39m=[32m"graph"[39m
+  [36m/>[39m
+
+  Name "Vector":
+  [36m<option[39m
+    [33mvalue[39m=[32m"vector"[39m
+  [36m/>[39m
+
+  Name "Answer":
+  [36m<option[39m
+    [33mvalue[39m=[32m"answer"[39m
+  [36m/>[39m
+
+  Name "Chunks only":
+  [36m<option[39m
+    [33mvalue[39m=[32m"chunks"[39m
+  [36m/>[39m
+
+  Name "Current at worker execution":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "snapshot-0 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-0"[39m
+  [36m/>[39m
+
+  Name "snapshot-1 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-1"[39m
+  [36m/>[39m
+
+  Name "snapshot-2 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-2"[39m
+  [36m/>[39m
+
+  Name "snapshot-3 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-3"[39m
+  [36m/>[39m
+
+  Name "snapshot-4 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-4"[39m
+  [36m/>[39m
+
+  Name "snapshot-5 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-5"[39m
+  [36m/>[39m
+
+  Name "snapshot-6 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-6"[39m
+  [36m/>[39m
+
+  Name "snapshot-7 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-7"[39m
+  [36m/>[39m
+
+  Name "snapshot-8 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-8"[39m
+  [36m/>[39m
+
+  Name "snapshot-9 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-9"[39m
+  [36m/>[39m
+
+  Name "snapshot-10 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-10"[39m
+  [36m/>[39m
+
+  Name "snapshot-11 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-11"[39m
+  [36m/>[39m
+
+  Name "snapshot-12 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-12"[39m
+  [36m/>[39m
+
+  Name "snapshot-13 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-13"[39m
+  [36m/>[39m
+
+  Name "snapshot-14 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-14"[39m
+  [36m/>[39m
+
+  Name "snapshot-15 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-15"[39m
+  [36m/>[39m
+
+  Name "snapshot-16 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-16"[39m
+  [36m/>[39m
+
+  Name "snapshot-17 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-17"[39m
+  [36m/>[39m
+
+  Name "snapshot-18 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-18"[39m
+  [36m/>[39m
+
+  Name "snapshot-19 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-19"[39m
+  [36m/>[39m
+
+  Name "snapshot-20 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-20"[39m
+  [36m/>[39m
+
+  Name "snapshot-21 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-21"[39m
+  [36m/>[39m
+
+  Name "snapshot-22 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-22"[39m
+  [36m/>[39m
+
+  Name "snapshot-23 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-23"[39m
+  [36m/>[39m
+
+  Name "snapshot-24 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-24"[39m
+  [36m/>[39m
+
+  Name "snapshot-25 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-25"[39m
+  [36m/>[39m
+
+  Name "snapshot-26 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-26"[39m
+  [36m/>[39m
+
+  Name "snapshot-27 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-27"[39m
+  [36m/>[39m
+
+  Name "snapshot-28 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-28"[39m
+  [36m/>[39m
+
+  Name "snapshot-29 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-29"[39m
+  [36m/>[39m
+
+  Name "snapshot-30 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-30"[39m
+  [36m/>[39m
+
+  Name "snapshot-31 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-31"[39m
+  [36m/>[39m
+
+  Name "snapshot-32 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-32"[39m
+  [36m/>[39m
+
+  Name "snapshot-33 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-33"[39m
+  [36m/>[39m
+
+  Name "snapshot-34 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-34"[39m
+  [36m/>[39m
+
+  Name "snapshot-35 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-35"[39m
+  [36m/>[39m
+
+  Name "snapshot-36 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-36"[39m
+  [36m/>[39m
+
+  Name "snapshot-37 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-37"[39m
+  [36m/>[39m
+
+  Name "snapshot-38 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-38"[39m
+  [36m/>[39m
+
+  Name "snapshot-39 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-39"[39m
+  [36m/>[39m
+
+  Name "snapshot-40 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-40"[39m
+  [36m/>[39m
+
+  Name "snapshot-41 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-41"[39m
+  [36m/>[39m
+
+  Name "snapshot-42 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-42"[39m
+  [36m/>[39m
+
+  Name "snapshot-43 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-43"[39m
+  [36m/>[39m
+
+  Name "snapshot-44 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-44"[39m
+  [36m/>[39m
+
+  Name "snapshot-45 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-45"[39m
+  [36m/>[39m
+
+  Name "snapshot-46 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-46"[39m
+  [36m/>[39m
+
+  Name "snapshot-47 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-47"[39m
+  [36m/>[39m
+
+  Name "snapshot-48 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-48"[39m
+  [36m/>[39m
+
+  Name "snapshot-49 ·":
+  [36m<option[39m
+    [33mvalue[39m=[32m"snapshot-49"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "Top k":
+  [36m<input[39m
+    [33mmax[39m=[32m"100"[39m
+    [33mmin[39m=[32m"1"[39m
+    [33mtype[39m=[32m"number"[39m
+    [33mvalue[39m=[32m"5"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Allow answer generation (may incur cost)":
+  [36m<input[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Run query":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"submit"[39m
+  [36m/>[39m
+
+  Name "Previous queries":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "Next queries":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Query history":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<p[39m
+      [33mclass[39m=[32m"lead"[39m
+    [36m>[39m
+      [0mAsk against current at execution or a saved snapshot. Changing this form does not change an earlier saved answer.[0m
+    [36m</p>[39m
+    [36m<form>[39m
+      [36m<label>[39m
+        [0mQuestion[0m
+        [36m<textarea[39m
+          [33mrequired[39m=[32m""[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"muted"[39m
+      [36m>[39m
+        [0m0[0m
+        [0m / 20,000 code points[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"row"[39m
+      [36m>[39m
+        [36m<label>[39m
+          [0mRetrieval[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"graph"[39m
+            [36m>[39m
+              [0mGraph[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"vector"[39m
+            [36m>[39m
+              [0mVector[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label>[39m
+          [0mOutput[0m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"answer"[39m
+            [36m>[39m
+              [0mAnswer[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chunks"[39m
+            [36m>[39m
+              [0mChunks only[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label>[39m
+          [0mTop k[0m
+          [36m<input[39m
+            [33mmax[39m=[32m"100"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mtype[39m=[32m"number"[39m
+            [33mvalue[39m=[32m"5"[39m
+          [36m/>[39m
+        [36m</label>[39m
+      [36m</div>[39m
+      [36m<label>[39m
+        [0mQuery snapshot[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m""[39m
+          [36m>[39m
+            [0mCurrent at worker execution[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-0"[39m
+          [36m>[39m
+            [0msnapshot-0[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-1"[39m
+          [36m>[39m
+            [0msnapshot-1[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-2"[39m
+          [36m>[39m
+            [0msnapshot-2[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-3"[39m
+          [36m>[39m
+            [0msnapshot-3[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-4"[39m
+          [36m>[39m
+            [0msnapshot-4[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-5"[39m
+          [36m>[39m
+            [0msnapshot-5[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-6"[39m
+          [36m>[39m
+            [0msnapshot-6[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-7"[39m
+          [36m>[39m
+            [0msnapshot-7[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-8"[39m
+          [36m>[39m
+            [0msnapshot-8[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-9"[39m
+          [36m>[39m
+            [0msnapshot-9[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-10"[39m
+          [36m>[39m
+            [0msnapshot-10[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-11"[39m
+          [36m>[39m
+            [0msnapshot-11[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-12"[39m
+          [36m>[39m
+            [0msnapshot-12[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-13"[39m
+          [36m>[39m
+            [0msnapshot-13[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-14"[39m
+          [36m>[39m
+            [0msnapshot-14[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-15"[39m
+          [36m>[39m
+            [0msnapshot-15[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-16"[39m
+          [36m>[39m
+            [0msnapshot-16[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-17"[39m
+          [36m>[39m
+            [0msnapshot-17[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-18"[39m
+          [36m>[39m
+            [0msnapshot-18[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-19"[39m
+          [36m>[39m
+            [0msnapshot-19[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-20"[39m
+          [36m>[39m
+            [0msnapshot-20[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-21"[39m
+          [36m>[39m
+            [0msnapshot-21[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-22"[39m
+          [36m>[39m
+            [0msnapshot-22[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-23"[39m
+          [36m>[39m
+            [0msnapshot-23[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-24"[39m
+          [36m>[39m
+            [0msnapshot-24[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-25"[39m
+          [36m>[39m
+            [0msnapshot-25[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-26"[39m
+          [36m>[39m
+            [0msnapshot-26[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-27"[39m
+          [36m>[39m
+            [0msnapshot-27[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-28"[39m
+          [36m>[39m
+            [0msnapshot-28[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-29"[39m
+          [36m>[39m
+            [0msnapshot-29[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-30"[39m
+          [36m>[39m
+            [0msnapshot-30[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-31"[39m
+          [36m>[39m
+            [0msnapshot-31[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-32"[39m
+          [36m>[39m
+            [0msnapshot-32[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-33"[39m
+          [36m>[39m
+            [0msnapshot-33[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-34"[39m
+          [36m>[39m
+            [0msnapshot-34[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-35"[39m
+          [36m>[39m
+            [0msnapshot-35[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-36"[39m
+          [36m>[39m
+            [0msnapshot-36[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-37"[39m
+          [36m>[39m
+            [0msnapshot-37[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-38"[39m
+          [36m>[39m
+            [0msnapshot-38[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-39"[39m
+          [36m>[39m
+            [0msnapshot-39[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-40"[39m
+          [36m>[39m
+            [0msnapshot-40[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-41"[39m
+          [36m>[39m
+            [0msnapshot-41[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-42"[39m
+          [36m>[39m
+            [0msnapshot-42[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-43"[39m
+          [36m>[39m
+            [0msnapshot-43[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-44"[39m
+          [36m>[39m
+            [0msnapshot-44[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-45"[39m
+          [36m>[39m
+            [0msnapshot-45[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-46"[39m
+          [36m>[39m
+            [0msnapshot-46[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-47"[39m
+          [36m>[39m
+            [0msnapshot-47[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-48"[39m
+          [36m>[39m
+            [0msnapshot-48[0m
+            [0m · [0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"snapshot-49"[39m
+          [36m>[39m
+            [0msnapshot-49[0m
+            [0m · [0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<label>[39m
+        [36m<span>[39m
+          [36m<input[39m
+            [33mtype[39m=[32m"checkbox"[39m
+          [36m/>[39m
+          [0m Allow answer generation (may incur cost)[0m
+        [36m</span>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m>[39m
+        [0mRun query[0m
+      [36m</button>[39m
+    [36m</form>[39m
+    [0m [0m
+    [36m<section>[39m
+      [36m<h2>[39m
+        [0mQuery history[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0mNo saved queries yet.[0m
+      [36m</p>[39m
+      [36m<button[39m
+        [33mdisabled[39m=[32m""[39m
+      [36m>[39m
+        [0mPrevious queries[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mdisabled[39m=[32m""[39m
+      [36m>[39m
+        [0mNext queries[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2m❯[22m src/features/playground/index.test.tsx:[2m22:25[22m[39m
+    [90m 20|[39m  vi.mocked(api.request).mockImplementation(async path=>path.startsWith…
+    [90m 21|[39m  render(<Playground ready/>);await screen.findByRole('option',{name:/s…
+    [90m 22|[39m  fireEvent[33m.[39m[34mclick[39m(screen[33m.[39m[34mgetByRole[39m([32m'button'[39m[33m,[39m{name[33m:[39m[32m'Next snapshots'[39m}))[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m 23|[39m  await waitFor(()=>expect(api.request).toHaveBeenCalledWith('/snapshot…
+    [90m 24|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 19:22:29
+[2m   Duration [22m 3.33s[2m (transform 563ms, setup 748ms, import 509ms, tests 2.42s, environment 1.93s)[22m
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit 1]

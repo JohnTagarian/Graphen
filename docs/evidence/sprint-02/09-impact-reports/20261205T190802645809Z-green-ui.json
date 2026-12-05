@@ -1,0 +1,25 @@
+{
+  "task": "09-impact-reports",
+  "name": "green-ui",
+  "started_at": "2026-12-05T19:08:02.645809+00:00",
+  "elapsed_seconds": 14.7816,
+  "exit_code": 0,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run"
+  ],
+  "log": "20261205T190802645809Z-green-ui.log",
+  "terminal_recording": "20261205T190802645809Z-green-ui.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

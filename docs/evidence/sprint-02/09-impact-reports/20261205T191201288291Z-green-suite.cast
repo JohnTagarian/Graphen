@@ -1,0 +1,6 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796497921, "title": "09-impact-reports: green-suite", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/studio tests/integration/test_studio_impact.py tests/integration/test_studio_query_evidence.py tests/integration/test_studio_version_lifecycle.py tests/integration/test_studio_setup.py --run-neo4j -q --tb=short\r\n"]
+[59.4524, "o", "........................................................................ [ 81%]\r\n"]
+[100.4051, "o", "................                                                         [100%]\r\n"]
+[100.4071, "o", "88 passed in 92.13s (0:01:32)\r\n"]
+[101.6354, "o", "\r\n[exit 0]\r\n"]

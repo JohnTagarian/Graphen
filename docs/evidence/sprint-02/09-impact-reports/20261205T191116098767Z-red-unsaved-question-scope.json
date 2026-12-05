@@ -1,0 +1,26 @@
+{
+  "task": "09-impact-reports",
+  "name": "red-unsaved-question-scope",
+  "started_at": "2026-12-05T19:11:16.098767+00:00",
+  "elapsed_seconds": 5.4999,
+  "exit_code": 1,
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "-v",
+    "/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app",
+    "-w",
+    "/app/studio/frontend",
+    "node:24-alpine",
+    "npm",
+    "run",
+    "test:unit",
+    "--",
+    "--run",
+    "src/features/impact/index.test.tsx"
+  ],
+  "log": "20261205T191116098767Z-red-unsaved-question-scope.log",
+  "terminal_recording": "20261205T191116098767Z-red-unsaved-question-scope.cast",
+  "commit": "625a8b531886bf4b22a72b63d38a3526951d2d84"
+}

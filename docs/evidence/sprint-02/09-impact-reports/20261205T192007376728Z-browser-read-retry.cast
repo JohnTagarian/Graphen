@@ -1,0 +1,4 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796498407, "title": "09-impact-reports: browser-read-retry", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app -w /app/studio/frontend node:24-alpine node tests/e2e/impact.mjs\r\n"]
+[26.9129, "o", "PASS: manual question registration, pinned complete/partial reports, preserved history and explicit new execution.\r\n"]
+[29.0022, "o", "\r\n[exit 0]\r\n"]

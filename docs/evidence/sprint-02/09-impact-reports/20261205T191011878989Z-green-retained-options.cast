@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796497811, "title": "09-impact-reports: green-retained-options", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ docker run --rm --network host -e GRAPHEN_TEST_WORKSPACE=/app/.scratch/neo4j-test -v /home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen:/app graphen-studio-dev:sprint02 python -m pytest tests/integration/test_studio_impact.py --run-neo4j -q --tb=short\r\n"]
+[30.355, "o", ".......                                                                  [100%]\r\n"]
+[30.3566, "o", "7 passed in 26.64s\r\n"]
+[30.9558, "o", "\r\n[exit 0]\r\n"]

@@ -31,6 +31,6 @@ def recovery(request:Request,job_id:str):
 def result(request:Request,job_id:str):
     from ...models import StudioError
     store=request.app.state.store;job=store.jobs.get(job_id)
-    if not job.result_ref or job.result_ref.kind not in ('ingestion','activation','snapshot') or job.result_ref.id!=job.id:
+    if not job.result_ref or job.result_ref.kind not in ('ingestion','activation','snapshot','question_set') or job.result_ref.id!=job.id:
         raise StudioError('NOT_FOUND','Saved operation result is unavailable',404)
     return store.files.read_json(f'results/{job.id}.json')

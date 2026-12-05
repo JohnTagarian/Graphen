@@ -1,0 +1,61 @@
+name: graphen-studio
+x-studio-image: &studio-image
+  image: graphen-studio:local
+  build:
+    context: .
+    dockerfile: deployment/studio/Dockerfile
+services:
+  init:
+    <<: *studio-image
+    user: "0:0"
+    command: ["/bin/sh", "-c", "python -m graphen_studio.bootstrap && chown 10001:10001 /models"]
+    volumes:
+      - studio-data:/data
+      - model-cache:/models
+  neo4j:
+    image: neo4j:2025.04-community@sha256:80cc874b30cc7a5a75b76b8deb7cb652d60c7d2fa5bad639155d0bdef1a48509
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    entrypoint: ["tini", "-g", "--", "/bin/bash", "/studio-entrypoint.sh"]
+    command: ["neo4j"]
+    ports:
+      - "127.0.0.1:${GRAPHEN_STUDIO_BOLT_PORT:-17687}:7687"
+    volumes:
+      - studio-data:/studio:ro
+      - ./deployment/studio/neo4j-entrypoint.sh:/studio-entrypoint.sh:ro
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+      - neo4j-plugins:/plugins
+    environment:
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+      NEO4J_dbms_security_procedures_unrestricted: 'apoc.*,gds.*'
+      NEO4J_dbms_security_procedures_allowlist: 'apoc.*,gds.*'
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    healthcheck:
+      test: ["CMD-SHELL", 'cypher-shell -u neo4j -p "$$(cat /studio/private/database-password)" "RETURN 1" >/dev/null 2>&1']
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  studio:
+    <<: *studio-image
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${GRAPHEN_STUDIO_PORT:-17300}:17300"
+    environment:
+      GRAPHEN_STUDIO_ORIGIN: "http://127.0.0.1:${GRAPHEN_STUDIO_PORT:-17300}"
+      GRAPHEN_STUDIO_DATABASE_URI: bolt://neo4j:7687
+      GRAPHEN_STUDIO_HOST_BOLT_PORT: "${GRAPHEN_STUDIO_BOLT_PORT:-17687}"
+    volumes:
+      - studio-data:/data
+      - model-cache:/models
+volumes:
+  studio-data:
+  model-cache:
+  neo4j-data:
+  neo4j-logs:
+  neo4j-plugins:

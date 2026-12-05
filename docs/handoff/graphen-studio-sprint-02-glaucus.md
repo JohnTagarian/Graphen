@@ -23,7 +23,7 @@ Implemented setup/key handling and embedding pin; UTF-8 TXT/MD/text-PDF preview/
 
 Final observed results: **269 Python tests passed, no skips**, with real-Neo4j AND Compose opt-ins; **21 frontend tests + production build passed**; **5 installed-browser phases passed**. Installed image `graphen-studio:local` ID prefix `5026d73`; model boundaries deterministic, **no paid/live LLM pilot**. Consumer test installed the wheel outside checkout and read v1 while Studio current stayed v2.
 
-One fresh Terra/xhigh review found five Important issues. All fixed in ONE root TDD pass: exact prepared input/draft recovery after key correction; pinned setup candidate recovery after failure/refresh; ambiguous request resolution before changed input; original generation retained on identical transport retry; session bootstrap/CSRF race recovery. No re-review was dispatched. One Minor remains below.
+One fresh Terra/xhigh review found five Important issues. All fixed in ONE root TDD pass: exact prepared input/draft recovery after key correction; pinned setup candidate recovery after failure/refresh; ambiguous request resolution before changed input; original generation retained on identical transport retry; session bootstrap/CSRF race recovery. No re-review was dispatched. The one deferred Minor was fixed in the Glaucus follow-up (see item 3).
 
 ## Read these, in order
 
@@ -40,7 +40,7 @@ Code entry points: `studio/frontend/src/App.tsx`, `features/*`, `api.ts`, `Pendi
 
 1. Verify checkout/status and read the final evidence. Do not rerun 269 tests or reimplement UI by default; source is already verified. Repeat affected checks only after a change/failure.
 2. Guide the user's manual GUI walkthrough: setup → v1 import/activate → question/evidence → manual question set → v2 import (v1 still current) → v2 activate → historical question → report → SDK export. Explain terms briefly, one step at a time. Record human-observed results separately from automated model-double evidence.
-3. Optional next ticket: activation recovery currently reads only the first 1,000 documents and may say current=None for a later document. Fix pagination/direct lookup with a focused test if requested; CAS mutation safety is intact. This was graded Minor and deliberately deferred.
+3. DONE (Glaucus follow-up, branch `JohnTagarian/continue-handoff-kb`): activation recovery now pages the SDK document catalog instead of reading only the first 1,000 documents. Focused test `tests/studio/test_activation_recovery.py` RED→GREEN; dev-image default suite 197 passed / 74 opt-in skipped. Installed image `5026d73` was not rebuilt, so it still contains the old behaviour until the next `docker compose ... up -d --build`.
 4. A real OpenRouter pilot requires explicit user approval for paid requests/data scope. Start with a tiny synthetic document only after approval; never copy API keys into logs/KB/handoff. No claim of Thai quality, semantic judge accuracy, recall superiority or SLA yet.
 5. Merge into main, push, package release/hosting or new Sprint scope only on user instruction. No remote is configured in the checked repository. Do not invent deadlines or automatically update Linear.
 

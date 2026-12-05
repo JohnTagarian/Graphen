@@ -71,10 +71,19 @@ class SDKAdapter:
             report=self.engine.get_report(job.report_id)
             return RecoveryObservation(domain_state=report.state,message='Stored report has '+str(len(report.items))+' committed items. Interrupted job remains interrupted; no resume or replay occurred.')
         if job.kind=='activate':
-            docs=self.engine.list_documents(limit=1000)
-            current=next((d.current_version for d in docs if d.document_id==job.payload['document_id']),None)
+            current=self._current_version(job.payload['document_id'])
             return RecoveryObservation(domain_state='current_observed',message='Current version is '+str(current)+'. This observation does not prove the interrupted activation succeeded; refresh and confirm a new activation explicitly.')
         return RecoveryObservation(domain_state='unknown',retry_action='submit_new_job',message='Interrupted outcome is unknown. Explicit retry creates new work; nothing was replayed.')
+
+    def _current_version(self,document_id,page=1000):
+        # The SDK catalog is ordered by document_id; page until found or exhausted.
+        offset=0
+        while True:
+            docs=self.engine.list_documents(limit=page,offset=offset)
+            match=next((d for d in docs if d.document_id==document_id),None)
+            if match is not None:return match.current_version
+            if len(docs)<page:return None
+            offset+=page
 
 
 def default_adapter(config): return SDKAdapter(config)

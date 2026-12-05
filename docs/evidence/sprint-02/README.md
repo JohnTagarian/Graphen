@@ -13,7 +13,7 @@ Implementation: branch `codex/graphen-studio-sprint-02` in the managed Sprint 2 
 | 00 baseline | 95 passed / 52 opt-in tests skipped | [baseline folder](00-baseline/) |
 | 01 SDK catalog/identity | 160 passed, including real Neo4j | [report](01-sdk-catalog/report.md) |
 | 02 Report creation callback | 12 passed, real Neo4j | [report](02-report-callback/report.md) |
-| 03 Persistent jobs/storage | Pending | Added when run |
+| 03 Persistent jobs/storage | 9 passed | [report](03-storage-jobs/report.md) |
 | 04 Local startup/API/UI | Pending | Added when run |
 | 05 Worker/setup | Pending | Added when run |
 | 06 Upload/preview | Pending | Added when run |

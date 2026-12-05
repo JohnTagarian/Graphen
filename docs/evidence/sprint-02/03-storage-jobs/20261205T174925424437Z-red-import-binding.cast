@@ -1,0 +1,13 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796492965, "title": "03-storage-jobs: red-import-binding", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ env PYTHONPATH=src /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/test_storage.py -q --tb=short\r\n"]
+[2.1835, "o", "..F                                                                      [100%]\r\n"]
+[2.1836, "o", "=================================== FAILURES ===================================\r\n"]
+[2.1836, "o", "________ test_import_binding_is_immutable_and_generation_is_audit_only _________\r\n"]
+[2.1836, "o", "tests/studio/test_storage.py:38: in test_import_binding_is_immutable_and_generation_is_audit_only\r\n"]
+[2.1837, "o", "    assert store.reserve_import(binding)==binding\r\n"]
+[2.1837, "o", "           ^^^^^^^^^^^^^^^^^^^^\r\n"]
+[2.1837, "o", "E   AttributeError: 'StudioStore' object has no attribute 'reserve_import'\r\n"]
+[2.1837, "o", "=========================== short test summary info ============================\r\n"]
+[2.1838, "o", "FAILED tests/studio/test_storage.py::test_import_binding_is_immutable_and_generation_is_audit_only\r\n"]
+[2.1838, "o", "1 failed, 2 passed in 0.41s\r\n"]
+[2.3509, "o", "\r\n[exit 1]\r\n"]

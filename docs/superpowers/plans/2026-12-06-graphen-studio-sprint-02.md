@@ -131,7 +131,7 @@ assert changed_model_id != helper_id
 
 **Interfaces:** `StudioStore(root:Path)` initializes schema v1/FileStore; provides metadata repositories and JobRepository. Shared frozen types: Installation, Upload, PreparedChunk, PreparedManifest, ImportBinding, ConfigGeneration, Job, JobRef, ResultRef, QueryExecution, OperationOutcome, RecoveryObservation (field names/types from K-02..06/LLD; ResultRef is `{kind:str,id:str}`). `JobService(store).enqueue(kind,request,generation,idempotency_key,retry_of=None)->JobRef`; repo `claim_next()->Job|None`, `set_stage(job_id,stage)`, `finish(job_id,result_ref,state,error=None)`, `interrupt_pending()->int`, `get(job_id)->Job`, `count_pending()->int`. Typed StudioError carries K-01 code/status/retryable/details. Terminal times UTC; elapsed uses separate monotonic timer later.
 
-- [ ] **Step 1 — Write failing tests:** `test_two_connections_same_key_enqueue_one_job`, `test_same_key_changed_payload_conflicts`, `test_queue_rejects_21st_pending`, `test_claim_is_fifo_and_exclusive`, `test_restart_preserves_terminal_and_interrupts_pending`, `test_unknown_schema_never_resets_data`. Use real temp SQLite and two connections/processes, not a mocked transaction.
+- [x] **Step 1 — Write failing tests:** `test_two_connections_same_key_enqueue_one_job`, `test_same_key_changed_payload_conflicts`, `test_queue_rejects_21st_pending`, `test_claim_is_fifo_and_exclusive`, `test_restart_preserves_terminal_and_interrupts_pending`, `test_unknown_schema_never_resets_data`. Use real temp SQLite and two connections/processes, not a mocked transaction.
 
 ```python
 assert first.job_id == transport_retry.job_id
@@ -139,10 +139,10 @@ assert repo.count_pending() == 20
 assert reopened.get(job_id).state == "interrupted"
 ```
 
-- [ ] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/studio/test_storage.py tests/studio/test_jobs.py -q`; expected absent repositories/behavior.
-- [ ] **Step 3 — Implement:** WAL/foreign keys/FULL/5000ms; BEGIN IMMEDIATE for enqueue+capacity+generation barriers; unique key/hash and enqueue sequence; complete files before referenced rows; immutable import binding with initial_generation audit only. No transaction spans future SDK calls. File paths generated/canonical-root safe; unknown schema refuses startup.
-- [ ] **Step 4 — Verify:** same two test files; expect no duplicate claim, no overwritten rows/credentials, truthful interruption. Inspect persisted DB with reopened process; no network needed.
-- [ ] **Step 5 — Commit:** `feat: persist studio metadata and serial jobs`. Done: queue/storage behavior survives process restart independently of the GUI.
+- [x] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/studio/test_storage.py tests/studio/test_jobs.py -q`; expected absent repositories/behavior.
+- [x] **Step 3 — Implement:** WAL/foreign keys/FULL/5000ms; BEGIN IMMEDIATE for enqueue+capacity+generation barriers; unique key/hash and enqueue sequence; complete files before referenced rows; immutable import binding with initial_generation audit only. No transaction spans future SDK calls. File paths generated/canonical-root safe; unknown schema refuses startup.
+- [x] **Step 4 — Verify:** same two test files; expect no duplicate claim, no overwritten rows/credentials, truthful interruption. Inspect persisted DB with reopened process; no network needed.
+- [x] **Step 5 — Commit:** `feat: persist studio metadata and serial jobs`. Done: queue/storage behavior survives process restart independently of the GUI.
 
 ### Task 4: Deliver one-command startup, local API boundary and UI shell
 

@@ -1,0 +1,5 @@
+$ env PYTHONPATH=src /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/test_storage.py tests/studio/test_jobs.py -q --tb=short
+........                                                                 [100%]
+8 passed in 0.92s
+
+[exit 0]

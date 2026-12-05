@@ -1,0 +1,30 @@
+$ env PYTHONPATH=src /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/test_storage.py tests/studio/test_jobs.py -q --tb=short
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/studio/test_storage.py _________________
+ImportError while importing test module '/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/tests/studio/test_storage.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../miniconda3/envs/senior_project_py312/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/studio/test_storage.py:3: in <module>
+    from graphen_studio.storage import StudioStore
+E   ModuleNotFoundError: No module named 'graphen_studio'
+__________________ ERROR collecting tests/studio/test_jobs.py __________________
+ImportError while importing test module '/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/tests/studio/test_jobs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../miniconda3/envs/senior_project_py312/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/studio/test_jobs.py:4: in <module>
+    from graphen_studio.storage import StudioStore
+E   ModuleNotFoundError: No module named 'graphen_studio'
+=========================== short test summary info ============================
+ERROR tests/studio/test_storage.py
+ERROR tests/studio/test_jobs.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.20s
+
+[exit 2]

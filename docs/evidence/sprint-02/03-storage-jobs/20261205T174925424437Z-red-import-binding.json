@@ -1,0 +1,20 @@
+{
+  "task": "03-storage-jobs",
+  "name": "red-import-binding",
+  "started_at": "2026-12-05T17:49:25.424437+00:00",
+  "elapsed_seconds": 2.351,
+  "exit_code": 1,
+  "command": [
+    "env",
+    "PYTHONPATH=src",
+    "/home/kantinan/miniconda3/envs/senior_project_py312/bin/python",
+    "-m",
+    "pytest",
+    "tests/studio/test_storage.py",
+    "-q",
+    "--tb=short"
+  ],
+  "log": "20261205T174925424437Z-red-import-binding.log",
+  "terminal_recording": "20261205T174925424437Z-red-import-binding.cast",
+  "commit": "72e475514349d460a96d69f103616f9613d123e2"
+}

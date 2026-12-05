@@ -1,0 +1,5 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796492936, "title": "03-storage-jobs: green", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ env PYTHONPATH=src /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/test_storage.py tests/studio/test_jobs.py -q --tb=short\r\n"]
+[2.4498, "o", "........                                                                 [100%]\r\n"]
+[2.45, "o", "8 passed in 0.92s\r\n"]
+[2.7172, "o", "\r\n[exit 0]\r\n"]

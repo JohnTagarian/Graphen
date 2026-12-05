@@ -1,0 +1,13 @@
+$ env PYTHONPATH=src /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests/studio/test_storage.py -q --tb=short
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_import_binding_is_immutable_and_generation_is_audit_only _________
+tests/studio/test_storage.py:38: in test_import_binding_is_immutable_and_generation_is_audit_only
+    assert store.reserve_import(binding)==binding
+           ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'StudioStore' object has no attribute 'reserve_import'
+=========================== short test summary info ============================
+FAILED tests/studio/test_storage.py::test_import_binding_is_immutable_and_generation_is_audit_only
+1 failed, 2 passed in 0.41s
+
+[exit 1]

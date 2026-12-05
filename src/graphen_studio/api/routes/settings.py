@@ -16,9 +16,20 @@ def candidate(request:Request,body:CandidateInput):
 def settings(request:Request):
     store=request.app.state.store
     installation=store.installation()
-    if not installation.active_generation:return {'active':None}
-    value=store.record('config_generations',installation.active_generation,ConfigGeneration)
-    return {'active':{'candidate_id':value.id,**value.public_settings}}
+    def public(value):
+        return {'candidate_id':value.id,**value.public_settings,
+                'provider_tested':ConfigurationService(store).provider_passed(value.id)}
+    active=public(store.record('config_generations',installation.active_generation,ConfigGeneration)) if installation.active_generation else None
+    recovery=None
+    if active is None:
+        from graphen_sdk.config import EmbeddingConfig
+        with store.connect() as db:
+            for row in db.execute('SELECT record_json FROM config_generations ORDER BY rowid DESC'):
+                value=ConfigGeneration.model_validate_json(row[0])
+                pin=installation.pinned_embedding_fingerprint
+                if pin is None or EmbeddingConfig.model_validate(value.public_settings['embedding']).fingerprint==pin:
+                    recovery=public(value);break
+    return {'active':active,'recovery_candidate':recovery}
 
 
 def enqueue(request,body,key,kind):

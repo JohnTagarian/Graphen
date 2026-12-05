@@ -2,6 +2,7 @@
 from bisect import bisect_right,bisect_left
 import codecs
 import hashlib
+import json
 from io import BytesIO
 from pathlib import Path
 import re
@@ -77,6 +78,20 @@ class DocumentService:
     def get_upload(self,upload_id):return self.store.record('uploads',upload_id,Upload)
 
     def get_manifest(self,manifest_id):return self.store.record('prepared_manifests',manifest_id,PreparedManifest)
+
+    def public_manifest(self,manifest_id):
+        manifest=self.get_manifest(manifest_id);upload=self.get_upload(manifest.upload_id)
+        return {**manifest.model_dump(exclude={'normalized_pages_path','chunks_path'}),
+                'name':upload.original_name,'size':upload.size}
+
+    def list_preparations(self,*,limit=50,offset=0):
+        if type(limit)is not int or not 1<=limit<=100 or type(offset)is not int or offset<0:
+            raise StudioError('INVALID_PAGE','Invalid preparation pagination',422)
+        with self.store.connect() as db:
+            rows=db.execute('SELECT p.record_json,u.record_json FROM prepared_manifests p JOIN uploads u ON u.id=p.upload_id ORDER BY p.rowid DESC LIMIT ? OFFSET ?',(limit,offset)).fetchall()
+        return [dict(manifest_id=(m:=PreparedManifest.model_validate_json(row[0])).manifest_id,
+                     upload_id=m.upload_id,chunk_count=m.chunk_count,created_at=m.created_at,
+                     name=(u:=Upload.model_validate_json(row[1])).original_name,size=u.size) for row in rows]
 
     def list_chunks(self,manifest_id,*,limit=50,offset=0):
         if type(limit)is not int or not 1<=limit<=1000 or type(offset)is not int or offset<0:

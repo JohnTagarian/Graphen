@@ -7,7 +7,7 @@ router=APIRouter()
 def submit_set(request,body,key,operation):
     store=request.app.state.store
     payload={'operation':operation,**body.model_dump(exclude={'retry_of'})}
-    return JobService(store).enqueue('question_set_write',payload,store.installation().active_generation,key,body.retry_of)
+    return JobService(store).enqueue('question_set_write',payload,store.installation().active_generation,key,body.retry_of,generation_is_derived=True)
 
 
 @router.post('/question-sets',status_code=202)
@@ -33,7 +33,7 @@ def revision(request:Request,id:str=Query(...,min_length=1),revision:int|None=Qu
 @router.post('/reports',status_code=202)
 def report(request:Request,body:ReportInput,idempotency_key:str=Header(default='')):
     store=request.app.state.store
-    return JobService(store).enqueue('report',body.model_dump(exclude={'retry_of'}),store.installation().active_generation,idempotency_key,body.retry_of)
+    return JobService(store).enqueue('report',body.model_dump(exclude={'retry_of'}),store.installation().active_generation,idempotency_key,body.retry_of,generation_is_derived=True)
 
 
 @router.get('/reports')

@@ -9,7 +9,7 @@ it('uploads without SDK calls and requires explicit preparation before preview',
  fireEvent.change(screen.getByLabelText('Document file'),{target:{files:[new File(['Policy text'],'policy.txt',{type:'text/plain'})]}});
  fireEvent.click(screen.getByRole('button',{name:'Upload file'}));
  await waitFor(()=>expect(screen.getByText('policy.txt',{exact:true})).toBeInTheDocument());
- expect(api.request).toHaveBeenCalledTimes(1);
+ expect(vi.mocked(api.request).mock.calls.filter(([path])=>path==='/uploads')).toHaveLength(1);
  expect(screen.getByRole('button',{name:'Prepare preview'})).toBeEnabled();
  expect(screen.queryByRole('button',{name:'Import document'})).not.toBeInTheDocument();
  fireEvent.change(screen.getByLabelText('Document file'),{target:{files:[new File(['New'],'next.txt')]}});

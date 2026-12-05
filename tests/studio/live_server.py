@@ -46,7 +46,8 @@ class ModelDoubleAdapter(SDKAdapter):
 
 class LeaveExtractor:
     def extract(self, text):
-        days = '10 days' if '10 days' in text else '15 days'
+        import re
+        days = re.search(r'\d+ days',text).group(0)
         return ExtractionDocument.model_validate({
             'entities': [
                 {'id': 'policy', 'name': 'Annual leave', 'type': 'Policy', 'evidence_quote': 'Annual leave'},
@@ -59,6 +60,23 @@ class LeaveExtractor:
 
 class AcceptanceAdapter(ModelDoubleAdapter):
     extractor_type = LeaveExtractor
+    def setup(self):
+        marker=Path(os.environ['GRAPHEN_STUDIO_ROOT'])/'acceptance-setup-once'
+        if self.config.llm.model=='fixture-fail-setup' and not marker.exists():
+            marker.write_text('simulated first setup failure after pin')
+            raise RuntimeError('simulated first setup failure')
+        return super().setup()
+    def ingest(self,payload):
+        marker=Path(os.environ['GRAPHEN_STUDIO_ROOT'])/'acceptance-revoke-old-key'
+        if marker.exists() and self.config.llm_api_key()=='fixture-not-real-key':
+            class ExpiredExtractor:
+                def extract(self,text):raise RuntimeError('simulated revoked provider key')
+            original=self.extractor_type
+            try:
+                self.extractor_type=ExpiredExtractor
+                return super().ingest(payload)
+            finally:self.extractor_type=original
+        return super().ingest(payload)
 
 
 if __name__ == '__main__':

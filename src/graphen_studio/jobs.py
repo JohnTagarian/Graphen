@@ -9,15 +9,17 @@ from .storage import canonical
 class JobService:
     def __init__(self,store): self.store=store
 
-    def enqueue(self,kind,request,generation,idempotency_key,retry_of=None,*,reservation=None):
+    def enqueue(self,kind,request,generation,idempotency_key,retry_of=None,*,reservation=None,generation_is_derived=False,validate_new=None):
         try: key=str(UUID(idempotency_key))
         except (ValueError,TypeError,AttributeError) as exc:
             raise StudioError('IDEMPOTENCY_REQUIRED','A UUID Idempotency-Key is required') from exc
         payload=canonical(dict(kind=kind,request=request,generation=generation,retry_of=retry_of))
         digest=hashlib.sha256(payload.encode()).hexdigest()
         with self.store.transaction() as db:
-            previous=db.execute('SELECT id,canonical_request_hash,state FROM jobs WHERE idempotency_key=?',(key,)).fetchone()
+            previous=db.execute('SELECT id,canonical_request_hash,state,config_generation FROM jobs WHERE idempotency_key=?',(key,)).fetchone()
             if previous:
+                if generation_is_derived:
+                    digest=hashlib.sha256(canonical(dict(kind=kind,request=request,generation=previous['config_generation'],retry_of=retry_of)).encode()).hexdigest()
                 if previous['canonical_request_hash']!=digest: raise StudioError('IDEMPOTENCY_CONFLICT','Key already used for different input',409)
                 return self._ref(previous['id'],previous['state'])
             installation=self.store.installation(db)
@@ -36,6 +38,7 @@ class JobService:
                 raise StudioError('QUEUE_FULL','Twenty jobs are already queued',429,retryable=True)
             if retry_of and not db.execute("SELECT 1 FROM jobs WHERE id=? AND state IN ('failed','interrupted')",(retry_of,)).fetchone():
                 raise StudioError('INVALID_RETRY','Retry must reference a failed or interrupted job',409)
+            if validate_new is not None:validate_new()
             if reservation is not None: reservation(db)
             job_id=str(uuid4())
             db.execute('INSERT INTO jobs(id,kind,state,stage,config_generation,idempotency_key,canonical_request_hash,payload_json,retry_of,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)',

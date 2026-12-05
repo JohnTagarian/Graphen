@@ -34,10 +34,14 @@ def prepare(request:Request,upload_id:str,body:PrepareInput,idempotency_key:str=
     return JobService(service.store).enqueue('prepare',{'upload_id':upload_id,**body.model_dump(exclude={'retry_of'})},None,idempotency_key,body.retry_of)
 
 
+@router.get('/preparations')
+def preparations(request:Request,limit:Limit=50,offset:Offset=0):
+    return dict(items=DocumentService(request.app.state.store).list_preparations(limit=limit,offset=offset),limit=limit,offset=offset)
+
+
 @router.get('/preparations/{manifest_id}')
 def preparation(request:Request,manifest_id:str):
-    value=DocumentService(request.app.state.store).get_manifest(manifest_id)
-    return value.model_dump(exclude={'normalized_pages_path','chunks_path','created_at'})
+    return DocumentService(request.app.state.store).public_manifest(manifest_id)
 
 
 @router.get('/preparations/{manifest_id}/chunks')

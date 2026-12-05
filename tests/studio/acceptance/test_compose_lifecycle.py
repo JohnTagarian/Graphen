@@ -9,7 +9,9 @@ from urllib.request import Request, build_opener, HTTPCookieProcessor
 
 def browser(lab, phase):
     repo = lab['repo']
-    evidence = '/app/docs/evidence/sprint-02/11-acceptance/browser/' + phase
+    stage=os.environ.get('GRAPHEN_STUDIO_ACCEPTANCE_EVIDENCE','11-acceptance')
+    assert stage in ('11-acceptance','12-final-review')
+    evidence = '/app/docs/evidence/sprint-02/'+stage+'/browser/' + phase
     command = ['docker', 'run', '--rm', '--network', 'host',
                '-v', str(repo) + ':/app', '-w', '/app/studio/frontend',
                '-e', 'PLAYWRIGHT_BROWSERS_PATH=/app/.scratch/ms-playwright',
@@ -19,7 +21,7 @@ def browser(lab, phase):
                '-e', 'STUDIO_TEST_OUTPUT=' + evidence, '-e', 'STUDIO_TEST_PHASE=' + phase,
                'node:24-alpine', 'npm', 'run', 'test:e2e']
     result = subprocess.run(command, text=True, capture_output=True)
-    (repo/'docs/evidence/sprint-02/11-acceptance'/f'{phase}-runner.log').write_text(result.stdout+result.stderr)
+    (repo/'docs/evidence/sprint-02'/stage/f'{phase}-runner.log').write_text(result.stdout+result.stderr)
     assert result.returncode == 0, result.stdout + result.stderr
     print(result.stdout)
 
@@ -42,7 +44,10 @@ def test_installed_compose_browser_lifecycle_and_restart(compose_lab):
     lab['override'].write_text(json.dumps(override))
     run('up', '-d', '--no-build', '--force-recreate', 'studio')
     lab['ready']()
+    browser(lab, 'setup-recovery')
     browser(lab, 'lifecycle')
+    run('exec','-T','studio','python','-c',"from pathlib import Path;Path('/data/acceptance-revoke-old-key').write_text('test-only revoked key')")
+    browser(lab, 'recovery')
     state = json.loads((lab['root'] / 'browser-state.json').read_text())
     run('restart', 'studio', 'neo4j')
     lab['ready']()

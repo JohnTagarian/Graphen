@@ -26,7 +26,7 @@ def snapshots(request:Request,limit:Limit=50,offset:Offset=0):
 
 def submit(request,kind,body,key):
     store=request.app.state.store
-    return JobService(store).enqueue(kind,body.model_dump(exclude={'retry_of'}),store.installation().active_generation,key,body.retry_of)
+    return JobService(store).enqueue(kind,body.model_dump(exclude={'retry_of'}),store.installation().active_generation,key,body.retry_of,generation_is_derived=True)
 
 
 @router.post('/activations',status_code=202)

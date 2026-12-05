@@ -34,3 +34,16 @@ def result(request:Request,job_id:str):
     if not job.result_ref or job.result_ref.kind not in ('ingestion','activation','snapshot','question_set') or job.result_ref.id!=job.id:
         raise StudioError('NOT_FOUND','Saved operation result is unavailable',404)
     return store.files.read_json(f'results/{job.id}.json')
+
+
+@router.get('/submissions/{idempotency_key}')
+def submission(request:Request,idempotency_key:str):
+    from uuid import UUID
+    from ...models import StudioError
+    from ...jobs import JobService
+    try:key=str(UUID(idempotency_key))
+    except ValueError as exc:raise StudioError('NOT_FOUND','Submission not found',404) from exc
+    with request.app.state.store.connect() as db:
+        row=db.execute('SELECT id,state FROM jobs WHERE idempotency_key=?',(key,)).fetchone()
+    if row is None:raise StudioError('NOT_FOUND','Submission not found',404)
+    return JobService._ref(row['id'],row['state'])

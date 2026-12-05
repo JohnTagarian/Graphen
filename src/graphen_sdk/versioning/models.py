@@ -44,6 +44,11 @@ class DocumentVersionRecord(FrozenModel):
     outcomes: list[ItemOutcome] = Field(default_factory=list)
 
 
+class DocumentSummary(FrozenModel):
+    document_id: Identifier
+    current_version: Identifier | None = None
+
+
 class VersionIngestionReport(FrozenModel):
     version_record: DocumentVersionRecord
     input_count: int

@@ -1,0 +1,7 @@
+{"version": 2, "width": 140, "height": 40, "timestamp": 1796492489, "title": "01-sdk-catalog: green-suite", "env": {"TERM": "xterm-256color"}}
+[0, "o", "$ env TMPDIR=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/tmp GRAPHEN_TEST_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test PYTHONPATH=src:tests/integration /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests --run-neo4j -q -p no:cacheprovider --tb=short\r\n"]
+[101.4364, "o", "........................................................................ [ 45%]\r\n"]
+[108.0834, "o", "........................................................................ [ 90%]\r\n"]
+[108.3988, "o", "................                                                         [100%]\r\n"]
+[108.3988, "o", "160 passed in 106.69s (0:01:46)\r\n"]
+[109.6337, "o", "\r\n[exit 0]\r\n"]

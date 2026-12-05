@@ -1,0 +1,25 @@
+{
+  "task": "01-sdk-catalog",
+  "name": "green-suite",
+  "started_at": "2026-12-05T17:41:29.321710+00:00",
+  "elapsed_seconds": 109.6364,
+  "exit_code": 0,
+  "command": [
+    "env",
+    "TMPDIR=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/tmp",
+    "GRAPHEN_TEST_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test",
+    "PYTHONPATH=src:tests/integration",
+    "/home/kantinan/miniconda3/envs/senior_project_py312/bin/python",
+    "-m",
+    "pytest",
+    "tests",
+    "--run-neo4j",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--tb=short"
+  ],
+  "log": "20261205T174129321710Z-green-suite.log",
+  "terminal_recording": "20261205T174129321710Z-green-suite.cast",
+  "commit": "1d72ae9ebd55fcbab63c12f0abed549dcbaf87c5"
+}

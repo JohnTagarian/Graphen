@@ -96,7 +96,7 @@ Path abbreviations in task file lists: `api/` means `src/graphen_studio/api/`; `
 
 **Interfaces:** Produce frozen `DocumentSummary(document_id:str,current_version:str|None)`; Engine `list_documents(*,limit=50,offset=0)`, `list_document_versions(document_id,*,limit=50,offset=0)`, `get_document_version(document_id,version)`, `list_snapshots(*,limit=50,offset=0)` and pure `document_manifest_id(*,document_id,version,chunks,source=None)->str`, exactly K-09.
 
-- [ ] **Step 1 — Write failing tests:** `test_catalog_pagination_and_lexical_order` asserts limit bounds 1..1000, stable order and no changed current; `test_manifest_helper_is_pure_and_matches_default_ingest` asserts helper opens no driver/model and equals actual reserved manifest. Add NFC/JSON canonicalization and source/model/key-only-change cases.
+- [x] **Step 1 — Write failing tests:** `test_catalog_pagination_and_lexical_order` asserts limit bounds 1..1000, stable order and no changed current; `test_manifest_helper_is_pure_and_matches_default_ingest` asserts helper opens no driver/model and equals actual reserved manifest. Add NFC/JSON canonicalization and source/model/key-only-change cases.
 
 ```python
 assert helper_id == report.version_record.manifest_id
@@ -104,10 +104,10 @@ assert key_only_rotation_id == helper_id
 assert changed_model_id != helper_id
 ```
 
-- [ ] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/test_versioning_catalog.py -q`; expected failure for absent API/behavior, not unrelated fixture/dependency failure.
-- [ ] **Step 3 — Implement:** share input normalization/default extraction identity calculation with current ingestion; preserve custom-extractor ingest path unchanged. Parameterized catalog Cypher inside SDK; unknown document raises VersionNotFound. Do not add schema migration or Studio imports. For equality integration, monkeypatch default extractor/embedder constructors with existing PumpExtractor/TinyEmbedder, rather than passing a custom extraction_identity (which intentionally has different identity).
-- [ ] **Step 4 — Verify:** unit file plus `PYTHONPATH=src:tests/integration python -m pytest tests/integration/test_versioning_catalog.py --run-neo4j -q`; expect matching identities and catalogs over real test-owned Neo4j. Existing ingestion/version activation tests remain passing.
-- [ ] **Step 5 — Commit:** stage only Task 1 files; `feat: expose versioned corpus catalogs and manifest identity`. Done: Studio can inspect corpus and compare an import identity without paid calls.
+- [x] **Step 2 — Run Red:** `PYTHONPATH=src python -m pytest tests/test_versioning_catalog.py -q`; expected failure for absent API/behavior, not unrelated fixture/dependency failure.
+- [x] **Step 3 — Implement:** share input normalization/default extraction identity calculation with current ingestion; preserve custom-extractor ingest path unchanged. Parameterized catalog Cypher inside SDK; unknown document raises VersionNotFound. Do not add schema migration or Studio imports. For equality integration, monkeypatch default extractor/embedder constructors with existing PumpExtractor/TinyEmbedder, rather than passing a custom extraction_identity (which intentionally has different identity).
+- [x] **Step 4 — Verify:** unit file plus `PYTHONPATH=src:tests/integration python -m pytest tests/integration/test_versioning_catalog.py --run-neo4j -q`; expect matching identities and catalogs over real test-owned Neo4j. Existing ingestion/version activation tests remain passing.
+- [x] **Step 5 — Commit:** stage only Task 1 files; `feat: expose versioned corpus catalogs and manifest identity`. Done: Studio can inspect corpus and compare an import identity without paid calls.
 
 ### Task 2: Expose report ID immediately after durable creation
 

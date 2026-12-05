@@ -15,8 +15,8 @@ from .models import Identifier, DocumentVersionRecord, VersionIngestionReport
 from .store import require_versioning, reserve_version, save_version, attach_occurrence
 
 
-def ingest_document(engine, *, document_id, version, chunks, source=None, extractor=None, embedder=None, extraction_identity=None):
-    config = engine.config
+def prepare_document_input(config, *, document_id, version, chunks, source=None, custom_extractor=False, extraction_identity=None):
+    """Validate immutable inputs and compute identity without any external effects."""
     require_versioning(config)
     document_id = TypeAdapter(Identifier).validate_python(document_id)
     version = TypeAdapter(Identifier).validate_python(version)
@@ -26,12 +26,21 @@ def ingest_document(engine, *, document_id, version, chunks, source=None, extrac
     if source is not None and not isinstance(source, dict):
         raise ValueError("source must be a JSON mapping")
     source = normalize_json({} if source is None else source)
-    if extractor is not None:
+    if custom_extractor:
         extraction_identity = TypeAdapter(Identifier).validate_python(extraction_identity)
     else:
         extraction_identity = {"pipeline": 1, "llm": config.llm.model_dump(mode="json") if config.llm else None}
     fingerprint = identity("pipeline", extraction_identity)
     manifest = identity("manifest", [manifest_identity(document_id, version, texts, source), fingerprint, config.embedding.fingerprint])
+    return document_id, version, texts, source, fingerprint, manifest
+
+
+def ingest_document(engine, *, document_id, version, chunks, source=None, extractor=None, embedder=None, extraction_identity=None):
+    config = engine.config
+    document_id, version, texts, source, fingerprint, manifest = prepare_document_input(
+        config, document_id=document_id, version=version, chunks=chunks, source=source,
+        custom_extractor=extractor is not None, extraction_identity=extraction_identity,
+    )
     engine.setup()
     driver = engine._driver
     record = DocumentVersionRecord(document_id=document_id, version=version, manifest_id=manifest, status="ingesting", source=source)

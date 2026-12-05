@@ -1,0 +1,16 @@
+{
+  "task": "00-baseline",
+  "name": "neo4j-start",
+  "started_at": "2026-12-05T17:40:09.140799+00:00",
+  "elapsed_seconds": 40.4143,
+  "exit_code": 0,
+  "command": [
+    "env",
+    "PYTHONPATH=src",
+    "/home/kantinan/miniconda3/envs/senior_project_py312/bin/python",
+    ".scratch/start_test_db.py"
+  ],
+  "log": "20261205T174009140799Z-neo4j-start.log",
+  "terminal_recording": "20261205T174009140799Z-neo4j-start.cast",
+  "commit": "1d72ae9ebd55fcbab63c12f0abed549dcbaf87c5"
+}

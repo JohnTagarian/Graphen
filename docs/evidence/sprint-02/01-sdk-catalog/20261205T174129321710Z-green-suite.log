@@ -1,0 +1,7 @@
+$ env TMPDIR=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/tmp GRAPHEN_TEST_WORKSPACE=/home/kantinan/.codex/worktrees/graphen-sprint-02/Graphen/.scratch/neo4j-test PYTHONPATH=src:tests/integration /home/kantinan/miniconda3/envs/senior_project_py312/bin/python -m pytest tests --run-neo4j -q -p no:cacheprovider --tb=short
+........................................................................ [ 45%]
+........................................................................ [ 90%]
+................                                                         [100%]
+160 passed in 106.69s (0:01:46)
+
+[exit 0]

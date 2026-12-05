@@ -160,6 +160,27 @@ class Engine:
         self.setup()
         return resolve_view(self._driver, self.config).snapshot
 
+    def document_manifest_id(self, *, document_id: str, version: str, chunks: list[str], source: dict | None = None) -> str:
+        """Compute the default ingestion manifest without database/model/network access."""
+        from .versioning.ingestion import prepare_document_input
+        return prepare_document_input(self.config, document_id=document_id, version=version, chunks=chunks, source=source)[-1]
+
+    def list_documents(self, *, limit: int = 50, offset: int = 0):
+        from .versioning.catalog import list_documents
+        return list_documents(self, limit=limit, offset=offset)
+
+    def list_document_versions(self, document_id: str, *, limit: int = 50, offset: int = 0):
+        from .versioning.catalog import list_document_versions
+        return list_document_versions(self, document_id, limit=limit, offset=offset)
+
+    def get_document_version(self, document_id: str, version: str):
+        from .versioning.catalog import get_document_version
+        return get_document_version(self, document_id, version)
+
+    def list_snapshots(self, *, limit: int = 50, offset: int = 0):
+        from .versioning.catalog import list_snapshots
+        return list_snapshots(self, limit=limit, offset=offset)
+
     def create_question_set(self, id: str, *, questions, options=None, name: str | None = None):
         from .questions.store import create_question_set
         return create_question_set(self, id, questions=questions, options=options, name=name)

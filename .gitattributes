@@ -1,1 +1,2 @@
 docs/evidence/**/*.log -whitespace
+docs/evidence/**/error-context.md -whitespace

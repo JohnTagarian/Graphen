@@ -89,11 +89,14 @@ print('PASS installed host-style SDK reads exported historical 10-day snapshot w
     # Port collision must fail without rotating credentials or deleting data.
     run('stop', 'studio')
     collision = socket.socket()
-    collision.bind(('127.0.0.1', lab['port']))
+    collision.bind(('127.0.0.1', 0))
     collision.listen()
+    original_port=lab['env']['GRAPHEN_STUDIO_PORT']
+    lab['env']['GRAPHEN_STUDIO_PORT']=str(collision.getsockname()[1])
     try:
         assert run('up', '-d', '--no-build', 'studio', check=False).returncode != 0
     finally:
+        lab['env']['GRAPHEN_STUDIO_PORT']=original_port
         collision.close()
     run('up', '-d', '--no-build', 'studio')
     lab['ready']()

@@ -57,4 +57,4 @@ Test storage note: this host has little free root/Docker storage. Acceptance use
 
 ## Glaucus follow-up 2026-12-06
 
-GUI restyled to the React-Portfolio design system and activation-recovery paging fixed on branch `JohnTagarian/continue-handoff-kb`. Rebuilt image passed the installed Compose acceptance with all five browser phases (274.67s, model doubles, no paid calls); frontend 21 tests + build passed. Whole-suite real-Neo4j gate not re-run. Evidence: [13-glaucus-followup](evidence/sprint-02/13-glaucus-followup/README.md).
+GUI restyled to the React-Portfolio design system and activation-recovery paging fixed on branch `JohnTagarian/continue-handoff-kb`. Rebuilt image passed the installed Compose acceptance with all five browser phases (274.67s, model doubles, no paid calls); frontend 21 tests + build passed. Whole-suite real-Neo4j gate not re-run. Evidence: [13-glaucus-followup](evidence/sprint-02/13-glaucus-followup/README.md). Whole suite on the merged source (`2464507`) with real Neo4j/APOC/GDS opt-in: **270 passed, 1 skipped in 151.40s**; the skip is the Compose acceptance, which passed separately on the same source above.

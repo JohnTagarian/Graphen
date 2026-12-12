@@ -36,14 +36,17 @@ class Engine:
     def from_config(cls, path: str | Path) -> Engine:
         return cls(SDKConfig.from_file(path))
 
-    def setup(self) -> SetupReport:
+    def _get_driver(self):
         with self._driver_lock:
             if self._driver is None:
                 self._driver = GraphDatabase.driver(
                     self.config.database.uri,
                     auth=(self.config.database.user, self.config.database_password()),
                 )
-            driver = self._driver
+            return self._driver
+
+    def setup(self) -> SetupReport:
+        driver = self._get_driver()
         try:
             return setup_database(self.config, driver)
         except Exception:
@@ -180,6 +183,24 @@ class Engine:
     def list_snapshots(self, *, limit: int = 50, offset: int = 0):
         from .versioning.catalog import list_snapshots
         return list_snapshots(self, limit=limit, offset=offset)
+
+    def graph_statistics(self, *, snapshot_id: str | None = None) -> dict:
+        """Count distinct artifacts and their occurrences in the selected corpus."""
+        from .versioning.exploration import graph_statistics
+        return graph_statistics(self, snapshot_id)
+
+    def explore_graph(
+        self, *, snapshot_id: str | None = None, q: str = "", entity_type: str = "",
+        name: str = "", kind: str = "", relation: str = "", limit: int = 20, offset: int = 0,
+    ) -> dict:
+        """Search mentioned entities and show up to 40 incident assertion sources."""
+        from .versioning.exploration import explore_graph
+        return explore_graph(self, snapshot_id, q, entity_type, name, kind, relation, limit, offset)
+
+    def inspect_document(self, document_id: str, version: str, *, limit: int = 20, offset: int = 0) -> dict:
+        """Page through original input occurrences and stored facts of a ready version."""
+        from .versioning.exploration import inspect_document
+        return inspect_document(self, document_id, version, limit, offset)
 
     def create_question_set(self, id: str, *, questions, options=None, name: str | None = None):
         from .questions.store import create_question_set

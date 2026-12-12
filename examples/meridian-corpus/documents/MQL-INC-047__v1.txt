@@ -1,0 +1,40 @@
+INCIDENT REPORT: SHIPMENT TEMPERATURE EXCURSION
+Report No. MQL-INC-047 | Version 1
+Opened: 2026-09-18 21:40 by Thanakorn Inthasorn, Site Lead, LKB-CH
+Customer: Siam Fresh Dairy Co., Ltd. (MQL-AGR-014)
+
+1. Shipment
+Trip MQ-TRP-26-09-0412, Lat Krabang Cold Hub (LKB-CH) to Chiang Mai Satellite Depot (CNX-SD)
+Vehicle: reefer RF-17, driver Anan Khamwong
+Load: 12 pallets SFD drinking yoghurt, 2 pallets SFD fresh cream
+Departure: 2026-09-18 14:05
+
+2. Timeline
+Times are from the RF-17 controller event log (live cab display). TempLink 10-minute samples are listed separately.
+- 17:20 near Nakhon Sawan, controller reading passes 8.0 C (deviation start). Driver stops and checks doors and setpoint; doors sealed.
+- 17:35 driver calls Thanakorn Inthasorn. Compressor cycling on and off.
+- 17:50 deviation reaches 30 minutes and becomes an excursion under MQL-SOP-005.
+- 17:52 Thanakorn places the 14 pallets on QUARANTINE hold.
+- 18:05 controller peak reading 11.4 C.
+- 18:07 driver restarts the unit after a roadside check; temperature begins to fall.
+- 18:12 controller reading back inside range at 7.9 C. Total time above 8 C: 52 minutes (17:20 to 18:12).
+- 18:30 Pichit Wongsawat (Head of Cold Chain Quality) notified, 40 minutes after excursion start.
+- 18:45 Arunee Kaewmanee informs Dr. Rattana Phromma at SFD, 55 minutes after excursion start.
+
+TempLink samples: 17:10 6.2 C | 17:20 8.1 C | 17:30 9.0 C | 17:40 9.8 C | 17:50 10.5 C | 18:00 11.1 C | 18:10 8.6 C | 18:20 6.8 C. The samples missed the 11.4 C controller peak.
+
+3. Product decision
+On 2026-09-19 Quality and SFD agreed that the 2 cream pallets were rejected and destroyed (product value THB 214,600). The 12 yoghurt pallets were released after SFD stability data review.
+
+4. Root cause
+Intermittent compressor clutch fault on RF-17. Last preventive service by Bangna Thermal Services was 2026-08-30. The vendor callout outside Bangkok took 7 hours.
+
+5. Corrective actions
+- RF-17 removed from service from 2026-09-19 until vendor sign-off. Northern route covered by a hired reefer at THB 41,000 per trip, approved by Somchai Rattanakorn, Fleet Manager.
+- Procurement to raise the fault with Bangna Thermal Services (MQL-VND-018).
+- Quality to review the 30-minute tolerance and 10-minute logging interval in MQL-SOP-005.
+- SLA service credit to SFD to be agreed at the next operations review.
+
+Status: Closed 2026-09-30.
+
+[Synthetic incident record for testing. No real shipment or company.]

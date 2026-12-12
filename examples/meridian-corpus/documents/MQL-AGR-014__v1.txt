@@ -1,0 +1,40 @@
+COLD CHAIN WAREHOUSING AND DISTRIBUTION AGREEMENT
+Agreement No. MQL-AGR-014 | Version 1
+
+Between: Meridian Quay Logistics Co., Ltd. ("Meridian"), 88/4 Moo 7, Lat Krabang, Bangkok
+And: Siam Fresh Dairy Co., Ltd. ("SFD"), Nakhon Pathom
+
+Signed: 2026-06-28
+Commencement: 2026-07-01
+Term: 24 months, ending 2028-06-30, with one 12-month renewal option
+
+1. Services
+1.1 Meridian will store SFD chilled products (yoghurt, fresh milk, cream) in cold room CR-A1 at the Lat Krabang Cold Hub (LKB-CH).
+1.2 Meridian will deliver to SFD distributors in Bangkok and to the Chiang Mai Satellite Depot (CNX-SD) for northern distribution. The northern route is normally run by reefer unit RF-17.
+1.3 Product must stay between 2 and 8 C from receipt to proof of delivery.
+
+2. Fees
+2.1 Monthly warehousing fee: THB 2,400,000, covering up to 1,200 pallet positions.
+2.2 Additional pallet positions: THB 1,850 per pallet per month.
+2.3 Transport is billed per trip under the rate card in Schedule A. Northern trip rate: THB 38,500.
+2.4 Payment terms: 30 days from invoice date.
+
+3. Service levels
+3.1 Service levels, service credits and reporting are set out in Schedule B, which is the SLA document MQL-SLA-009 as amended from time to time.
+3.2 Temperature excursions are handled under Meridian's Temperature Excursion Handling SOP, MQL-SOP-005. Meridian will share the excursion report with SFD within 2 business days.
+
+4. Liability
+4.1 Meridian's liability for spoiled product is limited to the replacement cost of the affected product, capped at THB 3,000,000 per event.
+4.2 Service credits under Schedule B are SFD's sole financial remedy for missed service levels other than product loss.
+
+5. Contacts
+Meridian Key Account Manager: Arunee Kaewmanee
+Meridian quality contact: Pichit Wongsawat, Head of Cold Chain Quality
+SFD contact: Dr. Rattana Phromma, Supply Chain Director
+
+6. Signatures
+For Meridian: Natthaya Boonsri, Chief Operating Officer
+For SFD: Dr. Rattana Phromma, Supply Chain Director
+Witness: Kanokwan Thepsiri, Finance Controller, Meridian
+
+[Synthetic agreement prepared for testing. All parties are fictional.]

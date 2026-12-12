@@ -1,0 +1,43 @@
+MERIDIAN QUAY LOGISTICS CO., LTD.
+Financial Approval Matrix
+Document ID: MQL-APM-002 | Version 1 | Approved 2026-06-15
+Owner: Kanokwan Thepsiri, Finance Controller
+Approved by: Prasert Limthong, Managing Director
+
+1. Scope
+This matrix sets who may approve customer credit notes, hired transport, repair spend and write-offs. Amounts are in Thai baht, excluding VAT. Approval must be recorded in the finance system before the document is issued.
+
+2. Customer credit notes (including SLA service credits)
+| Amount (THB)          | Approver                                      |
+|-----------------------|-----------------------------------------------|
+| up to 100,000         | Key Account Manager and Finance Controller    |
+| 100,001 to 250,000    | Chief Operating Officer (Natthaya Boonsri)    |
+| above 250,000         | Managing Director (Prasert Limthong)          |
+
+3. Hired reefer transport
+| Amount per trip (THB) | Approver                     |
+|-----------------------|------------------------------|
+| up to 45,000          | Fleet Manager                |
+| 45,001 to 120,000     | Chief Operating Officer      |
+| above 120,000         | Managing Director            |
+
+4. Repair and maintenance spend outside a vendor contract
+| Amount (THB)          | Approver                                    |
+|-----------------------|---------------------------------------------|
+| up to 60,000          | Fleet Manager                               |
+| 60,001 to 300,000     | Procurement Lead (Malee Chantharat) and COO |
+| above 300,000         | Managing Director                           |
+
+5. Product write-offs
+Write-offs of customer product held by Meridian follow the same bands as credit notes. Quality must confirm the quantity first.
+
+6. Rules
+6.1 One approver cannot approve a document they prepared.
+6.2 Splitting one claim into smaller credit notes to stay under a band is not allowed.
+6.3 When an approver is on leave, the next higher approver signs. There is no lower-level delegation.
+6.4 Emergency spend during an active excursion may be committed by the COO by phone, with written approval within 2 business days.
+
+7. Review
+The matrix is reviewed every six months by the Finance Controller.
+
+[Synthetic policy document. Names and company are fictional.]

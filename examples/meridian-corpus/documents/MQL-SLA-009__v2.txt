@@ -1,0 +1,45 @@
+SCHEDULE B: SERVICE LEVEL AGREEMENT
+Document ID: MQL-SLA-009 | Version 2
+Customer: Siam Fresh Dairy Co., Ltd. (SFD)
+Parent agreement: MQL-AGR-014
+Effective: 2026-11-01 (replaces Version 1 effective 2026-07-01)
+Signed: 2026-10-28 by Natthaya Boonsri (Meridian) and Dr. Rattana Phromma (SFD)
+Owner: Arunee Kaewmanee, Key Account Manager
+
+1. Service levels
+| Measure                         | Target            | Measured   |
+|---------------------------------|-------------------|------------|
+| On-time delivery, Bangkok       | 97.0%             | Monthly    |
+| On-time delivery, northern      | 95.0%             | Monthly    |
+| Inventory accuracy, CR-A1       | 99.5%             | Quarterly  |
+| Excursion notice to SFD         | within 30 minutes | Per event  |
+| Excursion report to SFD         | 1 business day    | Per event  |
+
+"On time" means delivered within the 2-hour slot booked by SFD.
+
+2. Temperature excursions
+2.1 An excursion is a deviation outside 2 to 8 C that reaches the excursion tolerance set in MQL-SOP-005 (the revision in force on the date of the event), timed and recorded as that SOP requires.
+2.2 For each confirmed excursion Meridian will issue a service credit of 7.5% of the monthly warehousing fee.
+2.3 Product loss is handled separately under clause 4 of MQL-AGR-014.
+2.4 For the northern route, Meridian will share a monthly probe comparison report from the second probe fitted to the route reefer.
+
+3. Other service credits
+3.1 On-time delivery below target: 2% of the monthly warehousing fee for each full percentage point below target.
+3.2 Inventory accuracy below target: 1% of the monthly warehousing fee.
+
+4. Cap
+Total service credits in any month are capped at 20% of that month's warehousing fee.
+
+5. Process
+The Key Account Manager calculates credits; Finance checks them and issues a credit note on the next invoice. Every credit note must be approved under the Approval Matrix, MQL-APM-002, in the version current on the date of the credit note.
+
+6. Exceptions
+No credit applies where the excursion or delay is caused by SFD (for example, product received above 8 C, late release of stock, or a changed delivery address on the day), by a government road closure, or by flooding declared by the provincial authority.
+
+7. Transition
+Events before 2026-11-01, including incident MQL-INC-047, remain under Version 1 terms.
+
+8. Review
+Amendments require written agreement signed by both parties.
+
+[Synthetic schedule. Fictional parties, prepared as test data.]

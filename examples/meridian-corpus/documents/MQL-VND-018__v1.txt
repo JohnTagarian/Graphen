@@ -1,0 +1,38 @@
+INTERNAL MEMO
+Ref: MQL-VND-018
+Date: 2026-09-22
+From: Malee Chantharat, Procurement Lead
+To: Natthaya Boonsri, Chief Operating Officer
+Cc: Somchai Rattanakorn, Fleet Manager; Pichit Wongsawat, Head of Cold Chain Quality
+Subject: Bangna Thermal Services performance after incident MQL-INC-047
+
+Khun Natthaya,
+
+Following the RF-17 excursion on 2026-09-18, I met Khun Surasak Dechapong, Service Manager at Bangna Thermal Services Co., Ltd., on 2026-09-21. This memo summarises the vendor position and my recommendation.
+
+1. Contract position
+Bangna Thermal Services maintains RF-12 and RF-17 under contract VC-2026-031 (MQL-REG-001). The contract promises preventive service every 60 days and an 8-hour callout outside Bangkok. RF-17 was serviced on 2026-08-30, so it was within the service cycle. The callout on 2026-09-18 took 7 hours, inside the contract limit, but far too slow for a load already out of range.
+
+2. Vendor findings
+The vendor confirmed a worn compressor clutch on RF-17. The same clutch model failed on two of their other customers' trucks this year. They did not tell us about this pattern.
+
+3. What the vendor has agreed
+- Replace the clutch and the compressor control board on RF-17 at no charge (warranty value THB 68,400).
+- Return RF-17 to service by 2026-10-03.
+- Inspect RF-12 for the same clutch model by 2026-09-30.
+
+4. What the vendor has refused
+They will not pay any part of the THB 214,600 cream loss or the hired reefer cost. Their contract excludes consequential loss.
+
+5. Recommendation
+a) Accept the warranty repair.
+b) Do not renew VC-2026-031 on its current terms when it ends on 2027-01-31. Ask for a 4-hour callout on the northern route through a partner workshop in Nakhon Sawan.
+c) Request a quotation from Doi Saket Refrigeration Partnership, who maintain RF-21 at CNX-SD, as an alternative for the northern route.
+d) Fit a second, independent temperature probe on RF-17 (quoted THB 27,500, within the Fleet Manager's limit in MQL-APM-002).
+
+I would like your decision on point (b) before the operations review on 2026-09-25.
+
+Malee Chantharat
+Procurement Lead
+
+[Synthetic memo prepared as test data. All names are fictional.]

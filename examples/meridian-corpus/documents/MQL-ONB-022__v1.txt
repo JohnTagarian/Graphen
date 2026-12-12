@@ -1,0 +1,38 @@
+CUSTOMER ONBOARDING FILE
+Ref: MQL-ONB-022
+Customer: Lanna Berry Cooperative (LBC), Mae Rim, Chiang Mai
+Opened: 2026-09-10 | Last updated: 2026-10-12
+Account owner: Chayanin Pholsiri, Key Account Manager (North)
+Operations lead: Wiroj Saengchai, Depot Supervisor, Chiang Mai Satellite Depot (CNX-SD)
+
+1. Customer profile
+Lanna Berry Cooperative is a grower cooperative of 140 member farms. It freezes strawberries and mulberries for bakery and export buyers. Main contact: Khun Duangjai Srisuk, Logistics Coordinator.
+
+2. Scope agreed
+- Frozen storage in cold room CR-B4 at CNX-SD, -18 C or colder, 160 reserved pallet positions.
+- Collection from the cooperative packhouse in Mae Rim using reefer RF-21, two runs per week (Tuesday and Friday).
+- Monthly onward transfer to the Laem Chabang Cross-Dock (LCB-XD) for export, by a hired reefer when volume exceeds 8 pallets.
+- Go-live: 2026-10-15.
+
+3. Commercial summary
+- Storage: THB 1,150 per pallet per month, minimum 120 pallets billed (THB 138,000 per month).
+- Collection run: THB 4,200 per run.
+- Contract reference to be issued after the 3-month trial.
+
+4. Checklist
+| Item                                                    | Status   | Date       |
+|---------------------------------------------------------|----------|------------|
+| Credit check by Finance (Kanokwan Thepsiri)             | Done     | 2026-09-16 |
+| Site visit to Mae Rim packhouse                         | Done     | 2026-09-19 |
+| CR-B4 temperature mapping                               | Done     | 2026-10-02 |
+| RF-21 service by Doi Saket Refrigeration (VC-2026-044)  | Done     | 2026-10-08 |
+| Driver training on MQL-SOP-005 (current revision)       | Done     | 2026-10-09 |
+| TempLink access for LBC                                 | Done     | 2026-10-12 |
+| Customer sign-off of trial terms                        | Pending  | -          |
+
+5. Open exceptions
+- The packhouse blast freezer only reaches -15 C. LBC product is received at -15 C and brought down to -18 C in CR-B4 within 12 hours. Because the product arrives warm by design, such receipt readings are recorded but are not counted as excursions under MQL-SOP-005.
+- No service credits apply during the trial. Any goodwill credit follows MQL-APM-002.
+- RF-21 is the only collection unit. If it fails, Wiroj may hire a local reefer within the Fleet Manager's approval limit.
+
+[Synthetic onboarding record. The cooperative and all people named are fictional.]

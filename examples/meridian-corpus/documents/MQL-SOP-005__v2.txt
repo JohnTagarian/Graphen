@@ -1,0 +1,40 @@
+STANDARD OPERATING PROCEDURE
+Temperature Excursion Handling
+Document ID: MQL-SOP-005 | Revision 2 | Effective 2026-10-05
+Supersedes: Revision 1 (effective 2026-05-20)
+Owner: Pichit Wongsawat, Head of Cold Chain Quality
+Applies to: LKB-CH, LCB-XD, CNX-SD and all reefer units in MQL-REG-001
+
+Reason for revision: lessons from incident MQL-INC-047 (RF-17, 2026-09-18), as decided at the operations review MQL-MIN-031.
+
+1. Ranges
+- Chilled: 2 to 8 C
+- Frozen: -18 C or colder
+
+2. Monitoring
+2.1 From 2026-10-05 TempLink records a sample from every cold room and reefer at 5-minute intervals (previously 10 minutes). This replaces the interval in MQL-REG-001 version 1 until its next review.
+2.2 Deviation timing is taken from the reefer controller's continuous event log, shown live on the cab display; TempLink samples are the supporting record.
+2.3 Reefers on routes longer than 300 km (currently RF-17) carry a second, independent probe. Where the probes differ by more than 1.5 C, the higher reading applies.
+
+3. Tolerance
+A reading outside range is a "deviation". A deviation becomes an "excursion" when it reaches 20 minutes without the reading returning to range (previously 30 minutes). That moment is the excursion start.
+
+4. Steps when a deviation starts
+4.1 Driver or room operator checks doors, power and setpoint.
+4.2 If the reading has not started to recover within 10 minutes, the driver calls the site lead of the originating site and the Fleet Manager, Somchai Rattanakorn, at the same time.
+4.3 When the deviation reaches 20 minutes, it becomes an excursion. The site lead must:
+   a) place the affected pallets on QUARANTINE hold in the warehouse system;
+   b) notify the Head of Cold Chain Quality within 30 minutes of the excursion start;
+   c) notify the Key Account Manager, who informs the customer within the time set in that customer's SLA.
+4.4 Quality decides release, rework or destruction within 24 hours.
+
+5. Records
+The site lead opens an incident report (prefix MQL-INC) within 24 hours, including both probe readings where fitted.
+
+6. Exceptions
+Not excursions, but recorded: frozen-room defrost cycles up to 20 minutes; door-open loading up to 15 minutes with recovery; customer-caused deviations (product received warm by design or by error).
+
+7. Training
+All drivers and room operators retrain on revision 2 by 2026-10-31.
+
+[Synthetic procedure for test use. Company is fictional.]

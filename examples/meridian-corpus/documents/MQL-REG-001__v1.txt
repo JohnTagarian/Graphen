@@ -1,0 +1,36 @@
+MERIDIAN QUAY LOGISTICS CO., LTD.
+Cold Chain Service and Asset Register
+Document ID: MQL-REG-001 | Version 1 | Issued 2026-06-02
+Register owner: Somchai Rattanakorn, Fleet Manager
+Reviewed by: Pichit Wongsawat, Head of Cold Chain Quality
+
+1. Purpose
+This register lists the temperature-controlled sites, cold rooms and reefer trucks that Meridian Quay Logistics uses to serve contracted customers in Thailand. Every asset has a named owner and a maintenance vendor. Customer agreements and the Temperature Excursion Handling SOP (MQL-SOP-005) refer to assets by the codes below.
+
+2. Sites
+- LKB-CH  Lat Krabang Cold Hub, Bangkok. Site lead: Thanakorn Inthasorn. Main hub for central and northern routes.
+- LCB-XD  Laem Chabang Cross-Dock, Chonburi. Site lead: Jiraporn Meesuk. Export consolidation only.
+- CNX-SD  Chiang Mai Satellite Depot. Depot supervisor: Wiroj Saengchai. Opened 2026-04-20.
+
+3. Cold rooms
+- CR-A1  LKB-CH, chilled, 2 to 8 C, 1,450 pallet positions. Main tenant: Siam Fresh Dairy Co., Ltd.
+- CR-B1  LKB-CH, frozen, -18 C or colder, 900 pallet positions.
+- CR-B4  CNX-SD, frozen, -18 C or colder, 220 pallet positions. Not yet allocated.
+
+4. Reefer fleet
+Unit   Base    Capacity   Usual assignment                  Maintenance vendor
+RF-12  LKB-CH  10 pallets Bangkok metro dairy drops        Bangna Thermal Services Co., Ltd.
+RF-17  LKB-CH  14 pallets SFD northern route, LKB-CH to CNX-SD  Bangna Thermal Services Co., Ltd.
+RF-21  CNX-SD  8 pallets  CNX-SD local collection          Doi Saket Refrigeration Partnership
+
+Bangna Thermal Services maintains RF-12 and RF-17 under maintenance contract VC-2026-031 (preventive service every 60 days, 4-hour callout in Bangkok, 8-hour callout outside Bangkok). Doi Saket Refrigeration maintains RF-21 under VC-2026-044.
+
+5. Telemetry
+All units and rooms report to the TempLink telemetry portal at 10-minute intervals. Data loggers are calibrated twice a year by the Quality team.
+
+6. Known exception
+RF-17 is the only unit on the 690 km northern route. If RF-17 is out of service, the northern route is covered by a hired reefer arranged by the Fleet Manager. A hired truck must be approved under the Approval Matrix (MQL-APM-002).
+
+Next review: 2026-12-01.
+
+[Synthetic record. Meridian Quay Logistics and all related parties are fictional.]

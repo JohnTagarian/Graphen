@@ -1,0 +1,40 @@
+SCHEDULE B: SERVICE LEVEL AGREEMENT
+Document ID: MQL-SLA-009 | Version 1
+Customer: Siam Fresh Dairy Co., Ltd. (SFD)
+Parent agreement: MQL-AGR-014
+Effective: 2026-07-01
+Owner: Arunee Kaewmanee, Key Account Manager
+
+1. Service levels
+| Measure                         | Target            | Measured   |
+|---------------------------------|-------------------|------------|
+| On-time delivery, Bangkok       | 96.0%             | Monthly    |
+| On-time delivery, northern      | 94.0%             | Monthly    |
+| Inventory accuracy, CR-A1       | 99.5%             | Quarterly  |
+| Excursion notice to SFD         | within 60 minutes | Per event  |
+| Excursion report to SFD         | 2 business days   | Per event  |
+
+"On time" means delivered within the 2-hour slot booked by SFD.
+
+2. Temperature excursions
+2.1 An excursion is a deviation outside 2 to 8 C that reaches the excursion tolerance set in MQL-SOP-005 (the revision in force on the date of the event), timed and recorded as that SOP requires.
+2.2 For each confirmed excursion Meridian will issue a service credit of 5% of the monthly warehousing fee.
+2.3 Product loss is handled separately under clause 4 of MQL-AGR-014.
+
+3. Other service credits
+3.1 On-time delivery below target: 2% of the monthly warehousing fee for each full percentage point below target.
+3.2 Inventory accuracy below target: 1% of the monthly warehousing fee.
+
+4. Cap
+Total service credits in any month are capped at 15% of that month's warehousing fee.
+
+5. Process
+Credits are calculated by the Key Account Manager, checked by Finance and issued as a credit note on the next invoice. Every credit note must be approved under the Approval Matrix, MQL-APM-002.
+
+6. Exceptions
+No credit applies where the excursion or delay is caused by SFD (for example, product received above 8 C, late release of stock, or a changed delivery address on the day), by a government road closure, or by flooding declared by the provincial authority.
+
+7. Review
+Meridian and SFD review performance at a monthly service meeting. This schedule may be amended by written agreement signed by both parties.
+
+[Synthetic schedule. Fictional parties, prepared as test data.]

@@ -1,0 +1,37 @@
+STANDARD OPERATING PROCEDURE
+Temperature Excursion Handling
+Document ID: MQL-SOP-005 | Revision 1 | Effective 2026-05-20
+Owner: Pichit Wongsawat, Head of Cold Chain Quality
+Applies to: LKB-CH, LCB-XD, CNX-SD and all reefer units in MQL-REG-001
+
+1. Ranges
+- Chilled: 2 to 8 C
+- Frozen: -18 C or colder
+
+2. Monitoring
+TempLink records a sample from every cold room and reefer at 10-minute intervals. The reefer controller keeps its own continuous event log, which the driver sees as the live reading on the cab display. Deviation timing is taken from the controller event log; TempLink samples are the supporting record.
+
+3. Tolerance
+A reading outside range is a "deviation". A deviation becomes an "excursion" when it reaches 30 minutes without the reading returning to range. That moment is the excursion start.
+
+4. Steps when a deviation starts
+4.1 Driver or room operator checks doors, power and the setpoint, and records the time.
+4.2 If the unit cannot recover, the driver calls the site lead of the originating site. For loads from Lat Krabang this is Thanakorn Inthasorn.
+4.3 When the deviation reaches 30 minutes, it becomes an excursion. The site lead must:
+   a) place the affected pallets on QUARANTINE hold in the warehouse system;
+   b) notify the Head of Cold Chain Quality within 60 minutes of the excursion start;
+   c) notify the Key Account Manager, who informs the customer.
+4.4 Quality decides release, rework or destruction within 24 hours.
+
+5. Records
+The site lead opens an incident report (prefix MQL-INC) within 24 hours. The report must include the TempLink export, the peak temperature, the total time out of range and the corrective action.
+
+6. Equipment fault
+If the cause is a refrigeration fault, the Fleet Manager calls the maintenance vendor listed in MQL-REG-001 and removes the unit from service until the vendor signs it off.
+
+7. Exceptions
+- Defrost cycles of up to 20 minutes on frozen rooms are not deviations.
+- Readings taken while doors are open for loading, up to 15 minutes, are not deviations if the room recovers.
+- Customer-caused deviations (warm product at receipt) are recorded but not counted for SLA purposes.
+
+[Synthetic procedure for test use. Company is fictional.]

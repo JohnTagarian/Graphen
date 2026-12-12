@@ -9,7 +9,7 @@ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors
 try{
  for(let i=0;i<50;i++){try{const r=await fetch('http://127.0.0.1:18301/',{signal:AbortSignal.timeout(1000)});if(r.ok)break}catch{}if(i===49)throw new Error('Fixture not ready');await new Promise(r=>setTimeout(r,200))}
  await page.goto('http://127.0.0.1:18301');
- await page.getByRole('button',{name:'Setup',exact:true}).click();
+ await page.getByRole('link',{name:'Setup',exact:true}).click();
  await page.getByLabel('Model ID',{exact:true}).fill('test/model');
  await page.getByLabel('API key',{exact:true}).fill('fixture-not-real-key');
  await page.getByLabel('Embedding model',{exact:true}).fill('test/model');

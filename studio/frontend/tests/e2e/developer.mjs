@@ -7,7 +7,7 @@ await context.tracing.start({screenshots:true,snapshots:true,sources:true});let 
 const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
  for(let i=0;i<300;i++){try{const r=await fetch(origin+'/',{signal:AbortSignal.timeout(1000)});if(r.ok)break}catch{}if(i===299)throw new Error('Fixture not ready');await new Promise(r=>setTimeout(r,200))}
- await page.goto(origin);await page.getByRole('button',{name:'Developer',exact:true}).click();
+ await page.goto(origin);await page.getByRole('link',{name:'Developer',exact:true}).click();
  const snapshots=(await (await context.request.get(origin+'/api/v1/snapshots',{maxRetries:1})).json()).items;const chosen=snapshots.find(s=>s.versions.pump==='v1');assert(chosen);
  await page.getByLabel('Export snapshot').selectOption(chosen.snapshot_id);
  const current=await (await context.request.get(origin+'/api/v1/documents',{maxRetries:1})).json();

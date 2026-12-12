@@ -9,7 +9,7 @@ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors
 async function ask(){const pending=page.waitForResponse(r=>r.url()===origin+'/api/v1/queries'&&r.request().method()==='POST');await page.getByRole('button',{name:'Run query',exact:true}).click();const response=await pending;assert.equal(response.status(),202);const id=(await response.json()).job_id;await page.locator('.job').filter({hasText:id}).locator('strong').filter({hasText:'completed'}).waitFor({timeout:30000});await page.getByRole('heading',{name:'Saved execution',exact:true}).waitFor();return id}
 try{
  for(let i=0;i<300;i++){try{const r=await fetch(origin+'/',{signal:AbortSignal.timeout(1000)});if(r.ok)break}catch{}if(i===299)throw new Error('Fixture not ready');await new Promise(r=>setTimeout(r,200))}
- await page.goto(origin);await page.getByRole('button',{name:'Playground',exact:true}).click();await page.getByLabel('Question',{exact:true}).fill('What material does P7 use?');
+ await page.goto(origin);await page.getByRole('link',{name:'Playground',exact:true}).click();await page.getByLabel('Question',{exact:true}).fill('What material does P7 use?');
  await page.getByLabel('Allow answer generation (may incur cost)').check();await ask();
  await page.getByRole('button',{name:'pump · v1 · input 0',exact:true}).click();await page.getByRole('heading',{name:'Verified source',exact:true}).waitFor();
  await page.getByText(/pump-v1.pdf · Page 1/).waitFor();await page.screenshot({path:output+'/01-current-answer-page1.png',fullPage:true});

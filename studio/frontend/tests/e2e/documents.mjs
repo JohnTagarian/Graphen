@@ -8,7 +8,7 @@ await context.tracing.start({screenshots:true,snapshots:true,sources:true});
 const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
  for(let i=0;i<50;i++){try{const r=await fetch('http://127.0.0.1:18301/',{signal:AbortSignal.timeout(1000)});if(r.ok)break}catch{}if(i===49)throw new Error('Fixture not ready');await new Promise(r=>setTimeout(r,200))}
- await page.goto('http://127.0.0.1:18301');await page.getByRole('button',{name:'Documents',exact:true}).click();
+ await page.goto('http://127.0.0.1:18301');await page.getByRole('link',{name:'Documents',exact:true}).click();
  const text='Policy revision 1\r\n\r\nApproval limit: THB 100,000.\r\nผู้อนุมัติ: Manager\r\nCafe\u0301\n<script>window.injected=true</script>';
  await page.getByLabel('Document file').setInputFiles({name:'นโยบาย-v1.md',mimeType:'text/markdown',buffer:Buffer.from(text)});
  await page.getByRole('button',{name:'Upload file',exact:true}).click();await page.getByText('นโยบาย-v1.md',{exact:true}).waitFor();

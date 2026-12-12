@@ -12,7 +12,7 @@ async function importVersion(version,text){await page.getByLabel('Document file'
 async function activate(version){await page.getByRole('button',{name:'Activate '+version,exact:true}).click();return await jobSubmit('/activations',page.getByRole('button',{name:'Confirm activation',exact:true}))}
 try{
  for(let i=0;i<50;i++){try{const r=await fetch(origin+'/',{signal:AbortSignal.timeout(1000)});if(r.ok)break}catch{}if(i===49)throw new Error('Fixture not ready');await new Promise(r=>setTimeout(r,200))}
- await page.goto(origin);await page.getByRole('button',{name:'Documents',exact:true}).click();
+ await page.goto(origin);await page.getByRole('link',{name:'Documents',exact:true}).click();
  await importVersion('v1','P7 uses ceramic.');await page.getByText('No current version',{exact:true}).waitFor();
  await page.screenshot({path:output+'/01-ready-is-not-current.png',fullPage:true});
  await activate('v1');await page.getByRole('cell',{name:'Current',exact:true}).waitFor();
@@ -26,7 +26,7 @@ try{
  const stale=(await response.json()).job_id;
  for(let i=0;i<100;i++){const job=await (await context.request.get(origin+'/api/v1/jobs/'+stale)).json();if(job.state==='failed'){assert.equal(job.error.code,'VERSION_CONFLICT');break}if(i===99)throw new Error('stale CAS did not fail');await new Promise(r=>setTimeout(r,100))}
  const last=await activate('v2');await page.getByRole('row').filter({has:page.getByRole('cell',{name:'v2',exact:true})}).getByRole('cell',{name:'Current',exact:true}).waitFor();
- await page.getByRole('button',{name:'Activity',exact:true}).click();await page.getByRole('button',{name:stale,exact:true}).click();await page.getByRole('alert').filter({hasText:'Version or expected current changed'}).waitFor();
+ await page.getByRole('link',{name:'Activity',exact:true}).click();await page.getByRole('button',{name:stale,exact:true}).click();await page.getByRole('alert').filter({hasText:'Version or expected current changed'}).waitFor();
  await page.screenshot({path:output+'/04-stale-activation-failed.png',fullPage:true});
  await page.getByRole('button',{name:last,exact:true}).click();await page.getByRole('heading',{name:'Saved result',exact:true}).waitFor();
  const before=(await (await context.request.get(origin+'/api/v1/jobs')).json()).items.length;

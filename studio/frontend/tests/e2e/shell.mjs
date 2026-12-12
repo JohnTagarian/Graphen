@@ -8,10 +8,10 @@ const context=await browser.newContext({viewport:{width:1440,height:1000},record
 await context.tracing.start({screenshots:true,snapshots:true,sources:true});
 const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:18300');
-await page.getByRole('heading',{name:'Your knowledge, connected.'}).waitFor();
+await page.getByRole('heading',{name:'Workspace overview'}).waitFor();
 await page.getByText('Start with setup',{exact:true}).waitFor();
 await page.screenshot({path:output+'/01-overview.png',fullPage:true});
-await page.getByRole('button',{name:'Setup',exact:true}).click();
+await page.getByRole('link',{name:'Setup',exact:true}).click();
 await page.getByRole('heading',{name:'Setup',exact:true}).waitFor();
 await page.screenshot({path:output+'/02-setup-placeholder.png',fullPage:true});
 assert.deepEqual(errors,[]);

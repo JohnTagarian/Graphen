@@ -1,0 +1,147 @@
+{
+  "graph/statistics": {
+    "chunks": 13,
+    "occurrences": 13,
+    "documents": 2,
+    "entity_types": [
+      {
+        "name": "Person",
+        "count": 2
+      },
+      {
+        "name": "Project",
+        "count": 2
+      },
+      {
+        "name": "Region",
+        "count": 2
+      },
+      {
+        "name": "Team",
+        "count": 2
+      },
+      {
+        "name": "Division",
+        "count": 1
+      },
+      {
+        "name": "Material",
+        "count": 1
+      },
+      {
+        "name": "Pump",
+        "count": 1
+      },
+      {
+        "name": "Service",
+        "count": 1
+      }
+    ],
+    "relations": [
+      {
+        "name": "HOSTED_IN",
+        "count": 3
+      },
+      {
+        "name": "DEPENDS_ON",
+        "count": 2
+      },
+      {
+        "name": "LED_BY",
+        "count": 2
+      },
+      {
+        "name": "MEMBER_OF",
+        "count": 2
+      },
+      {
+        "name": "MAINTAINED_BY",
+        "count": 1
+      },
+      {
+        "name": "OWNED_BY",
+        "count": 1
+      },
+      {
+        "name": "REPORTS_TO",
+        "count": 1
+      },
+      {
+        "name": "USES_MATERIAL",
+        "count": 1
+      }
+    ],
+    "entities": 12,
+    "assertions": 13
+  },
+  "graph/explore?q=Atlas&relation=HOSTED_IN": {
+    "items": [
+      {
+        "name": "Atlas",
+        "type": "Project"
+      }
+    ],
+    "total": 1,
+    "focus": {
+      "name": "Atlas",
+      "type": "Project"
+    },
+    "edges": [
+      {
+        "head": "Atlas",
+        "head_type": "Project",
+        "relation": "HOSTED_IN",
+        "tail": "Singapore",
+        "tail_type": "Region",
+        "evidence_quote": "Atlas is hosted in Singapore.",
+        "document_id": "Service directory",
+        "version": "2026",
+        "input_index": 2
+      }
+    ],
+    "edge_total": 1
+  },
+  "documents/inspect?document_id=Service+directory&version=2026&offset=2&limit=1": {
+    "document_id": "Service directory",
+    "version": "2026",
+    "items": [
+      {
+        "input_index": 2,
+        "chunk_id": "grc_af60e16e8096b0064dec43d45b25fccd8522e3429169737ccb9cf090ba3763be",
+        "text": "Atlas is hosted in Singapore.",
+        "entities": [
+          {
+            "name": "Atlas",
+            "evidence_quote": "Atlas",
+            "evidence_end": 5,
+            "type": "Project",
+            "evidence_start": 0
+          },
+          {
+            "name": "Singapore",
+            "evidence_quote": "Singapore",
+            "evidence_end": 28,
+            "type": "Region",
+            "evidence_start": 19
+          }
+        ],
+        "assertions": [
+          {
+            "evidence_quote": "Atlas is hosted in Singapore.",
+            "triple_text": "Atlas hosted in Singapore",
+            "relation": "HOSTED_IN",
+            "assertion_id": "gra_7e67dc0fab808fb69a781a7a12ce7d853d15e30c9a2e12bc0982fc256702487b",
+            "tail_type": "Region",
+            "evidence_end": 29,
+            "head": "Atlas",
+            "evidence_start": 0,
+            "tail": "Singapore",
+            "relation_description": null,
+            "head_type": "Project"
+          }
+        ]
+      }
+    ],
+    "total": 12
+  }
+}

@@ -152,3 +152,37 @@ Run SDK tests with `PYTHONPATH=src python -m pytest tests -q`. Disposable Neo4j 
 Stop a managed database with `graphen db down --workspace ./hr-workspace`; its volume is retained. Restart with `graphen db up --workspace ./hr-workspace`.
 
 See the [approved design](docs/superpowers/specs/2026-11-16-graphen-sprint-01-design.md) and [Sprint scope](docs/sprint-01-scope.md) for requirements and exclusions.
+
+## Explore stored knowledge (Sprint 3)
+
+After setup, import and activate a version. In Studio open **Graph Explorer** to
+search by name or entity type, choose a snapshot, filter relationships, and
+follow a neighbor. **Inspect source** opens the exact document version and
+chunk. Documents → Versions → Inspect also works before activation for ready
+versions. Select a fact to highlight its verified quote.
+
+```python
+from graphen_sdk import Engine
+
+with Engine.from_config("./hr-workspace/graphen.yaml") as engine:
+    # Pin all reads to the same saved snapshot when comparing results.
+    scope = {}  # or {"snapshot_id": saved_id}
+    print(engine.graph_statistics(**scope))
+    page = engine.explore_graph(q="leave", limit=20, **scope)
+    if page["focus"]:
+        entity = page["focus"]
+        links = engine.explore_graph(name=entity["name"], kind=entity["type"], **scope)
+        for edge in links["edges"][:1]:
+            source = engine.inspect_document(
+                edge["document_id"], edge["version"], offset=edge["input_index"], limit=1
+            )
+            print(source["items"][0]["text"])
+```
+
+These reads require an initialized, versioned workspace and do not call a model.
+Search matches a case-insensitive substring. Use `entity_type` for the result
+list and `relation` for the focused neighborhood. Page entities or chunks with
+`limit` (1–100) and `offset`. Each focus returns at most 40 assertion sources.
+One assertion may have several occurrences. UI chunk numbers start at 1 and
+SDK input indices start at 0. [Architecture](docs/architecture/graphen-studio/sprint-03/design.md)
+· [Sprint 3 evidence](docs/evidence/sprint-03/index.html)

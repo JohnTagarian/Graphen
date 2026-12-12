@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphen Studio · Sprint 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#182440;font:16px/1.7 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:4vw 5vw}a{color:#4338ca;text-underline-offset:4px}header,section,figure{padding:clamp(16px,3vw,32px);margin:0 0 20px;border:1px solid #dde3ed;border-radius:18px;background:white}header{background:#191d43;color:white}header a{color:#cdceff}small{font:600 12px monospace;letter-spacing:.11em;color:#a6ede0}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,52px);line-height:1.2;margin-top:12px}h2{font-size:22px}nav{display:flex;gap:20px;flex-wrap:wrap}.metrics,article{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}strong{display:block;font-size:27px;color:#4941cb}article{padding:14px 0;border-top:1px solid #e0e4ef;grid-template-columns:1fr 2fr}b{color:#087050}img{width:100%;height:auto;display:block;border:1px solid #dde3ed;border-radius:10px}figure a{display:block;max-height:560px;overflow:auto}figure:last-of-type img{max-width:390px;margin:auto}code{overflow-wrap:anywhere}li{margin-bottom:10px}@media(max-width:600px){article{display:block}.metrics{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<header><small>GRAPHEN / SPRINT 03 · 12 DEC 2026</small>
+<h1>Explore &amp; inspect</h1>
+<p>เลือกโหนดในกราฟ แล้วตามความสัมพันธ์กลับไปยังข้อความที่ใช้สร้างกราฟได้ถึงเวอร์ชันและตำแหน่งของ Chunk</p>
+<nav><a href="#work">Backlog</a><a href="#shots">ภาพการใช้งาน</a><a href="#checks">ผลตรวจ</a><a href="example.json">ตัวอย่าง API</a></nav></header>
+<section class="metrics"><div><strong>198</strong>Python ผ่าน</div><div><strong>5</strong>SDK / Studio integration ผ่าน</div><div><strong>32</strong>UI ผ่าน</div><div><strong>4</strong>ขนาดหน้าจอ Chrome</div></section>
+<section id="work"><h2>Backlog และการออกแบบ</h2>
+<p>ฐานโค้ด dfa9eef รวมงานปรับ UI เดิมในเครื่อง · <a href="../../architecture/graphen-studio/sprint-03/design.md">Architecture &amp; API</a> · <a href="../../superpowers/plans/2026-12-12-sprint-03.md">แผนงาน</a> · <a href="../../../README.md">SDK usage</a></p>
+<article><b>✓ S3-01 · SDK + API</b><div>React → FastAPI → CatalogReader → SDKAdapter → Engine → Neo4j<br>อ่านเฉพาะเวอร์ชันที่เลือก ตรวจแล้วว่าการเรียก API ใหม่ไม่สร้าง snapshot หรือเปลี่ยน selection guard · <a href="../../../tests/integration/test_studio_exploration.py">API test</a></div></article>
+<article><b>✓ S3-02 · Graph Explorer</b><div>ค้นหาชื่อ กรองประเภทและความสัมพันธ์ เปลี่ยนจุดศูนย์กลาง เลือก snapshot และดูจำนวนแยกตามประเภท · <a href="#graph">เปิดภาพ</a></div></article>
+<article><b>✓ S3-03 · Inspector</b><div>เลือกเวอร์ชัน ดูข้อความซ้ำตามตำแหน่งจริง และไฮไลต์ข้อความที่ตรงกับหลักฐาน · <a href="#inspector">เปิดภาพ</a></div></article>
+<article><b>✓ S3-04 · Workspace</b><div>ปรับธีม จัดกลุ่มเมนู เพิ่มทางลัด ตรวจโฟกัสคีย์บอร์ดและเมนูมือถือ · <a href="#mobile">เปิดภาพ</a></div></article>
+<p>งานต่อที่ยังไม่รวมใน Sprint นี้ ได้แก่ การวัดประสิทธิภาพกราฟขนาดใหญ่ การแบ่งหน้าหลักฐานเกิน 40 รายการ การหาเส้นทางสั้นที่สุด และการแก้ไขกราฟ</p></section>
+<section id="shots"><h2>จาก Atlas ไปยังต้นทาง</h2><p>ภาพจาก Chrome ที่รัน production build กับ FastAPI และ Neo4j ชั่วคราว ใช้ข้อมูลสังเคราะห์และตัวจำลอง extraction/embedding คลิกเพื่อขยายภาพ</p></section>
+<figure id="overview"><h2>01 · Workspace</h2><p>ทางลัดไปยังกราฟและเอกสาร พร้อมสถานะการตรวจระบบล่าสุด</p><a href="overview.jpg"><img src="overview.jpg" alt="01 · Workspace"></a></figure>
+<figure id="graph"><h2>02 · Graph Explorer</h2><p>Atlas เชื่อมกับ Beacon, Operations, Maya Chen และ Singapore กดโหนดข้างเคียงเพื่อเดินต่อ</p><a href="graph.jpg"><img src="graph.jpg" alt="02 · Graph Explorer"></a></figure>
+<figure id="statistics"><h2>03 · Graph Statistics</h2><p>ข้อมูลทดสอบมี 2 เอกสาร 12 entities และ 13 assertions แยกจำนวน Chunk ที่ไม่ซ้ำออกจากจำนวนครั้งที่ปรากฏ</p><a href="statistics.jpg"><img src="statistics.jpg" alt="03 · Graph Statistics"></a></figure>
+<figure id="inspector"><h2>04 · Document Inspector</h2><p>กรอง HOSTED_IN → Inspect source → Service directory เวอร์ชัน 2026, Chunk 3 → เลือก Atlas เพื่อเน้นข้อความ</p><a href="inspector.jpg"><img src="inspector.jpg" alt="04 · Document Inspector"></a></figure>
+<figure id="mobile"><h2>05 · Mobile</h2><p>ภาพจากความกว้าง 390 px ตรวจหน้า Explorer และ Inspector ที่ 320, 390, 768 และ 1440 px</p><a href="mobile.jpg"><img src="mobile.jpg" alt="05 · Mobile"></a></figure>
+<section id="checks"><h2>หลักฐานการตรวจ</h2><ul>
+<li>Python 3.12 · <code>pytest -q --ignore=tests/integration --ignore=tests/studio/acceptance</code> ผ่าน 198 รายการ</li>
+<li><code>pytest --run-neo4j tests/integration/test_exploration.py tests/integration/test_studio_exploration.py</code> ครอบคลุม 5 รายการในรอบทดสอบร่วมกับ catalog/API รวม 18 ผ่าน ตรวจ snapshot เก่า, ready/failed, ข้อมูลซ้ำ 41 ตำแหน่ง, โหนดเดี่ยว และการอ่านแบบไม่เขียน · <a href="../../../tests/integration/test_exploration.py">SDK tests</a></li>
+<li><code>npm run test:unit -- --run --maxWorkers=2</code> ผ่าน 32 รายการใน 16 ไฟล์ รวม stale responses, Unicode และ keyboard focus · <code>npm run build</code> ผ่าน TypeScript และ Vite</li>
+<li>Playwright + Chrome 138.0.7204.168 ผ่านการค้นหา เปลี่ยนโหนด กรอง เลือก snapshot เปิดจาก Documents และกราฟ โหลดลิงก์ Chunk 12 ใหม่ ใช้ Back/Forward และตรวจความกว้างหน้าเว็บ รอบสุดท้ายไม่มี HTTP 4xx/5xx หรือ uncaught page error</li>
+<li>ระหว่างทดสอบพบเลข Chunk ไม่ตรงกัน การแย่งช่องอ่านเมื่อเปลี่ยนหน้าเร็ว และโฟกัสหาย แก้โดยแสดงเลขเริ่มที่ 1 รอช่องอ่านไม่เกิน 500 ms และย้ายโฟกัสหลัง React วางองค์ประกอบใหม่</li></ul>
+<p>Orca · Opus 5.5 รีวิวสัญญา API และความเสี่ยงของข้อมูลซ้ำ · ทดสอบในเครื่องด้วยฐานชั่วคราว ไม่มีการเรียกโมเดลเสียเงิน ไม่ได้ทดสอบ Compose ทั้งวงจรหรือ deploy ลงระบบประจำเครื่อง การอ่าน current ต่างคำขออาจเห็นคนละเวอร์ชันหากมีการ activate ระหว่างนั้น ให้ระบุ snapshot เดียวกันเมื่อต้องการเทียบผล</p></section>
+</main></html>

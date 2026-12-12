@@ -40,7 +40,7 @@ class SDKAdapter:
         return self.engine.query(question,tool=tool,agent='none',output=output,top_k=top_k,snapshot_id=snapshot_id)
 
     def catalog(self,operation,**params):
-        allowed={'list_documents','list_document_versions','get_document_version','list_snapshots','list_question_sets','get_question_set','list_reports','get_report'}
+        allowed={'graph_statistics','explore_graph','inspect_document','list_documents','list_document_versions','get_document_version','list_snapshots','list_question_sets','get_question_set','list_reports','get_report'}
         if operation not in allowed:raise ValueError('Unsupported catalog operation')
         return getattr(self.engine,operation)(**params)
 

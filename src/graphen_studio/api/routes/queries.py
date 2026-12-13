@@ -1,4 +1,5 @@
 from fastapi import APIRouter,Request,Header,Query
+from fastapi.responses import Response
 from ..schemas import QueryInput,Limit,Offset
 from ...queries import QueryService
 from ...jobs import JobService
@@ -25,6 +26,12 @@ def history(request:Request,limit:Limit=50,offset:Offset=0):
 
 @router.get('/queries/{run_id}')
 def result(request:Request,run_id:str):return QueryService(request.app.state.store,None).get_run(run_id)
+
+
+@router.delete('/queries/{run_id}',status_code=204)
+def delete(request:Request,run_id:str):
+    QueryService(request.app.state.store,None).delete_run(run_id)
+    return Response(status_code=204)
 
 
 @router.get('/queries/{run_id}/source')

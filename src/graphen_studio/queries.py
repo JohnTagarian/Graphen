@@ -32,6 +32,14 @@ class QueryService:
         if row is None:raise StudioError('NOT_FOUND','Saved query not found',404)
         return QueryExecution.model_validate(self.store.files.read_json(row[0]))
 
+    def delete_run(self,run_id):
+        """Remove a saved result from history; its job record stays in Activity."""
+        with self.store.transaction() as db:
+            row=db.execute('SELECT result_relative_path FROM query_runs WHERE id=?',(run_id,)).fetchone()
+            if row is None:raise StudioError('NOT_FOUND','Saved query not found',404)
+            db.execute('DELETE FROM query_runs WHERE id=?',(run_id,))
+        self.store.files.remove(row[0])
+
     def list_runs(self,*,limit=50,offset=0):
         if type(limit)is not int or not 1<=limit<=100 or type(offset)is not int or offset<0:raise StudioError('INVALID_PAGE','Invalid history pagination',422)
         with self.store.connect() as db:

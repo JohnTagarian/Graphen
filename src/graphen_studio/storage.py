@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import sqlite3
+import stat
 from uuid import uuid4
 from .models import StudioError, Installation
 
@@ -79,11 +80,29 @@ class FileStore:
             fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent)
             with os.fdopen(fd,'rb') as stream: return stream.read()
 
+    def remove(self, relative):
+        """Best effort, symlink-safe removal of a stored file or directory tree."""
+        try:
+            with self.parent(relative) as (parent, name): _remove_at(parent, name)
+        except StudioError: pass
+
     def write_json(self, relative, value):
         return self.write(relative, canonical(value).encode())
 
     def read_json(self, relative):
         return json.loads(self.read(relative))
+
+
+def _remove_at(parent, name):
+    try: info = os.stat(name, dir_fd=parent, follow_symlinks=False)
+    except FileNotFoundError: return
+    if not stat.S_ISDIR(info.st_mode):
+        os.unlink(name, dir_fd=parent); return
+    fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+    try:
+        for child in os.listdir(fd): _remove_at(fd, child)
+    finally: os.close(fd)
+    os.rmdir(name, dir_fd=parent)
 
 
 SCHEMA = '''

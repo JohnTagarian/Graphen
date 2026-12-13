@@ -44,6 +44,12 @@ def preparation(request:Request,manifest_id:str):
     return DocumentService(request.app.state.store).public_manifest(manifest_id)
 
 
+@router.delete('/preparations/{manifest_id}',status_code=204)
+def delete_preparation(request:Request,manifest_id:str):
+    DocumentService(request.app.state.store).delete_preparation(manifest_id)
+    return Response(status_code=204)
+
+
 @router.get('/preparations/{manifest_id}/chunks')
 def chunks(request:Request,manifest_id:str,limit:Limit=50,offset:Offset=0):
     return dict(items=DocumentService(request.app.state.store).list_chunks(manifest_id,limit=limit,offset=offset),limit=limit,offset=offset)

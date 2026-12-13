@@ -37,7 +37,7 @@ def create_app(root:Path,*,adapter_factory=None)->FastAPI:
             response.headers['Cache-Control']='no-store'
             response.headers['X-Content-Type-Options']='nosniff'
             response.headers['Referrer-Policy']='no-referrer'
-            response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
+            response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'"
             return response
         except StudioError as exc: return error_response(exc)
     @app.get('/api/v1/session')

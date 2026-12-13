@@ -15,6 +15,9 @@ def test_session_and_host_origin_boundary(client):
     assert client.get('/api/v1/session',headers={'Sec-Fetch-Site':'cross-site'}).status_code==403
     response=client.get('/api/v1/session')
     assert response.status_code==200 and response.headers['cache-control']=='no-store'
+    policy=response.headers['content-security-policy']
+    # Same-origin scripts only; blob: is allowed for Web Workers alone (graph layout runs in a worker built from bundled code).
+    assert "script-src 'self';" in policy and "worker-src 'self' blob:;" in policy and "frame-ancestors 'none'" in policy
     assert 'HttpOnly' in response.headers['set-cookie'] and 'SameSite=strict' in response.headers['set-cookie']
     status=client.get('/api/v1/status')
     assert status.status_code==200 and status.json()['setup_state']=='new'

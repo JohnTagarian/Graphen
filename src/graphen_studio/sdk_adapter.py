@@ -36,11 +36,20 @@ class SDKAdapter:
 
     def capture_snapshot(self):return self.engine.snapshot()
 
+    def update_document(self,*,document_id,**fields):return self.engine.update_document(document_id,**fields)
+
+    def deactivate(self,*,document_id,expected_current):
+        return self.engine.deactivate_document(document_id,expected_current=expected_current)
+
+    def delete(self,*,document_id,version,expected_current=None):
+        if version is not None:return self.engine.delete_document_version(document_id,version)
+        return self.engine.delete_document(document_id,expected_current=expected_current)
+
     def query(self,question,*,tool,output,top_k,snapshot_id):
         return self.engine.query(question,tool=tool,agent='none',output=output,top_k=top_k,snapshot_id=snapshot_id)
 
     def catalog(self,operation,**params):
-        allowed={'graph_statistics','explore_graph','inspect_document','list_documents','list_document_versions','get_document_version','list_snapshots','list_question_sets','get_question_set','list_reports','get_report'}
+        allowed={'graph_statistics','explore_graph','graph_overview','graph_subgraph','inspect_document','list_documents','list_document_versions','get_document_version','list_snapshots','list_question_sets','get_question_set','list_reports','get_report'}
         if operation not in allowed:raise ValueError('Unsupported catalog operation')
         return getattr(self.engine,operation)(**params)
 
@@ -73,17 +82,40 @@ class SDKAdapter:
         if job.kind=='activate':
             current=self._current_version(job.payload['document_id'])
             return RecoveryObservation(domain_state='current_observed',message='Current version is '+str(current)+'. This observation does not prove the interrupted activation succeeded; refresh and confirm a new activation explicitly.')
+        if job.kind=='deactivate':
+            current=self._current_version(job.payload['document_id'])
+            return RecoveryObservation(domain_state='current_observed',message='Current version is '+str(current)+'. This observation does not prove the interrupted deactivation succeeded; refresh and confirm explicitly. Nothing was replayed.')
+        if job.kind=='document_update':
+            document=self._document(job.payload['document_id'])
+            if document is None:return RecoveryObservation(domain_state='missing',message='The document no longer exists. Nothing was replayed.')
+            from graphen_sdk.versioning.lifecycle import document_metadata
+            wanted={k:(v if k!='tags' else v or []) for k,v in document_metadata(**{k:v for k,v in job.payload.items() if k!='document_id'}).items()}
+            applied=all(getattr(document,k)==v for k,v in wanted.items())
+            return RecoveryObservation(domain_state='metadata_matches' if applied else 'metadata_differs',retry_action=None if applied else 'submit_new_job',
+                                       message=('Stored metadata matches the request' if applied else 'Stored metadata differs from the request')+'; this does not prove which job wrote it. Nothing was replayed.')
+        if job.kind=='delete':
+            document_id,version=job.payload['document_id'],job.payload.get('version')
+            try:
+                if version is not None:self.engine.get_document_version(document_id,version)
+                else:self.engine.list_document_versions(document_id,limit=1)
+            except VersionNotFound:
+                return RecoveryObservation(domain_state='deleted',message='The target no longer exists in the corpus. Studio bindings or snapshot labels may remain; nothing was replayed.')
+            current=self._current_version(document_id)
+            return RecoveryObservation(domain_state='present',retry_action='submit_new_job',message='The target still exists and may be partially deleted. Current version is '+str(current)+'; submit a new deletion with this expected current to finish. Nothing was replayed.')
         return RecoveryObservation(domain_state='unknown',retry_action='submit_new_job',message='Interrupted outcome is unknown. Explicit retry creates new work; nothing was replayed.')
 
-    def _current_version(self,document_id,page=1000):
+    def _document(self,document_id,page=1000):
         # The SDK catalog is ordered by document_id; page until found or exhausted.
         offset=0
         while True:
             docs=self.engine.list_documents(limit=page,offset=offset)
             match=next((d for d in docs if d.document_id==document_id),None)
-            if match is not None:return match.current_version
-            if len(docs)<page:return None
+            if match is not None or len(docs)<page:return match
             offset+=page
+
+    def _current_version(self,document_id):
+        document=self._document(document_id)
+        return document.current_version if document else None
 
 
 def default_adapter(config): return SDKAdapter(config)

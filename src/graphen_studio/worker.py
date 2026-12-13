@@ -10,6 +10,9 @@ from .storage import StudioStore
 from .sdk_adapter import default_adapter
 
 
+CORPUS_EDITS=('document_update','deactivate','delete')
+
+
 class Worker:
     def __init__(self,store,adapter_factory=default_adapter):
         self.store,self.adapter_factory=store,adapter_factory
@@ -17,7 +20,8 @@ class Worker:
         from .documents import DocumentService
         from .queries import QueryService
         from .reports import ReportService
-        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job,'ingest':DocumentService(store).ingest_job,'activate':self.activate,'capture_snapshot':self.capture_snapshot,'query':QueryService(store,None).job_handler,'question_set_write':ReportService(store,None).write_handler,'report':ReportService(store,None).job_handler}
+        self.handlers={'setup':self.setup,'provider_test':self.provider_test,'prepare':DocumentService(store).prepare_job,'ingest':DocumentService(store).ingest_job,'activate':self.activate,'capture_snapshot':self.capture_snapshot,'query':QueryService(store,None).job_handler,'question_set_write':ReportService(store,None).write_handler,'report':ReportService(store,None).job_handler,
+                     'document_update':self.document_update,'deactivate':self.deactivate,'delete':self.delete}
         self.adapter=None;self.generation=None
         self._stop=threading.Event()
 
@@ -42,10 +46,15 @@ class Worker:
         except Exception as exc:
             if job.kind=='setup' and self.store.installation().setup_state=='initializing':
                 self.configuration.degraded()
-            from graphen_sdk import VersionConflict,VersionNotReady,VersionNotFound,QuestionSetConflict,QuestionSetNotFound,SnapshotNotFound
+            from graphen_sdk import VersionConflict,VersionIsCurrent,VersionNotReady,VersionNotFound,QuestionSetConflict,QuestionSetNotFound,SnapshotNotFound,WorkspaceBusy
+            corpus_edit=job.kind in CORPUS_EDITS
             if isinstance(exc,QuestionSetConflict):exc=StudioError('QUESTION_SET_CONFLICT','Question set revision changed; refresh and confirm an explicit revision',409)
             elif isinstance(exc,(QuestionSetNotFound,SnapshotNotFound)):exc=StudioError('REFERENCE_UNAVAILABLE','Requested question revision or snapshot does not exist',409)
+            elif isinstance(exc,VersionIsCurrent):exc=StudioError('VERSION_IS_CURRENT','The current version cannot be deleted; activate another version or deactivate the document first',409)
             elif isinstance(exc,VersionConflict):exc=StudioError('VERSION_CONFLICT','Version or expected current changed; refresh and confirm explicitly',409)
+            elif isinstance(exc,WorkspaceBusy):exc=StudioError('WORKSPACE_BUSY','Another ingestion or corpus change owns the workspace; retry after it finishes',409,retryable=True)
+            elif corpus_edit and isinstance(exc,VersionNotFound):exc=StudioError('NOT_FOUND','Document or version does not exist',404)
+            elif corpus_edit and isinstance(exc,ValueError):exc=StudioError('VALIDATION_ERROR','Invalid document metadata or identifier',422)
             elif isinstance(exc,(VersionNotReady,VersionNotFound)):exc=StudioError('VERSION_UNAVAILABLE','Requested version is missing or not ready',409)
             error=exc if isinstance(exc,StudioError) else StudioError('OPERATION_FAILED','Operation failed; correct settings or inspect domain recovery before explicitly retrying',503,retryable=True)
             if self.store.jobs.get(job.id).state=='running': self.store.jobs.finish(job.id,None,'failed',error.public())
@@ -97,9 +106,33 @@ class Worker:
                 db.execute('INSERT INTO snapshot_labels(snapshot_id,label,observed_at) VALUES(?,?,?) ON CONFLICT(snapshot_id) DO NOTHING',(snapshot.snapshot_id,job.payload['label'],utcnow()))
         return OperationOutcome(result_ref=ResultRef(kind='snapshot',id=job.id))
 
+    def document_update(self,job,adapter):
+        self.store.jobs.set_stage(job.id,'updating document metadata')
+        summary=adapter.update_document(**job.payload)
+        self.store.files.write_json(f'results/{job.id}.json',summary.model_dump(mode='json'))
+        return OperationOutcome(result_ref=ResultRef(kind='document',id=job.id))
+
+    def deactivate(self,job,adapter):
+        self.store.jobs.set_stage(job.id,'removing document from current corpus')
+        receipt=adapter.deactivate(**job.payload)
+        self.store.files.write_json(f'results/{job.id}.json',receipt.model_dump(mode='json'))
+        return OperationOutcome(result_ref=ResultRef(kind='deactivation',id=job.id))
+
+    def delete(self,job,adapter):
+        self.store.jobs.set_stage(job.id,'deleting stored versions and unshared facts')
+        receipt=adapter.delete(**job.payload)
+        self.store.files.write_json(f'results/{job.id}.json',receipt.model_dump(mode='json'))
+        ref=ResultRef(kind='deletion',id=job.id)
+        # Bindings of deleted versions and labels of removed snapshots go with the job's terminal state.
+        with self.store.transaction() as db:
+            db.executemany('DELETE FROM imports WHERE document_id=? AND version=?',[(receipt.document_id,v) for v in receipt.versions])
+            db.executemany('DELETE FROM snapshot_labels WHERE snapshot_id=?',[(s,) for s in receipt.removed_snapshot_ids])
+            self.store.jobs.finish(job.id,ref,'completed',db=db)
+        return OperationOutcome(result_ref=ref)
+
     def reconcile(self,job):
         if job.state!='interrupted': raise StudioError('JOB_STATE','Recovery observation is for interrupted jobs',409)
-        if job.kind in ('ingest','activate','report'):
+        if job.kind in ('ingest','activate','report',*CORPUS_EDITS):
             return self.adapter_for(job.config_generation).reconcile(job)
         return RecoveryObservation(domain_state='unknown',retry_action='submit_new_job',message='Previous execution was interrupted. No work was automatically replayed; explicitly inspect or retry.')
 

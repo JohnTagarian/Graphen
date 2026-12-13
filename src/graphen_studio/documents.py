@@ -93,6 +93,23 @@ class DocumentService:
                      upload_id=m.upload_id,chunk_count=m.chunk_count,created_at=m.created_at,
                      name=(u:=Upload.model_validate_json(row[1])).original_name,size=u.size) for row in rows]
 
+    def delete_preparation(self,manifest_id):
+        """Remove an unused saved preview, and its upload when no other preview uses it."""
+        with self.store.transaction() as db:
+            row=db.execute('SELECT upload_id FROM prepared_manifests WHERE id=?',(manifest_id,)).fetchone()
+            if row is None:raise StudioError('NOT_FOUND','Preparation not found',404)
+            upload_id=row[0]
+            pending=[json.loads(r[0]) for r in db.execute("SELECT payload_json FROM jobs WHERE state IN ('queued','running')")]
+            if db.execute('SELECT 1 FROM imports WHERE prepared_manifest_id=?',(manifest_id,)).fetchone() or any(
+                    p.get('manifest_id')==manifest_id or p.get('upload_id')==upload_id for p in pending):
+                raise StudioError('PREPARATION_IN_USE','An import or a queued or running job uses this preview',409)
+            db.execute('DELETE FROM prepared_manifests WHERE id=?',(manifest_id,))
+            unused=not db.execute('SELECT 1 FROM prepared_manifests WHERE upload_id=?',(upload_id,)).fetchone()
+            if unused:db.execute('DELETE FROM uploads WHERE id=?',(upload_id,))
+        # Files are removed after commit; a failure leaves only unreferenced files.
+        self.store.files.remove(f'prepared/{manifest_id}')
+        if unused:self.store.files.remove(f'uploads/{upload_id}')
+
     def list_chunks(self,manifest_id,*,limit=50,offset=0):
         if type(limit)is not int or not 1<=limit<=1000 or type(offset)is not int or offset<0:
             raise StudioError('INVALID_PAGE','Invalid chunk pagination',422)

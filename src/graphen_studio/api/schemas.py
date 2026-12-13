@@ -122,3 +122,42 @@ class ReportInput(DomainRequest):
     before_snapshot: Identifier
     after_snapshot: Identifier
     retry_of: str | None = None
+
+
+class DocumentMetadataInput(RequestModel):
+    """Only fields present in the body change; null or blank clears title/description."""
+    title: str | None = Field(default=None,max_length=200)
+    description: str | None = Field(default=None,max_length=2000)
+    tags: list[str] | None = Field(default=None,max_length=100)
+    retry_of: str | None = None
+
+    @model_validator(mode='after')
+    def sdk_rules(self):
+        from graphen_sdk.versioning.lifecycle import document_metadata
+        fields=self.model_dump(exclude_unset=True,exclude={'retry_of'})
+        if not fields:raise ValueError('Provide title, description or tags')
+        document_metadata(**fields)
+        return self
+
+
+class DeactivationInput(DomainRequest):
+    document_id: DomainIdentifier
+    expected_current: DomainIdentifier
+    retry_of: str | None = None
+
+
+class DeletionInput(DomainRequest):
+    document_id: DomainIdentifier
+    version: DomainIdentifier | None
+    expected_current: DomainIdentifier | None = None
+    retry_of: str | None = None
+
+    @model_validator(mode='after')
+    def document_cas(self):
+        if self.version is None and 'expected_current' not in self.model_fields_set:
+            raise ValueError('Deleting a document requires expected_current (null when nothing is current)')
+        return self
+
+
+class SnapshotLabelInput(RequestModel):
+    label: str = Field(max_length=200)

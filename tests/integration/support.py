@@ -34,3 +34,47 @@ def ingest(ws, version="v1", text="P7 uses ceramic.", document="pump", extractor
         document_id=document, version=version, chunks=[text], source={"uri": f"{document}/{version}.txt"},
         extractor=extractor or PumpExtractor(), embedder=embedder or TinyEmbedder(), extraction_identity=extraction_identity,
     )
+
+
+class TripleExtractor:
+    """Parse '; '-separated 'Head/Type RELATION Tail/Type [note]' or 'Name/Type' sentences."""
+
+    def extract(self, text):
+        entities, assertions = {}, []
+        def entity(token):
+            name, kind = token.split("/")
+            if (name, kind) not in entities:
+                start = text.index(token)
+                entities[(name, kind)] = {"id": f"e{len(entities)}", "name": name, "type": kind,
+                                          "evidence_quote": name, "start": start, "end": start + len(name)}
+            return entities[(name, kind)]["id"]
+        for sentence in text.split("; "):
+            tokens = sentence.split()
+            if len(tokens) == 1:
+                entity(tokens[0])
+                continue
+            assertions.append({"head_id": entity(tokens[0]), "relation": tokens[1], "tail_id": entity(tokens[2]),
+                               "evidence_quote": sentence})
+        return ExtractionDocument.model_validate({"entities": list(entities.values()), "assertions": assertions})
+
+
+def ingest_chunks(ws, document, version, chunks):
+    return ws.engine.ingest_document(
+        document_id=document, version=version, chunks=chunks, source={"uri": f"{document}/{version}.txt"},
+        extractor=TripleExtractor(), embedder=TinyEmbedder(), extraction_identity="triple-v1",
+    )
+
+
+def graph_counts(ws):
+    with ws.driver.session(database=ws.config.database.name) as session:
+        return session.run("""
+            CALL () { MATCH (c:Chunk) RETURN count(c) AS chunks }
+            CALL () { MATCH (e:Entity) RETURN count(e) AS entities }
+            CALL () { MATCH (:Entity)-[a]->(:Entity) RETURN count(a) AS assertions }
+            CALL () { MATCH (p:IngestionCheckpoint) RETURN count(p) AS checkpoints }
+            CALL () { MATCH (o:ChunkOccurrence) RETURN count(o) AS occurrences }
+            CALL () { MATCH (v:DocumentVersion) RETURN count(v) AS versions }
+            CALL () { MATCH (d:Document) RETURN count(d) AS documents }
+            CALL () { MATCH (s:CorpusSnapshot) RETURN count(s) AS snapshots }
+            RETURN chunks, entities, assertions, checkpoints, occurrences, versions, documents, snapshots
+        """).single().data()

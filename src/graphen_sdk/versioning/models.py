@@ -47,6 +47,11 @@ class DocumentVersionRecord(FrozenModel):
 class DocumentSummary(FrozenModel):
     document_id: Identifier
     current_version: Identifier | None = None
+    title: str | None = None
+    description: str | None = None
+    tags: list[str] = Field(default_factory=list)
+    version_count: int = 0
+    updated_at: str | None = None
 
 
 class VersionIngestionReport(FrozenModel):
@@ -74,3 +79,20 @@ class ActivationReceipt(FrozenModel):
     current_version: Identifier
     before_snapshot_id: Identifier
     after_snapshot_id: Identifier
+
+
+class DeactivationReceipt(FrozenModel):
+    document_id: Identifier
+    previous_version: Identifier
+    before_snapshot_id: Identifier
+    after_snapshot_id: Identifier
+
+
+class DeletionReceipt(FrozenModel):
+    document_id: Identifier
+    versions: list[str]
+    document_deleted: bool
+    removed_snapshot_ids: list[str] = Field(default_factory=list)
+    removed_chunks: int = 0
+    removed_assertions: int = 0
+    removed_entities: int = 0

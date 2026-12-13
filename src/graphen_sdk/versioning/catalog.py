@@ -1,4 +1,5 @@
 """Read-only versioned corpus catalogs, with validation before database setup."""
+import unicodedata
 from pydantic import TypeAdapter
 
 from ..questions.models import validate_page
@@ -13,12 +14,24 @@ def _setup(engine, limit, offset):
     engine.setup()
 
 
-def list_documents(engine, *, limit=50, offset=0):
+# Bind `d` to a Document before appending; every summary field has a backward-compatible default.
+SUMMARY = (
+    " RETURN d.document_id AS document_id,d.current_version AS current_version,d.title AS title,"
+    "d.description AS description,coalesce(d.tags,[]) AS tags,d.updated_at AS updated_at,"
+    "COUNT { (d)-[:HAS_VERSION]->(:DocumentVersion) } AS version_count"
+)
+
+
+def list_documents(engine, *, limit=50, offset=0, q=""):
+    if not isinstance(q, str) or len(q) > 200:
+        raise ValueError("q must be a string of at most 200 characters")
+    q = unicodedata.normalize("NFC", q.strip())
     _setup(engine, limit, offset)
     with engine._driver.session(database=engine.config.database.name) as session:
         rows = session.run(
-            "MATCH (d:Document) RETURN d.document_id AS document_id,d.current_version AS current_version "
-            "ORDER BY d.document_id SKIP $offset LIMIT $limit", limit=limit, offset=offset,
+            "MATCH (d:Document) WHERE $q='' OR toLower(d.document_id) CONTAINS toLower($q) "
+            "OR toLower(coalesce(d.title,'')) CONTAINS toLower($q)" + SUMMARY +
+            " ORDER BY document_id SKIP $offset LIMIT $limit", limit=limit, offset=offset, q=q,
         )
         return [DocumentSummary(**dict(row)) for row in rows]
 

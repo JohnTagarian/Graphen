@@ -13,6 +13,10 @@ class VersionConflict(VersioningError):
     """An immutable manifest or expected current version differs."""
 
 
+class VersionIsCurrent(VersionConflict):
+    """The current version cannot be deleted; activate another or deactivate first."""
+
+
 class VersionNotFound(VersioningError):
     """The requested document version does not exist."""
 

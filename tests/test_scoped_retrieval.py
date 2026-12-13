@@ -15,6 +15,7 @@ def test_projection_eviction_never_drops_pinned_view(monkeypatch):
     monkeypatch.setattr(module, "create_projection", lambda session, name, view: {"name": name})
     monkeypatch.setattr(module, "drop_projection", lambda session, name: dropped.append(name))
     monkeypatch.setattr(module, "projection_exists", lambda session, name: True)
+    monkeypatch.setattr(module, "snapshot_generation", lambda session, snapshot_id: None)
     cache = module.ScopedProjectionCache(max_views=1)
     with cache.use(None, view("old")) as old:
         with pytest.raises(WorkspaceBusy):
@@ -47,6 +48,7 @@ def test_failed_eviction_keeps_owned_projection_recoverable(monkeypatch):
     monkeypatch.setattr(module, "create_projection", create)
     monkeypatch.setattr(module, "drop_projection", drop)
     monkeypatch.setattr(module, "projection_exists", lambda session, name: name in catalog)
+    monkeypatch.setattr(module, "snapshot_generation", lambda session, snapshot_id: None)
     cache = module.ScopedProjectionCache(max_views=1)
     with cache.use(None, view("old")) as original:
         pass
@@ -60,3 +62,25 @@ def test_failed_eviction_keeps_owned_projection_recoverable(monkeypatch):
     cache.close(None)
     assert catalog == set()
 
+
+
+def test_recreated_snapshot_generation_and_discard_retire_projections(monkeypatch):
+    from graphen_sdk.retrieval import scoped_projection as module
+    dropped, generation = [], ["first"]
+    monkeypatch.setattr(module, "create_projection", lambda session, name, view: {"name": name})
+    monkeypatch.setattr(module, "drop_projection", lambda session, name: dropped.append(name))
+    monkeypatch.setattr(module, "projection_exists", lambda session, name: True)
+    monkeypatch.setattr(module, "snapshot_generation", lambda session, snapshot_id: generation[0])
+    cache = module.ScopedProjectionCache(max_views=3)
+    with cache.use(None, view("deleted")) as old:
+        generation[0] = "recreated"
+        with cache.use(None, view("deleted")) as new:
+            assert new["name"] != old["name"]
+        cache.discard(None, ["deleted"])
+        assert dropped == [new["name"]] and not cache._entries
+    # The pinned projection is dropped as soon as its last query releases it.
+    assert dropped == [new["name"], old["name"]]
+    with cache.use(None, view("kept")):
+        pass
+    cache.discard(None, ["unrelated"])
+    assert len(cache._entries) == 1

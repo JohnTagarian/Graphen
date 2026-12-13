@@ -44,6 +44,11 @@ def projection_exists(session, name):
     return bool(row and row["exists"])
 
 
+def snapshot_generation(session, snapshot_id):
+    row = session.run("MATCH (s:CorpusSnapshot {snapshot_id:$id}) RETURN s.generation AS generation", id=snapshot_id).single()
+    return row["generation"] if row else None
+
+
 class ScopedProjectionCache:
     def __init__(self, max_views=4):
         if not isinstance(max_views, int) or max_views < 1:
@@ -55,7 +60,8 @@ class ScopedProjectionCache:
 
     @contextmanager
     def use(self, session, view):
-        key = (view.snapshot.snapshot_id, view.embedding_fingerprint)
+        # A deleted snapshot recreated with the same ID gets a new generation, hence a new projection.
+        key = (view.snapshot.snapshot_id, view.embedding_fingerprint, snapshot_generation(session, view.snapshot.snapshot_id))
         with self._lock:
             if key not in self._entries:
                 if len(self._entries) >= self.max_views:
@@ -78,6 +84,18 @@ class ScopedProjectionCache:
         finally:
             with self._lock:
                 entry["pins"] -= 1
+                if entry.get("retired") and entry["pins"] == 0:
+                    _drop_quietly(session, entry["projection"]["name"])
+
+    def discard(self, session, snapshot_ids):
+        """Forget projections of deleted snapshots; pinned ones are dropped when released."""
+        ids = set(snapshot_ids)
+        with self._lock:
+            for key in [k for k in self._entries if k[0] in ids]:
+                entry = self._entries.pop(key)
+                entry["retired"] = True
+                if entry["pins"] == 0:
+                    _drop_quietly(session, entry["projection"]["name"])
 
     def close(self, session):
         with self._lock:
@@ -86,3 +104,10 @@ class ScopedProjectionCache:
             for entry in self._entries.values():
                 drop_projection(session, entry["projection"]["name"])
             self._entries.clear()
+
+
+def _drop_quietly(session, name):
+    try:
+        drop_projection(session, name)
+    except Exception:
+        pass  # Retired projections are unreachable; only GDS memory is at stake.

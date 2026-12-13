@@ -137,6 +137,18 @@ class Engine:
                 self._driver.close()
                 self._driver = None
 
+    def _discard_projections(self, snapshot_ids) -> None:
+        """Best effort: release GDS memory of deleted snapshots; generation keys prevent reuse anyway."""
+        with self._projection_lock:
+            cache = self._scoped_projections
+        if cache is None or not snapshot_ids:
+            return
+        try:
+            with self._get_driver().session(database=self.config.database.name) as session:
+                cache.discard(session, snapshot_ids)
+        except Exception:
+            pass
+
     def _get_scoped_projections(self):
         with self._projection_lock:
             if self._scoped_projections is None:
@@ -168,9 +180,30 @@ class Engine:
         from .versioning.ingestion import prepare_document_input
         return prepare_document_input(self.config, document_id=document_id, version=version, chunks=chunks, source=source)[-1]
 
-    def list_documents(self, *, limit: int = 50, offset: int = 0):
+    def list_documents(self, *, limit: int = 50, offset: int = 0, q: str = ""):
+        """Page documents; q is a case-insensitive substring of document ID or title."""
         from .versioning.catalog import list_documents
-        return list_documents(self, limit=limit, offset=offset)
+        return list_documents(self, limit=limit, offset=offset, q=q)
+
+    def update_document(self, document_id: str, *, title=..., description=..., tags=...):
+        """Change only the passed display metadata; None or blank clears title/description."""
+        from .versioning.lifecycle import update_document
+        return update_document(self, document_id, title=title, description=description, tags=tags)
+
+    def deactivate_document(self, document_id: str, *, expected_current: str | None):
+        """Remove a document from the current corpus without deleting stored versions."""
+        from .versioning.lifecycle import deactivate_document
+        return deactivate_document(self, document_id, expected_current=expected_current)
+
+    def delete_document_version(self, document_id: str, version: str):
+        """Delete a non-current version, its unshared artifacts and every snapshot selecting it."""
+        from .versioning.lifecycle import delete_document_version
+        return delete_document_version(self, document_id, version)
+
+    def delete_document(self, document_id: str, *, expected_current: str | None):
+        """Clear the current pointer, then delete every version of the document."""
+        from .versioning.lifecycle import delete_document
+        return delete_document(self, document_id, expected_current=expected_current)
 
     def list_document_versions(self, document_id: str, *, limit: int = 50, offset: int = 0):
         from .versioning.catalog import list_document_versions
@@ -196,6 +229,19 @@ class Engine:
         """Search mentioned entities and show up to 40 incident assertion sources."""
         from .versioning.exploration import explore_graph
         return explore_graph(self, snapshot_id, q, entity_type, name, kind, relation, limit, offset)
+
+    def graph_overview(self, *, snapshot_id: str | None = None, limit: int = 10) -> dict:
+        """Rank connected, cross-document and isolated entities of the selected corpus."""
+        from .versioning.exploration import graph_overview
+        return graph_overview(self, snapshot_id, limit)
+
+    def graph_subgraph(
+        self, *, snapshot_id: str | None = None, name: str = "", kind: str = "",
+        entity_type: str = "", relation: str = "", limit: int = 80,
+    ) -> dict:
+        """Return a bounded node-link view: top entities, or one entity and its neighbours."""
+        from .versioning.exploration import graph_subgraph
+        return graph_subgraph(self, snapshot_id, name, kind, entity_type, relation, limit)
 
     def inspect_document(self, document_id: str, version: str, *, limit: int = 20, offset: int = 0) -> dict:
         """Page through original input occurrences and stored facts of a ready version."""

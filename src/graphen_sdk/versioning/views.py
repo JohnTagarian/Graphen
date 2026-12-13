@@ -3,7 +3,7 @@ from pydantic import TypeAdapter
 from .errors import VersionConflict, VersionNotFound, VersionNotReady, SnapshotNotFound
 from .identity import identity, version_identity, normalize_json
 from .models import Identifier, CorpusSnapshot, CorpusView, ActivationReceipt
-from .store import require_versioning
+from .store import require_versioning, utcnow
 
 
 def _selection_lock(tx):
@@ -31,7 +31,8 @@ def _capture(tx, config, versions):
         snapshot_id=identity("snapshot", [config.workspace_id, config.embedding.fingerprint, versions, manifests]),
         versions=versions, manifest_ids=manifests,
     )
-    tx.run("MERGE (s:CorpusSnapshot {snapshot_id:$id}) ON CREATE SET s.record_json=$json", id=snapshot.snapshot_id, json=snapshot.model_dump_json()).consume()
+    # generation distinguishes a snapshot recreated after deletion, so cached projections are never reused.
+    tx.run("MERGE (s:CorpusSnapshot {snapshot_id:$id}) ON CREATE SET s.record_json=$json,s.generation=randomUUID()", id=snapshot.snapshot_id, json=snapshot.model_dump_json()).consume()
     for document, version in sorted(versions.items()):
         tx.run(
             "MATCH (s:CorpusSnapshot {snapshot_id:$sid}),(v:DocumentVersion {id:$vid}) MERGE (s)-[:SELECTS]->(v)",
@@ -83,7 +84,7 @@ def activate_document(driver, config, document_id, version, *, expected_current)
         before = _capture(tx, config, current)
         after_versions = {**current, document_id: version}
         after = _capture(tx, config, after_versions)
-        tx.run("MATCH (d:Document {document_id:$id}) SET d.current_version=$version", id=document_id, version=version).consume()
+        tx.run("MATCH (d:Document {document_id:$id}) SET d.current_version=$version,d.updated_at=$now", id=document_id, version=version, now=utcnow()).consume()
         return ActivationReceipt(document_id=document_id, previous_version=previous, current_version=version, before_snapshot_id=before.snapshot_id, after_snapshot_id=after.snapshot_id)
     with driver.session(database=config.database.name) as session:
         return session.execute_write(activate)

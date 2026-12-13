@@ -1,7 +1,12 @@
 """Version manifest records. All mutation callbacks run inside fenced transactions."""
+from datetime import datetime, timezone
 from .errors import VersionConflict, VersionNotFound
 from .identity import version_identity
 from .models import DocumentVersionRecord
+
+
+def utcnow() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
 
 def require_versioning(config):
@@ -27,10 +32,10 @@ def reserve_version(tx, record: DocumentVersionRecord) -> DocumentVersionRecord:
             raise VersionConflict("Document/version already has a different immutable manifest")
         return existing
     tx.run(
-        "MERGE (d:Document {document_id:$document}) "
+        "MERGE (d:Document {document_id:$document}) SET d.updated_at=$now "
         "CREATE (v:DocumentVersion {id:$id,document_id:$document,version:$version,manifest_id:$manifest,status:'ingesting',record_json:$record}) "
         "CREATE (d)-[:HAS_VERSION]->(v)", document=record.document_id, version=record.version, id=vid,
-        manifest=record.manifest_id, record=record.model_dump_json(),
+        manifest=record.manifest_id, record=record.model_dump_json(), now=utcnow(),
     ).consume()
     return record
 

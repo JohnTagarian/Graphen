@@ -1,0 +1,40 @@
+
+ RUN  v4.1.12 /home/kantinan/programming/Graphen/studio/frontend
+
+ ✓ src/JobView.test.tsx > refresh reads saved job, polls every 2000ms and stops on terminal 73ms
+ ✓ src/features/documents/ImportForm.test.tsx > requires cost confirmation and every warning before immutable import 905ms
+ ✓ src/features/documents/ImportForm.test.tsx > requires new cost confirmation when active generation changes 114ms
+ ✓ src/features/documents/ImportForm.test.tsx > prefills an explicit new version over the saved draft 40ms
+ ✓ src/features/setup/recovery.test.tsx > restores the pinned unpromoted candidate and allows explicit initialization after refresh 1013ms
+ ✓ src/features/activity/index.test.tsx > reloads stored jobs and does not resubmit operations 181ms
+ ✓ src/features/developer/index.test.tsx > requires a chosen snapshot and a separate explicit secret action 1161ms
+ ✓ src/features/setup/index.test.tsx > saves a candidate, clears the key, and requires an explicit provider test 1083ms
+ ✓ src/features/impact/index.test.tsx > shows independent evidence/text/uncertainty/errors instead of one impact flag 888ms
+ ✓ src/features/activity/index.test.tsx > opens a deletion receipt in the detail pane and filters the list 1186ms
+ ✓ src/features/documents/index.test.tsx > uploads without SDK calls and requires explicit preparation before preview 1227ms
+ ✓ src/features/overview/index.test.tsx > shows real KPIs, a health strip and recent documents, queries and jobs with links 1385ms
+ ✓ src/features/overview/index.test.tsx > keeps the rest of the dashboard when some endpoints fail 294ms
+ ✓ src/features/overview/index.test.tsx > points to setup before the workspace is ready and does not read the catalogue 137ms
+ ✓ src/features/overview/index.test.tsx > suggests importing a first document when the corpus is empty 133ms
+ ✓ src/features/documents/recovery.test.tsx > reopens the exact prepared original and import draft after navigation and a key-only generation change 1727ms
+ ✓ src/PendingSubmissions.test.tsx > lets the user resolve an unconfirmed submission and open its accepted job 1378ms
+ ✓ src/features/impact/index.test.tsx > requires saving edited questions before running the loaded revision 780ms
+ ✓ src/features/documents/index.test.tsx > lists documents by title with the ID beneath, selects with aria-selected and moves with arrow keys 613ms
+ ✓ src/features/documents/index.test.tsx > searches by title or ID with a debounced q parameter 497ms
+ ✓ src/features/documents/index.test.tsx > edits the display title, description and tags with a PUT of only the changed fields 340ms
+ ✓ src/features/documents/index.test.tsx > deactivates the current version with an expected-current check 231ms
+ ✓ src/features/impact/index.test.tsx > can page to older sets and reports 1841ms
+ ✓ src/features/documents/index.test.tsx > deletes a non-current version, names the snapshots it removes and disables deleting the current version 255ms
+ ✓ src/features/documents/index.test.tsx > requires typing the document ID before deleting the whole document and offers deactivation instead 200ms
+ ✓ src/features/documents/index.test.tsx > shows a readable error when a lifecycle write is rejected 175ms
+ ✓ src/features/documents/index.test.tsx > refreshes the catalogue when an operation job finishes and links a finished import to its versions 211ms
+ ✓ src/features/documents/index.test.tsx > renames a snapshot label inline with a synchronous PUT 280ms
+ ✓ src/features/documents/index.test.tsx > deletes a saved preview and explains a 409 when it is still in use 338ms
+ ✓ src/features/documents/index.test.tsx > opens the import drawer prefilled with the document ID and the next version 367ms
+ ✓ src/features/documents/index.test.tsx > summarises the deletion receipt when the delete job completes 238ms
+ ✓ src/features/documents/index.test.tsx > tracks an import outside the drawer and follows it to the versions of its document 578ms
+
+ Test Files  11 passed (11)
+      Tests  32 passed (32)
+   Start at  00:12:18
+   Duration  9.25s (transform 4.92s, setup 4.37s, import 7.95s, tests 19.94s, environment 20.11s)

@@ -1,0 +1,64 @@
+$ npx tsc --noEmit -p . && npx vitest run src/features/explore --reporter=verbose
+tsc: no errors
+
+ RUN  v4.1.12 /home/kantinan/programming/Graphen/studio/frontend
+
+ ✓ src/features/explore/layout.test.ts > runs on the main thread without Worker support, leaves pinned nodes in place and stops within its bound 28ms
+ ✓ src/features/explore/layout.test.ts > stops on request and notifies once 4ms
+ ✓ src/features/explore/layout.test.ts > falls back to the main thread when the worker never answers (for example a CSP-blocked blob worker) 7ms
+ ✓ src/features/explore/graphModel.test.ts > data → graph > keeps every node and relation, parallel relations as separate edges, and drops dangling edges 11ms
+ ✓ src/features/explore/graphModel.test.ts > data → graph > ignores duplicate ids from the API 14ms
+ ✓ src/features/explore/graphModel.test.ts > scales > sizes nodes on a clamped square-root scale of degree 1ms
+ ✓ src/features/explore/graphModel.test.ts > scales > gives the most frequent types distinct palette colours and the rest "other" 2ms
+ ✓ src/features/explore/graphModel.test.ts > scales > ranks types known only from the canvas after corpus counts 1ms
+ ✓ src/features/explore/graphModel.test.ts > expand merge > adds only new nodes and edges, keeps existing positions and pins, and refreshes metrics 3ms
+ ✓ src/features/explore/graphModel.test.ts > expand merge > places an unconnected entity beside the drawing 1ms
+ ✓ src/features/explore/graphModel.test.ts > communities > finds two triangles joined by one bridge and colours them distinctly 10ms
+ ✓ src/features/explore/graphModel.test.ts > text and links > summarises the canvas for assistive technology 14ms
+ ✓ src/features/explore/graphModel.test.ts > text and links > finds canvas entities: exact, then prefix, then substring 2ms
+ ✓ src/features/explore/graphModel.test.ts > text and links > builds encoded deep links 1ms
+ ✓ src/features/explore/GraphCanvas.test.tsx > explains the fallback instead of crashing when WebGL 2 is unavailable, and unmounts cleanly 400ms
+stderr | src/features/explore/Inspector.test.tsx > opens the linked historical occurrence and verifies Python character offsets
+An update to Catalog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Catalog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/features/explore/Inspector.test.tsx > opens the linked historical occurrence and verifies Python character offsets 1343ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > opens on insight: totals, most connected, bridges, distributions and document contribution 1460ms
+ ✓ src/features/explore/Inspector.test.tsx > defaults to current, hides failed versions and ignores a stale chunk response 305ms
+ ✓ src/features/explore/Inspector.test.tsx > pages between occurrences and leaves ambiguous evidence unmarked 340ms
+ ✓ src/features/explore/Inspector.test.tsx > recovers from an invalid index without querying an unintended occurrence 210ms
+ ✓ src/features/explore/Inspector.test.tsx > lays out facts as a table with evidence, neighbouring context and links back to Graph Explorer 314ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > filters the canvas from the distributions, changes the node limit and clears filters 967ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > selects an entity from the rail and inspects its relations and located evidence 423ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > loads an entity that is not on the canvas and merges its neighbourhood 276ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > expands a node on double-click without duplicating nodes or relationships 296ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > selects a relationship and shows source → relation → target with located evidence 392ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > searches the canvas first and loads other entities from the corpus 188ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > pins from the inspector and releases every pin from the toolbar 502ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > switches snapshot and colour mode 177ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > opens the entity named in an #Explorer deep link 58ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > shows the empty-corpus state with a way to add documents 54ms
+ ✓ src/features/explore/GraphExplorer.test.tsx > reports read failures and recovers on retry 72ms
+
+ Test Files  5 passed (5)
+      Tests  32 passed (32)
+   Start at  00:12:18
+   Duration  8.56s (transform 1.80s, setup 2.59s, import 2.26s, tests 7.91s, environment 11.64s)

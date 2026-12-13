@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphen Studio · Sprint 4 · UX/UI evidence</title><style>
+.ev{--ev-bg:#fff;--ev-fg:#16181d;--ev-muted:#5b6170;--ev-border:#e3e6eb;--ev-panel:#f5f6f8;--ev-accent:#4f46e5;--ev-radius:8px;font-family:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;color:var(--ev-fg);font-size:15px;line-height:1.6;max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+body{margin:0;background:#fff}
+
+.ev h1{font-size:24px;line-height:1.25;margin:0 0 4px}
+.ev h2{font-size:18px;margin:36px 0 10px;padding-top:16px;border-top:1px solid var(--ev-border)}
+.ev h3{font-size:15px;margin:22px 0 8px}
+.ev p{margin:6px 0}
+.ev .meta{color:var(--ev-muted);font-size:13px}
+.ev code{font-family:var(--font-mono,ui-monospace,monospace);font-size:.88em;background:var(--ev-panel);padding:1px 5px;border-radius:4px}
+.ev table{border-collapse:collapse;width:100%;font-size:13.5px}
+.ev th,.ev td{border-bottom:1px solid var(--ev-border);padding:8px 10px;text-align:left;vertical-align:top}
+.ev thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ev-muted);font-weight:600}
+.ev .ok{color:#0f7b5f;font-weight:600;white-space:nowrap}
+.ev .ok::before{content:"✓ "}
+.ev .verdict{display:flex;flex-wrap:wrap;gap:8px 28px;padding:14px 16px;border:1px solid var(--ev-border);border-radius:var(--ev-radius);background:var(--ev-panel);margin:14px 0}
+.ev .verdict b{font-size:20px;display:block;line-height:1.2}
+.ev .verdict span{font-size:12px;color:var(--ev-muted)}
+.ev .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 22px}
+.ev .shot{margin:0}
+.ev .shot img{display:block;width:100%;border:1px solid var(--ev-border);border-radius:6px;background:#fff}
+.ev .pair .shot img{max-height:430px;object-fit:cover;object-position:top}
+.ev figcaption{font-size:12px;color:var(--ev-muted);margin-top:4px}
+.ev .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ev .phone{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:start}
+.ev video{width:100%;border:1px solid var(--ev-border);border-radius:6px;background:#000}
+.ev details{border-top:1px solid var(--ev-border);padding:8px 0}
+.ev summary{cursor:pointer;font-weight:600}
+.ev ul{padding-left:20px;margin:6px 0}
+.ev li{margin:3px 0}
+.ev .lbl{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ev-muted);margin-bottom:2px}
+.ev a{color:var(--ev-accent)}
+@media (max-width:760px){.ev .pair,.ev .phone{grid-template-columns:1fr}}
+</style></head><body><main class="ev">
+<h1>Graphen Studio · Sprint 4 · UX/UI overhaul</h1>
+<p class="meta">2026-12-13 · branch <code>graphen-studio-sprint-04</code> (ยังไม่ commit) · ทดสอบบน demo corpus Meridian Quay (12 ไฟล์, deterministic, ไม่เรียก LLM) · reviewer: Gemini 4 Neon (High) ผ่าน Orca แบบ read-only</p>
+<div class="verdict"><div><b>5 / 5</b><span>คำขอแก้ครบ (4 ข้อแรก Gemini R3: Solved · ข้อ 5 suggestions)</span></div><div><b>311</b><span>backend tests passed (219 unit + 92 integration)</span></div><div><b>107 / 107</b><span>frontend tests (Vitest)</span></div><div><b>8 / 8</b><span>browser flows passed · 0 error</span></div><div><b>5</b><span>วิดีโอ footage · 55 screenshots</span></div></div>
+<h2>1 · คำขอทั้ง 5 ข้อ กับสิ่งที่แก้</h2>
+<table><thead><tr><th>#</th><th>ปัญหา</th><th>สิ่งที่ทำ</th><th>สถานะ</th></tr></thead><tbody>
+<tr><td>1</td><td>UI ทุกหน้าเป็น Card ซ้อนกัน อ่านยาก ไม่ Focus</td><td>เปลี่ยนทั้งแอปเป็น app shell: sidebar 220px + top bar 48px, หน้าแบบ <b>workbench</b> (แบ่ง pane เต็มจอ: list | detail | inspector) และหน้าแบบ <b>console</b> (ตาราง dense แทน card). ใช้ indigo สีเดียว + สีสถานะ, เส้น hairline แทนกล่องเงา, ตัวอักษร 13px, KPI strip แถวเดียว, ใช้ dialog/popover/tabs แบบ native</td><td class="ok">Solved</td></tr>
+<tr><td>2</td><td>CRUD เอกสารไม่ครบ (เพิ่มได้อย่างเดียว)</td><td>Documents เป็น master-detail. <b>Create</b>: drawer แบบ upload → preview chunks → import. <b>Read</b>: ค้นหาด้วยชื่อ/ID, ดู versions/snapshots. <b>Update</b>: แก้ชื่อที่แสดง (rename), คำอธิบาย, tags, activate/deactivate, เปลี่ยน label ของ snapshot. <b>Delete</b>: ลบ version หรือลบทั้งเอกสาร พร้อมบอกขอบเขตผลกระทบ และต้องพิมพ์ ID ยืนยัน. Playground ลบ run ได้. ทุกการเขียนเป็น job ที่ตามดูได้ใน Activity</td><td class="ok">Solved</td></tr>
+<tr><td>3</td><td>Graph Explorer ไม่มี Insight, node ไม่กลม, pan/ลากไม่ได้</td><td>Sigma.js (WebGL) + Graphology: node กลม ขนาดตาม degree, สีตาม type หรือ community (Louvain), pan/zoom, ลาก node แล้วปักหมุด, double-click เพื่อขยาย neighbors, ค้นหา entity. Rail ฝั่ง Insights: totals, Most connected, Bridges (entity ที่เชื่อมหลายเอกสาร), Entity types / Relations ที่คลิก filter ได้. Inspector: relation แยกตามชนิด, evidence ลิงก์กลับไปยัง chunk ต้นทาง</td><td class="ok">Solved</td></tr>
+<tr><td>4</td><td>Playground เป็น Card ต่อกัน (ให้ดู Neo4j/แพลตฟอร์มคล้ายกัน)</td><td>Workbench 3 pane แบบ Neo4j Workspace / LangSmith / OpenAI Playground: History rail | Thread + composer ที่ dock ด้านล่าง | Evidence (Chunks / Facts / Sources). Citation chip [1] เลือก chunk ได้, Facts แสดงเป็นตารางแทน JSON, ลบ run ได้</td><td class="ok">Solved</td></tr>
+<tr><td>5</td><td>Upload: พิมพ์ Doc ID แล้วให้แนะนำ ID เดิม เลือก ID เดิมแล้ว Auto Version และทำ suggestion ทุก textbox ที่ทำได้</td><td>ช่อง Document ID ค้นเอกสารที่มีอยู่ขณะพิมพ์ (แสดง ID, ชื่อ, version ปัจจุบัน, จำนวน version) เลือก ID เดิมแล้วช่อง Version เติม version ถัดไปให้ตามรูปแบบของเอกสารนั้น (v2 → v3, 002 → 003, rev-7 → rev-8) ส่วน ID ใหม่ได้ v1 และ version ที่ซ้ำจะถูกปฏิเสธพร้อมบอกค่าที่ใช้ได้ ช่องอื่นที่มี suggestion ด้วย: Title, Tags, Snapshot label, คำถามใน Playground, Impact (ID ชุดคำถาม, ข้อความคำถาม), Setup (Base URL, Embedding preset) ดูรายละเอียดที่หัวข้อ 2</td><td class="ok">Solved</td></tr>
+</tbody></table>
+<p class="meta">API ที่เพิ่มสำหรับ CRUD และ insight: <code>PUT /documents/{id}/metadata</code>, <code>POST /deactivations</code>, <code>POST /deletions</code>, <code>PUT /snapshots/{id}/label</code>, <code>DELETE /queries/{id}</code>, <code>GET /graph/overview</code> · SDK ใหม่ <code>versioning/lifecycle.py</code> · backend test ใหม่ 28 ตัว (unit + integration กับ Neo4j จริง)</p>
+<h2>2 · Suggestion ในช่องกรอก (Doc ID + Auto Version)</h2>
+<p>ใช้ component เดียวกันทุกช่อง (<code>ui/suggest.tsx</code>): เป็น combobox ตาม WAI-ARIA ผู้ใช้พิมพ์อะไรก็ได้เสมอ suggestion เป็นทางลัดเท่านั้น ใช้ลูกศรขึ้น/ลงเลือก, Enter ยืนยัน, Esc ปิดเฉพาะ list (dialog ที่ครอบอยู่ไม่ปิดตาม) list เป็น popover ที่ยึดตำแหน่งกับช่องด้วย CSS anchor positioning จึงไม่ถูก drawer หรือ dialog ตัด และพลิกขึ้นด้านบนเองเมื่อที่ด้านล่างไม่พอ</p>
+<table><thead><tr><th>ช่อง</th><th>แหล่งที่มาของคำแนะนำ</th><th>พฤติกรรม</th></tr></thead><tbody>
+<tr><td>Import · Document ID</td><td>ค้นเอกสารที่มีอยู่ขณะพิมพ์ (<code>GET /documents?q=</code>, หน่วง 200ms)</td><td>แต่ละแถวแสดง ID, ชื่อ, <i>current vN · N versions</i> และใต้ช่องบอกว่าเป็นเอกสารเดิม (import นี้เพิ่ม version) หรือเอกสารใหม่</td></tr>
+<tr><td>Import · Version</td><td>version ของเอกสารนั้น (<code>GET /document-versions</code>)</td><td><b>Auto Version</b>: ID เดิมได้ version ถัดไปตามรูปแบบเดิม ID ใหม่ได้ v1 เติมให้เฉพาะตอนช่องว่างหรือยังเป็นค่าที่ระบบเติมไว้ ค่าที่ผู้ใช้พิมพ์เองจะไม่ถูกทับ ถ้า version ซ้ำจะขึ้น error และไม่ให้ submit</td></tr>
+<tr><td>Edit details · Title</td><td>chunk แรกของ version ปัจจุบัน (โหลดตอนโฟกัส)</td><td>บรรทัดที่เป็นหัวเรื่อง โดยข้ามบรรทัด <i>Key: value</i> และหัวข้อที่มีเลขลำดับ ส่วน letterhead ตัวพิมพ์ใหญ่จะอยู่ท้ายและมีแบบ Title Case ให้ด้วย</td></tr>
+<tr><td>Edit details · Tags</td><td>tag ของเอกสารอื่น</td><td>เรียงตามความนิยม (<i>used by N documents</i>) เลือกแล้วเพิ่มเป็น chip</td></tr>
+<tr><td>Snapshots · label (สร้าง/เปลี่ยนชื่อ)</td><td>ID + version + วันที่ และ label ที่เคยใช้</td><td>วันที่ใช้เขตเวลาของผู้ใช้</td></tr>
+<tr><td>Playground · คำถาม</td><td>คำถามใน history</td><td>เปิดเมื่อพิมพ์ 2 ตัวอักษร ปุ่มลูกศรเลื่อน caret ตามปกติเว้นแต่ list เปิดอยู่</td></tr>
+<tr><td>Impact · Question set ID / ข้อความคำถาม</td><td>slug จากชื่อชุด / คำถามที่เคยถามใน Playground</td><td>ID ซ้ำถูกเตือน คำถามที่อยู่ในชุดแล้วไม่แนะนำซ้ำ และ Add question ตั้ง qN ถัดไปให้</td></tr>
+<tr><td>Setup · Base URL / Embedding model</td><td>endpoint ที่รู้จักตาม provider (OpenRouter, OpenAI, Ollama, LM Studio, vLLM) / preset BGE</td><td>ไม่บันทึกจนกด Save candidate เลือก preset แล้ว revision และ dimension เติมให้</td></tr>
+</tbody></table>
+<p class="meta">Graph Explorer มี suggestion ในช่องค้นหาอยู่แล้ว ส่วนช่องที่ตั้งใจไม่ใส่และเหตุผลอยู่ในหัวข้อข้อจำกัดและ <code>design.md</code> (หัวข้อ Field suggestions)</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
+<figure class="shot"><a href="after/suggestions-01-import-existing-ids.png"><img src="after/suggestions-01-import-existing-ids.png" alt="Document ID: โฟกัสแล้วเห็นเอกสารที่มีอยู่ทั้งหมด พร้อม version ปัจจุบันและจำนวน version" loading="lazy"></a><figcaption>Document ID: โฟกัสแล้วเห็นเอกสารที่มีอยู่ทั้งหมด พร้อม version ปัจจุบันและจำนวน version</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-03-import-auto-version.png"><img src="after/suggestions-03-import-auto-version.png" alt="เลือก MQL-APM-002 (มี v1, v2) แล้วช่อง Version เติม v3 ให้ทันที" loading="lazy"></a><figcaption>เลือก MQL-APM-002 (มี v1, v2) แล้วช่อง Version เติม v3 ให้ทันที</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-05-import-duplicate-version.png"><img src="after/suggestions-05-import-duplicate-version.png" alt="พิมพ์ v2 ซึ่งมีอยู่แล้ว: ถูกปฏิเสธและแนะนำ v3" loading="lazy"></a><figcaption>พิมพ์ v2 ซึ่งมีอยู่แล้ว: ถูกปฏิเสธและแนะนำ v3</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-06-edit-title-ideas.png"><img src="after/suggestions-06-edit-title-ideas.png" alt="Title: หัวเรื่องที่พบในเนื้อหาเอกสาร" loading="lazy"></a><figcaption>Title: หัวเรื่องที่พบในเนื้อหาเอกสาร</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-08-snapshot-label-ideas.png"><img src="after/suggestions-08-snapshot-label-ideas.png" alt="Snapshot label: ID + version + วันที่ (เวลาท้องถิ่น) และ label ที่เคยใช้" loading="lazy"></a><figcaption>Snapshot label: ID + version + วันที่ (เวลาท้องถิ่น) และ label ที่เคยใช้</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-09-playground-earlier-questions.png"><img src="after/suggestions-09-playground-earlier-questions.png" alt="Playground: คำถามที่เคยถาม ซึ่งมีคำที่พิมพ์อยู่" loading="lazy"></a><figcaption>Playground: คำถามที่เคยถาม ซึ่งมีคำที่พิมพ์อยู่</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-10-impact-id-and-questions.png"><img src="after/suggestions-10-impact-id-and-questions.png" alt="Impact: ID ตามชื่อชุด และคำถามจาก Playground" loading="lazy"></a><figcaption>Impact: ID ตามชื่อชุด และคำถามจาก Playground</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-11-setup-base-url.png"><img src="after/suggestions-11-setup-base-url.png" alt="Setup: Base URL ที่รู้จักของ provider ที่เลือก" loading="lazy"></a><figcaption>Setup: Base URL ที่รู้จักของ provider ที่เลือก</figcaption></figure>
+</div>
+<h2>3 · ผลการทดสอบ</h2><table><thead><tr><th>ชุดทดสอบ</th><th>ผล</th><th>หลักฐาน</th></tr></thead><tbody>
+<tr><td>Backend unit (pytest, docker)</td><td class="ok">219 passed, 1 skipped</td><td><code><a href="tests/backend-unit.txt">tests/backend-unit.txt</a></code></td></tr>
+<tr><td>Backend integration (Neo4j disposable)</td><td class="ok">92 passed</td><td><code><a href="tests/backend-integration.txt">tests/backend-integration.txt</a></code></td></tr>
+<tr><td>Frontend typecheck (tsc --noEmit)</td><td class="ok">exit 0</td><td><code><a href="tests/frontend-typecheck.txt">tests/frontend-typecheck.txt</a></code></td></tr>
+<tr><td>Frontend unit (Vitest)</td><td class="ok">107/107 passed · 22 files</td><td><code><a href="tests/frontend-vitest.txt">tests/frontend-vitest.txt</a></code></td></tr>
+<tr><td>Production build (vite)</td><td class="ok">OK · เตือน main chunk 529 kB</td><td><code><a href="tests/frontend-build.txt">tests/frontend-build.txt</a></code></td></tr>
+<tr><td>Browser capture (Playwright + Chrome) บน demo ที่สร้างใหม่</td><td class="ok">8/8 flows passed · 0 console error · 0 HTTP ≥400</td><td><code><a href="results.json">results.json</a></code></td></tr>
+</tbody></table>
+<p class="meta">ไฟล์ log ทั้งหมดอยู่ที่ <code>docs/evidence/sprint-04/tests/</code> ส่วน <code>results.json</code> บันทึกทุก step ทุก console error และทุก HTTP response ที่ ≥400 ของแต่ละ flow ซึ่งรอบสุดท้ายว่างทั้งหมด</p>
+<h2>4 · Before → After</h2>
+<h3>Overview</h3><p>Hero card ประดับ 3 ใบ และ status card 5 ใบ → KPI strip แถวเดียว + health strip + ตารางเอกสาร/queries/jobs ล่าสุด</p><div class="pair">
+<figure class="shot"><a href="before/Overview.png"><img src="before/Overview.png" alt="Before · Overview" loading="lazy"></a><figcaption>Before · Overview</figcaption></figure>
+<figure class="shot"><a href="after/console-pages-01-overview.png"><img src="after/console-pages-01-overview.png" alt="After · Overview" loading="lazy"></a><figcaption>After · Overview</figcaption></figure>
+</div>
+<h3>Documents</h3><p>ฟอร์มยาวเป็นการ์ดเรียงลงมา (สูง 2,884px) → master-detail เห็น list กับรายละเอียดในจอเดียว</p><div class="pair">
+<figure class="shot"><a href="before/Documents.png"><img src="before/Documents.png" alt="Before · Documents" loading="lazy"></a><figcaption>Before · Documents</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-03-renamed.png"><img src="after/documents-crud-03-renamed.png" alt="After · Documents" loading="lazy"></a><figcaption>After · Documents</figcaption></figure>
+</div>
+<h3>Graph Explorer</h3><p>SVG แบบนิ่ง ไม่มีข้อมูลเชิงลึก → canvas WebGL + insights rail + inspector</p><div class="pair">
+<figure class="shot"><a href="before/Explorer.png"><img src="before/Explorer.png" alt="Before · Graph Explorer" loading="lazy"></a><figcaption>Before · Graph Explorer</figcaption></figure>
+<figure class="shot"><a href="after/graph-explorer-03-select-entity.png"><img src="after/graph-explorer-03-select-entity.png" alt="After · Graph Explorer" loading="lazy"></a><figcaption>After · Graph Explorer</figcaption></figure>
+</div>
+<h3>Playground</h3><p>ฟอร์ม query กับผลลัพธ์เป็นการ์ดต่อกัน → 3 pane: history | thread | evidence</p><div class="pair">
+<figure class="shot"><a href="before/Playground.png"><img src="before/Playground.png" alt="Before · Playground" loading="lazy"></a><figcaption>Before · Playground</figcaption></figure>
+<figure class="shot"><a href="after/playground-03-citation.png"><img src="after/playground-03-citation.png" alt="After · Playground" loading="lazy"></a><figcaption>After · Playground</figcaption></figure>
+</div>
+<h3>Activity</h3><p>การ์ด job → ตาราง + detail pane (เปิด job ล่าสุดให้อัตโนมัติ)</p><div class="pair">
+<figure class="shot"><a href="before/Activity.png"><img src="before/Activity.png" alt="Before · Activity" loading="lazy"></a><figcaption>Before · Activity</figcaption></figure>
+<figure class="shot"><a href="after/console-pages-02-activity.png"><img src="after/console-pages-02-activity.png" alt="After · Activity" loading="lazy"></a><figcaption>After · Activity</figcaption></figure>
+</div>
+<h3>Document Inspector</h3><p>ข้อความ chunk + facts แสดงเป็นตาราง พร้อม evidence</p><div class="pair">
+<figure class="shot"><a href="before/Inspector.png"><img src="before/Inspector.png" alt="Before · Document Inspector" loading="lazy"></a><figcaption>Before · Document Inspector</figcaption></figure>
+<figure class="shot"><a href="after/document-inspector-01-chunk.png"><img src="after/document-inspector-01-chunk.png" alt="After · Document Inspector" loading="lazy"></a><figcaption>After · Document Inspector</figcaption></figure>
+</div>
+<h3>Impact</h3><p>ปรับ layout และ style ให้เป็นระบบเดียวกัน (ยังไม่ได้ redesign ดูข้อจำกัด)</p><div class="pair">
+<figure class="shot"><a href="before/Impact.png"><img src="before/Impact.png" alt="Before · Impact" loading="lazy"></a><figcaption>Before · Impact</figcaption></figure>
+<figure class="shot"><a href="after/console-pages-03-impact.png"><img src="after/console-pages-03-impact.png" alt="After · Impact" loading="lazy"></a><figcaption>After · Impact</figcaption></figure>
+</div>
+<h2>5 · Footage (วิดีโอการใช้งานจริง)</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(480px,1fr))">
+<figure class="shot"><video controls preload="metadata" src="footage/documents-crud.webm"></video><figcaption><b>Documents CRUD</b> · 30s · เลือกเอกสาร → แก้ชื่อ/คำอธิบาย/tags → ลบ version → deactivate → ค้นด้วยชื่อใหม่ → ลบทั้งเอกสาร (พิมพ์ ID) → import เอกสารใหม่ผ่าน drawer แล้ว activate → แก้ label ของ snapshot</figcaption></figure>
+<figure class="shot"><video controls preload="metadata" src="footage/graph-explorer.webm"></video><figcaption><b>Graph Explorer</b> · 29s · ภาพรวม → pan/zoom → เลือก entity → ลาก node แล้วปักหมุด → สีตาม community → filter ตาม type → double-click ขยาย → ค้นหา</figcaption></figure>
+<figure class="shot"><video controls preload="metadata" src="footage/document-inspector.webm"></video><figcaption><b>Document Inspector</b> · 4s · เปิด chunk จาก deep link แล้วดู facts</figcaption></figure>
+<figure class="shot"><video controls preload="metadata" src="footage/playground.webm"></video><figcaption><b>Playground</b> · 13s · หน้าว่าง → เปิด run ที่บันทึกไว้ → คลิก citation → แท็บ Facts/Sources → รัน query ใหม่ (fixture model) → ลบ run</figcaption></figure>
+<figure class="shot"><video controls preload="metadata" src="footage/suggestions.webm"></video><figcaption><b>Field suggestions</b> · 17s · Document ID แนะนำ ID เดิม → กรองตามที่พิมพ์ → เลือก ID เดิมแล้ว version ถัดไปเติมให้ → ID ใหม่ได้ v1 → version ซ้ำถูกปฏิเสธ → Title/Tags/Snapshot label → คำถามเดิมใน Playground → Impact → Setup Base URL</figcaption></figure>
+</div>
+<h2>6 · ทุก step ที่ทดสอบใน browser</h2>
+<details open><summary>Documents CRUD · 13 steps · 1440x900 · passed · errors 0</summary><p class="meta">เลือกเอกสาร → แก้ชื่อ/คำอธิบาย/tags → ลบ version → deactivate → ค้นด้วยชื่อใหม่ → ลบทั้งเอกสาร (พิมพ์ ID) → import เอกสารใหม่ผ่าน drawer แล้ว activate → แก้ label ของ snapshot</p><div class="grid">
+<figure class="shot"><a href="after/documents-crud-01-select-document.png"><img src="after/documents-crud-01-select-document.png" alt="1. Master list on the left, selected document with versions on the right" loading="lazy"></a><figcaption>1. Master list on the left, selected document with versions on the right</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-02-edit-details-dialog.png"><img src="after/documents-crud-02-edit-details-dialog.png" alt="2. Rename = edit the display title; the document ID stays immutable" loading="lazy"></a><figcaption>2. Rename = edit the display title; the document ID stays immutable</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-03-renamed.png"><img src="after/documents-crud-03-renamed.png" alt="3. Title, description and tags saved through a durable job" loading="lazy"></a><figcaption>3. Title, description and tags saved through a durable job</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-04-delete-version-confirm.png"><img src="after/documents-crud-04-delete-version-confirm.png" alt="4. Blast radius listed; Cancel is focused" loading="lazy"></a><figcaption>4. Blast radius listed; Cancel is focused</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-05-version-deleted.png"><img src="after/documents-crud-05-version-deleted.png" alt="5. v1 removed; current v2 kept" loading="lazy"></a><figcaption>5. v1 removed; current v2 kept</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-06-deactivate-confirm.png"><img src="after/documents-crud-06-deactivate-confirm.png" alt="6. deactivate-confirm" loading="lazy"></a><figcaption>6. deactivate-confirm</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-07-deactivated.png"><img src="after/documents-crud-07-deactivated.png" alt="7. Removed from the current corpus, data kept" loading="lazy"></a><figcaption>7. Removed from the current corpus, data kept</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-08-search-by-title.png"><img src="after/documents-crud-08-search-by-title.png" alt="8. Search matches the new display title" loading="lazy"></a><figcaption>8. Search matches the new display title</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-09-delete-document-confirm.png"><img src="after/documents-crud-09-delete-document-confirm.png" alt="9. Danger dialog: what will be removed, Deactivate instead, type the ID" loading="lazy"></a><figcaption>9. Danger dialog: what will be removed, Deactivate instead, type the ID</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-10-document-deleted.png"><img src="after/documents-crud-10-document-deleted.png" alt="10. Document removed from the list" loading="lazy"></a><figcaption>10. Document removed from the list</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-11-import-drawer.png"><img src="after/documents-crud-11-import-drawer.png" alt="11. Upload → preview chunks → name the version → import" loading="lazy"></a><figcaption>11. Upload → preview chunks → name the version → import</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-12-imported-and-activated.png"><img src="after/documents-crud-12-imported-and-activated.png" alt="12. New document imported and activated" loading="lazy"></a><figcaption>12. New document imported and activated</figcaption></figure>
+<figure class="shot"><a href="after/documents-crud-13-snapshot-label.png"><img src="after/documents-crud-13-snapshot-label.png" alt="13. Snapshot labels are editable inline" loading="lazy"></a><figcaption>13. Snapshot labels are editable inline</figcaption></figure>
+</div></details>
+<details><summary>Graph Explorer · 8 steps · 1440x900 · passed · errors 0</summary><p class="meta">ภาพรวม → pan/zoom → เลือก entity → ลาก node แล้วปักหมุด → สีตาม community → filter ตาม type → double-click ขยาย → ค้นหา</p><div class="grid">
+<figure class="shot"><a href="after/graph-explorer-01-overview.png"><img src="after/graph-explorer-01-overview.png" alt="1. Insights rail + WebGL canvas (round nodes, size = degree, color = type)" loading="lazy"></a><figcaption>1. Insights rail + WebGL canvas (round nodes, size = degree, color = type)</figcaption></figure>
+<figure class="shot"><a href="after/graph-explorer-02-pan-zoom.png"><img src="after/graph-explorer-02-pan-zoom.png" alt="2. Pan by dragging the background, zoom with the wheel" loading="lazy"></a><figcaption>2. Pan by dragging the background, zoom with the wheel</figcaption></figure>
+<figure class="shot"><a href="after/graph-explorer-03-select-entity.png"><img src="after/graph-explorer-03-select-entity.png" alt="3. Inspector: metrics, relations grouped by type, evidence with source links" loading="lazy"></a><figcaption>3. Inspector: metrics, relations grouped by type, evidence with source links</figcaption></figure>
+<figure class="shot"><a href="after/graph-explorer-04-drag-pin.png"><img src="after/graph-explorer-04-drag-pin.png" alt="4. Only the dragged node moved and is pinned (Release pins enabled: true)" loading="lazy"></a><figcaption>4. Only the dragged node moved and is pinned (Release pins enabled: true)</figcaption></figure>
+<figure class="shot"><a href="after/graph-explorer-05-communities.png"><img src="after/graph-explorer-05-communities.png" alt="5. Louvain communities computed in the browser" loading="lazy"></a><figcaption>5. Louvain communities computed in the browser</figcaption></figure>
+<figure class="shot"><a href="after/graph-explorer-06-filter-person.png"><img src="after/graph-explorer-06-filter-person.png" alt="6. Clicking a type in the rail filters the canvas to that type" loading="lazy"></a><figcaption>6. Clicking a type in the rail filters the canvas to that type</figcaption></figure>
+<figure class="shot"><a href="after/graph-explorer-07-expand.png"><img src="after/graph-explorer-07-expand.png" alt="7. Double-click expands neighbors (merged without duplicates). Before: Showing 11 entities and 0 links. → Added 4 entities and 4 relationships around Natthaya Boonsri." loading="lazy"></a><figcaption>7. Double-click expands neighbors (merged without duplicates). Before: Showing 11 entities and 0 links. → Added 4 entities and 4 relationships around Natthaya Boonsri.</figcaption></figure>
+<figure class="shot"><a href="after/graph-explorer-08-search.png"><img src="after/graph-explorer-08-search.png" alt="8. Search finds entities on the canvas and in the corpus" loading="lazy"></a><figcaption>8. Search finds entities on the canvas and in the corpus</figcaption></figure>
+</div></details>
+<details><summary>Document Inspector · 1 steps · 1440x900 · passed · errors 0</summary><p class="meta">เปิด chunk จาก deep link แล้วดู facts</p><div class="grid">
+<figure class="shot"><a href="after/document-inspector-01-chunk.png"><img src="after/document-inspector-01-chunk.png" alt="1. Chunk text with extracted facts as a table" loading="lazy"></a><figcaption>1. Chunk text with extracted facts as a table</figcaption></figure>
+</div></details>
+<details><summary>Playground · 8 steps · 1440x900 · passed · errors 0</summary><p class="meta">หน้าว่าง → เปิด run ที่บันทึกไว้ → คลิก citation → แท็บ Facts/Sources → รัน query ใหม่ (fixture model) → ลบ run</p><div class="grid">
+<figure class="shot"><a href="after/playground-01-empty.png"><img src="after/playground-01-empty.png" alt="1. History rail, thread with example questions, docked composer" loading="lazy"></a><figcaption>1. History rail, thread with example questions, docked composer</figcaption></figure>
+<figure class="shot"><a href="after/playground-02-saved-run.png"><img src="after/playground-02-saved-run.png" alt="2. Saved run: question, metadata, answer with citation chips, evidence panel" loading="lazy"></a><figcaption>2. Saved run: question, metadata, answer with citation chips, evidence panel</figcaption></figure>
+<figure class="shot"><a href="after/playground-03-citation.png"><img src="after/playground-03-citation.png" alt="3. A citation chip selects its chunk in the evidence panel" loading="lazy"></a><figcaption>3. A citation chip selects its chunk in the evidence panel</figcaption></figure>
+<figure class="shot"><a href="after/playground-04-facts.png"><img src="after/playground-04-facts.png" alt="4. Extracted facts as a table, not JSON" loading="lazy"></a><figcaption>4. Extracted facts as a table, not JSON</figcaption></figure>
+<figure class="shot"><a href="after/playground-05-sources.png"><img src="after/playground-05-sources.png" alt="5. sources" loading="lazy"></a><figcaption>5. sources</figcaption></figure>
+<figure class="shot"><a href="after/playground-06-new-run.png"><img src="after/playground-06-new-run.png" alt="6. New run executed by the worker (fixture model, no provider call)" loading="lazy"></a><figcaption>6. New run executed by the worker (fixture model, no provider call)</figcaption></figure>
+<figure class="shot"><a href="after/playground-07-delete-run-confirm.png"><img src="after/playground-07-delete-run-confirm.png" alt="7. delete-run-confirm" loading="lazy"></a><figcaption>7. delete-run-confirm</figcaption></figure>
+<figure class="shot"><a href="after/playground-08-run-deleted.png"><img src="after/playground-08-run-deleted.png" alt="8. Removed from history; the job stays in Activity" loading="lazy"></a><figcaption>8. Removed from history; the job stays in Activity</figcaption></figure>
+</div></details>
+<details><summary>Field suggestions · 11 steps · 1440x900 · passed · errors 0</summary><p class="meta">Document ID แนะนำ ID เดิม → กรองตามที่พิมพ์ → เลือก ID เดิมแล้ว version ถัดไปเติมให้ → ID ใหม่ได้ v1 → version ซ้ำถูกปฏิเสธ → Title/Tags/Snapshot label → คำถามเดิมใน Playground → Impact → Setup Base URL</p><div class="grid">
+<figure class="shot"><a href="after/suggestions-01-import-existing-ids.png"><img src="after/suggestions-01-import-existing-ids.png" alt="1. Focusing Document ID lists existing documents with title, current version and version count" loading="lazy"></a><figcaption>1. Focusing Document ID lists existing documents with title, current version and version count</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-02-import-filtered.png"><img src="after/suggestions-02-import-filtered.png" alt="2. Typing filters by ID or title; arrow keys highlight a suggestion" loading="lazy"></a><figcaption>2. Typing filters by ID or title; arrow keys highlight a suggestion</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-03-import-auto-version.png"><img src="after/suggestions-03-import-auto-version.png" alt="3. Choosing an existing ID fills the next free version (v1, v2 exist → v3)" loading="lazy"></a><figcaption>3. Choosing an existing ID fills the next free version (v1, v2 exist → v3)</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-04-import-new-id.png"><img src="after/suggestions-04-import-new-id.png" alt="4. A new ID gets v1; the automatic version follows the ID until you edit it" loading="lazy"></a><figcaption>4. A new ID gets v1; the automatic version follows the ID until you edit it</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-05-import-duplicate-version.png"><img src="after/suggestions-05-import-duplicate-version.png" alt="5. An existing version is rejected before submitting, with the next free label" loading="lazy"></a><figcaption>5. An existing version is rejected before submitting, with the next free label</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-06-edit-title-ideas.png"><img src="after/suggestions-06-edit-title-ideas.png" alt="6. Title suggestions come from the opening lines of the document (ALL-CAPS also offered in title case)" loading="lazy"></a><figcaption>6. Title suggestions come from the opening lines of the document (ALL-CAPS also offered in title case)</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-07-edit-tag-ideas.png"><img src="after/suggestions-07-edit-tag-ideas.png" alt="7. Tag suggestions: tags already used on other documents, most used first" loading="lazy"></a><figcaption>7. Tag suggestions: tags already used on other documents, most used first</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-08-snapshot-label-ideas.png"><img src="after/suggestions-08-snapshot-label-ideas.png" alt="8. Snapshot label: one built from the document, version and date, plus labels used before" loading="lazy"></a><figcaption>8. Snapshot label: one built from the document, version and date, plus labels used before</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-09-playground-earlier-questions.png"><img src="after/suggestions-09-playground-earlier-questions.png" alt="9. Composer offers earlier questions that contain what you type" loading="lazy"></a><figcaption>9. Composer offers earlier questions that contain what you type</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-10-impact-id-and-questions.png"><img src="after/suggestions-10-impact-id-and-questions.png" alt="10. Question set ID follows the name; question text offers questions asked in the Playground" loading="lazy"></a><figcaption>10. Question set ID follows the name; question text offers questions asked in the Playground</figcaption></figure>
+<figure class="shot"><a href="after/suggestions-11-setup-base-url.png"><img src="after/suggestions-11-setup-base-url.png" alt="11. Base URL suggestions for the chosen provider (nothing is saved until Save candidate)" loading="lazy"></a><figcaption>11. Base URL suggestions for the chosen provider (nothing is saved until Save candidate)</figcaption></figure>
+</div></details>
+<details><summary>Console pages · 6 steps · 1440x900 · passed · errors 0</summary><p class="meta">Overview, Activity, Impact, Setup, Developer และ Activity detail</p><div class="grid">
+<figure class="shot"><a href="after/console-pages-01-overview.png"><img src="after/console-pages-01-overview.png" alt="1. overview" loading="lazy"></a><figcaption>1. overview</figcaption></figure>
+<figure class="shot"><a href="after/console-pages-02-activity.png"><img src="after/console-pages-02-activity.png" alt="2. activity" loading="lazy"></a><figcaption>2. activity</figcaption></figure>
+<figure class="shot"><a href="after/console-pages-03-impact.png"><img src="after/console-pages-03-impact.png" alt="3. impact" loading="lazy"></a><figcaption>3. impact</figcaption></figure>
+<figure class="shot"><a href="after/console-pages-04-setup.png"><img src="after/console-pages-04-setup.png" alt="4. setup" loading="lazy"></a><figcaption>4. setup</figcaption></figure>
+<figure class="shot"><a href="after/console-pages-05-developer.png"><img src="after/console-pages-05-developer.png" alt="5. developer" loading="lazy"></a><figcaption>5. developer</figcaption></figure>
+<figure class="shot"><a href="after/console-pages-06-activity-detail.png"><img src="after/console-pages-06-activity-detail.png" alt="6. Job list + selected job detail with saved receipt" loading="lazy"></a><figcaption>6. Job list + selected job detail with saved receipt</figcaption></figure>
+</div></details>
+<details><summary>Tablet 768×1024 · 4 steps · 768x1024 · passed · errors 0</summary><p class="meta">Sidebar ย่อเหลือ icon rail 60px</p><div class="grid">
+<figure class="shot"><a href="after/responsive-768-01-overview.png"><img src="after/responsive-768-01-overview.png" alt="1. overview" loading="lazy"></a><figcaption>1. overview</figcaption></figure>
+<figure class="shot"><a href="after/responsive-768-02-documents.png"><img src="after/responsive-768-02-documents.png" alt="2. documents" loading="lazy"></a><figcaption>2. documents</figcaption></figure>
+<figure class="shot"><a href="after/responsive-768-03-explorer.png"><img src="after/responsive-768-03-explorer.png" alt="3. explorer" loading="lazy"></a><figcaption>3. explorer</figcaption></figure>
+<figure class="shot"><a href="after/responsive-768-04-playground.png"><img src="after/responsive-768-04-playground.png" alt="4. playground" loading="lazy"></a><figcaption>4. playground</figcaption></figure>
+</div></details>
+<details><summary>Phone 390×844 · 4 steps · 390x844 · passed · errors 0</summary><p class="meta">เมนูแบบ popover, pane เรียงต่อกันในแนวตั้ง, canvas ขึ้นก่อน insights</p><div class="grid">
+<figure class="shot"><a href="after/responsive-390-01-overview.png"><img src="after/responsive-390-01-overview.png" alt="1. overview" loading="lazy"></a><figcaption>1. overview</figcaption></figure>
+<figure class="shot"><a href="after/responsive-390-02-documents.png"><img src="after/responsive-390-02-documents.png" alt="2. documents" loading="lazy"></a><figcaption>2. documents</figcaption></figure>
+<figure class="shot"><a href="after/responsive-390-03-explorer.png"><img src="after/responsive-390-03-explorer.png" alt="3. explorer" loading="lazy"></a><figcaption>3. explorer</figcaption></figure>
+<figure class="shot"><a href="after/responsive-390-04-playground.png"><img src="after/responsive-390-04-playground.png" alt="4. playground" loading="lazy"></a><figcaption>4. playground</figcaption></figure>
+</div></details>
+<h2>7 · Responsive</h2><div class="phone">
+<figure class="shot"><a href="after/responsive-768-02-documents.png"><img src="after/responsive-768-02-documents.png" alt="Tablet 768px · icon rail, ตาราง versions พอดี pane" loading="lazy"></a><figcaption>Tablet 768px · icon rail, ตาราง versions พอดี pane</figcaption></figure>
+<figure class="shot"><a href="after/responsive-390-03-explorer.png"><img src="after/responsive-390-03-explorer.png" alt="Phone 390px · canvas ขึ้นก่อน insights" loading="lazy"></a><figcaption>Phone 390px · canvas ขึ้นก่อน insights</figcaption></figure>
+</div>
+<h2>8 · Review ร่วมกับ Gemini</h2>
+<p>Gemini 4 Neon (High) ทำงานผ่าน <code>orca agent send/wait</code> แบบ read-only ทุกข้อเสนอถูกตรวจกับโค้ดและ screenshot จริงก่อนลงมือ ส่วนเหตุผลที่รับหรือไม่รับแต่ละข้ออยู่ใน <code>docs/architecture/graphen-studio/sprint-04/design.md</code></p>
+<table><thead><tr><th>รอบ</th><th>หัวข้อ</th><th>ผล / การตัดสินใจ</th><th>ไฟล์</th></tr></thead><tbody>
+<tr><td>Round 0</td><td>วิจารณ์ UI เดิม</td><td>ระบุปัญหา: card ประดับ, status ซ้ำ, โทน AI-SaaS, ไม่มีลำดับความสำคัญ</td><td><code><a href="reviews/gemini-00-earlier-ui-critique.md">reviews/gemini-00-earlier-ui-critique.md</a></code></td></tr>
+<tr><td>Round 1</td><td>Reference research + spec</td><td>ศึกษา Neo4j Bloom/Workspace, Memgraph Lab, Linkurious, Kuzu Explorer, GraphXR, OpenAI Playground, LangSmith, Dify, Flowise, GraphRAG แล้วเสนอ spec ซึ่งรับมาเกือบทั้งหมด ยกเว้นข้อห้ามลบ version ที่อยู่ใน snapshot (เพราะจะทำให้แทบทุก version ลบไม่ได้) จึงเปลี่ยนเป็นลบแบบ cascade และแสดงจำนวน snapshot ที่จะหายไปแทน</td><td><code><a href="reviews/gemini-01-reference-research.md">reviews/gemini-01-reference-research.md</a></code></td></tr>
+<tr><td>Round 2</td><td>Review foundation (CSS, ui kit, shell)</td><td>แก้ตาม: focus ring ของเมนู, anchor ของ popover ต่อ instance, autofocus ใน dialog, ห้ามปิด dialog ระหว่าง busy, contrast, tabs aria-controls · ไม่แก้ 3 ข้อพร้อมเหตุผล (ดู design.md)</td><td><code><a href="reviews/gemini-02-foundation-review.md">reviews/gemini-02-foundation-review.md</a></code></td></tr>
+<tr><td>Round 3</td><td>Review UI ที่ทำเสร็จจาก screenshot จริง</td><td>ตัดสินว่า 4 ข้อร้องเรียน <b>Solved ทั้งหมด</b> · แก้ตาม: worker แสดงซ้ำ, ตาราง versions ล้นที่ 768px, ปุ่มไม่สม่ำเสมอ, ID ซ้ำ, composer สูงเกิน, edge label ทับชื่อ node, หัวข้อ Corpus ซ้ำ, ตัวเลข 78 กับ 60 ที่ดูขัดกัน, mobile canvas อยู่ล่าง, unknown → not checked, คำ US English, Activity เปิด job อัตโนมัติ · ไม่แก้ 3 ข้อพร้อมเหตุผล · 404 หาสาเหตุจริงเองแล้วแก้ที่ต้นเหตุ</td><td><code><a href="reviews/gemini-03-implemented-ui-review.md">reviews/gemini-03-implemented-ui-review.md</a></code></td></tr>
+</tbody></table>
+<h2>9 · Bug ที่เจอและแก้ระหว่างตรวจสอบ</h2><table><thead><tr><th>Bug</th><th>สาเหตุและการแก้</th></tr></thead><tbody>
+<tr><td>Sigma crash ตอนขยาย node</td><td><code>updateEachNodeAttributes</code> ที่ส่ง attribute hints ทำให้ข้ามการ index node ใหม่ แล้ว throw "node … can't be repaint" จึงเอา hints ออก</td></tr>
+<tr><td>404 หลัง import (ตรวจพบตอน capture)</td><td>เมื่อ log URL ของ response ที่ fail จึงเห็นว่าเป็น <code>GET /document-versions?document_id=MQL-QAN-099</code> คือเอกสารที่เพิ่งกด import แต่ยังไม่มีอยู่จริง แก้ให้โหลด versions หลัง catalogue ยืนยันว่ามีเอกสารแล้ว มี regression test ที่ fail บนโค้ดเดิม</td></tr>
+<tr><td>Race หลังลบเอกสาร</td><td>auto-select อาจเลือกเอกสารที่เพิ่งลบซ้ำจาก list เก่า แก้โดยตัดออกจาก list ทันที และ refresh หลังได้ receipt แล้ว มี regression test ที่ fail บนโค้ดเดิม</td></tr>
+<tr><td>Label ของ node ที่เลือกหาย</td><td>backdrop ของ selected node ทับ label จึงเอา backdropVisibility ออก</td></tr>
+<tr><td>Node ที่ไม่มีความสัมพันธ์ถูกดันออกไปไกล</td><td>เปิด strongGravityMode ของ ForceAtlas2</td></tr>
+<tr><td>วันที่ใน label ที่แนะนำของ snapshot ช้าไป 1 วัน (เจอตอนตรวจ screenshot)</td><td>ใช้ <code>toISOString().slice(0, 10)</code> ซึ่งเป็นวันที่ UTC ตอน 02:46 เวลาไทยจึงได้วันที่ 12 แทน 13 แก้เป็น <code>localDay()</code> ตามเขตเวลาของผู้ใช้ พร้อม unit test</td></tr>
+<tr><td>แถวคำถามใน Impact ไม่ตรงแนว</td><td>ช่องข้อความคำถามกลายเป็น textarea 2 บรรทัด และ grid ใช้ <code>align-items:end</code> label สองช่องจึงเหลื่อมกัน เปลี่ยนเป็นชิดบน ส่วนปุ่ม Remove อยู่ล่างเหมือนเดิม</td></tr>
+<tr><td>Worker แสดงซ้ำบน desktop</td><td>กฎ <code>.status-dot</code> override การซ่อน จึงเพิ่ม specificity</td></tr>
+</tbody></table>
+<h2>10 · ข้อจำกัดที่ยังเหลือ</h2><ul>
+<li>Demo ใช้ extractor แบบ deterministic และ fixture model (ไม่เรียก LLM จริง) จึงวัด UI/flow ได้ แต่วัดคุณภาพคำตอบไม่ได้</li>
+<li>Main JS chunk 529 kB (gzip 151 kB) ซึ่ง sigma ถูก lazy-load แยกไว้แล้ว แต่ยังแยก chunk ต่อได้อีก</li>
+<li>หน้า Impact ได้แค่ restyle: ยังเป็น 2 ฟอร์มเรียงกัน และมีปุ่ม Previous/Next (redesign เลื่อนไป)</li>
+<li>ถ้าการลบถูกขัดจังหวะกลางทาง (worker ตาย) อาจเหลือ row ค้างใน Studio DB (ความเสี่ยงฝั่ง backend ที่ยังไม่ได้ปิด)</li>
+<li>Edge label แสดงเฉพาะตอน hover/เลือก edge (ตั้งใจแลกกับความอ่านง่าย) ส่วน relation ของ node ที่เลือกดูได้ใน Inspector</li>
+<li>Suggestion ของ Document ID แสดง 20 รายการแรกจากการค้นบน server (พิมพ์เพิ่มเพื่อกรอง) ส่วน Title แนะนำจาก 12 บรรทัดแรกของ chunk แรกเท่านั้น และ Tags นับจากเอกสารสูงสุด 500 ฉบับ</li>
+<li>ช่องที่ตั้งใจไม่ใส่ suggestion: ช่องพิมพ์ ID ยืนยันการลบ, ช่อง filter/search ที่กรองสดอยู่แล้ว, Model ID, embedding model อื่นนอกจาก preset, ช่องตัวเลข, ชื่อ workspace, description และ API key (เหตุผลอยู่ใน design.md)</li>
+<li>ชุด acceptance แบบ compose (tests/studio/acceptance + studio/frontend/tests/e2e/studio.spec.ts) ยังไม่ได้รันใน Sprint 4 ได้แก้ locator ของช่อง Question ที่กลายเป็น combobox แล้ว แต่ spec นี้เขียนไว้กับ UI ก่อน redesign จึงควรรันและปรับก่อน merge</li>
+<li>งานทั้งหมดยังไม่ได้ commit อยู่บน branch graphen-studio-sprint-04</li>
+</ul>
+<h2>11 · วิธีทำซ้ำ</h2><ul>
+<li>Demo: <code>docs/evidence/sprint-04/fixture/serve_meridian_demo.py</code> (Studio + MeridianDemoAdapter, port 18410) แล้วตามด้วย <code>seed_meridian_demo.py</code> (seed ผ่าน HTTP API จริง)</li>
+<li>Capture: <code>node docs/evidence/sprint-04/fixture/capture.mjs docs/evidence/sprint-04 [flow,…]</code> ซึ่งบันทึก webm, screenshot และ results.json</li>
+<li>Frontend: <code>cd studio/frontend &amp;&amp; npx tsc --noEmit -p . &amp;&amp; npx vitest run &amp;&amp; npm run build</code></li>
+</ul></main></body></html>

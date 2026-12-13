@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /home/kantinan/programming/Graphen/studio/frontend
+
+
+ Test Files  22 passed (22)
+      Tests  107 passed (107)
+   Start at  02:52:24
+   Duration  14.48s (transform 19.18s, setup 10.32s, import 25.46s, tests 61.65s, environment 45.80s)
+
+exit 0

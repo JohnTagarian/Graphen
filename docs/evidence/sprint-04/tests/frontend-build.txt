@@ -1,0 +1,22 @@
+
+> graphen-studio-ui@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 118 modules transformed.
+rendering chunks...
+computing gzip size...
+../../src/graphen_studio/web/index.html                                           0.36 kB │ gzip:   0.26 kB
+../../src/graphen_studio/web/assets/index-QZEiNli9.css                           58.67 kB │ gzip:  10.87 kB
+../../src/graphen_studio/web/assets/sigma-rendering.esm-WPnoTvWe.js              47.30 kB │ gzip:  12.48 kB
+../../src/graphen_studio/web/assets/sigma.esm-BnaWp5xt.js                       137.48 kB │ gzip:  36.99 kB
+../../src/graphen_studio/web/assets/edge-data-texture-ad3ff336.esm-CsgrKLr0.js  250.44 kB │ gzip:  66.54 kB
+../../src/graphen_studio/web/assets/index-CHjs3AhE.js                           528.64 kB │ gzip: 150.76 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.43s
+exit 0

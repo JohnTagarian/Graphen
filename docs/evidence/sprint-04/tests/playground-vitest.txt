@@ -1,0 +1,37 @@
+# Sprint 4 Playground redesign (D4) - unit test evidence
+# 2026-12-12T17:05:09Z · branch graphen-studio-sprint-04 · studio/frontend
+
+$ npx tsc --noEmit -p .
+  no errors
+
+$ npx vitest run src/features/playground --reporter=verbose
+
+ RUN  v4.1.12 /home/kantinan/programming/Graphen/studio/frontend
+
+ ✓ src/features/playground/lib.test.ts > treats DELETE /queries/{id} 204 No Content as success through the real api client 6ms
+ ✓ src/features/playground/lib.test.ts > surfaces HTTP failures from DELETE as ApiError 2ms
+ ✓ src/features/playground/lib.test.ts > aggregates distinct facts and document versions in rank order 1ms
+ ✓ src/features/playground/EvidencePanel.test.tsx > shows an empty state before any run is open 184ms
+ ✓ src/features/playground/EvidencePanel.test.tsx > lists ranked chunks with score and source, and expands the selected one with Inspect links 215ms
+ ✓ src/features/playground/EvidencePanel.test.tsx > renders extracted facts as a de-duplicated table, not JSON, and links each fact to its chunk 152ms
+ ✓ src/features/playground/EvidencePanel.test.tsx > lists the distinct document versions behind the result 35ms
+ ✓ src/features/playground/EvidencePanel.test.tsx > verifies an occurrence against its original file and page 102ms
+ ✓ src/features/playground/EvidencePanel.test.tsx > ignores a source response after selecting a different chunk 61ms
+ ✓ src/features/playground/index.test.tsx > opens a saved run from history; changing the composer never reruns or rewrites it 601ms
+ ✓ src/features/playground/index.test.tsx > restores the run named in the URL and shows its metadata 89ms
+ ✓ src/features/playground/index.test.tsx > pages, filters and highlights the history rail 1274ms
+ ✓ src/features/playground/index.test.tsx > deletes a query from history only after confirmation, then refreshes and selects the next run 323ms
+ ✓ src/features/playground/index.test.tsx > keeps the confirmation open with the error when deletion fails 122ms
+ ✓ src/features/playground/index.test.tsx > gates submission on the cost acknowledgement and sends the composer body 207ms
+ ✓ src/features/playground/index.test.tsx > runs chunks-only retrieval without the cost acknowledgement and stays disabled until ready 83ms
+ ✓ src/features/playground/index.test.tsx > shows submission errors as alerts 52ms
+ ✓ src/features/playground/index.test.tsx > opens the saved execution when the submitted job completes and refreshes history 168ms
+ ✓ src/features/playground/index.test.tsx > renders the answer as paragraphs whose citation chips select evidence; unknown citations and HTML stay text 227ms
+ ✓ src/features/playground/index.test.tsx > shows a no-evidence result with its heading 49ms
+ ✓ src/features/playground/index.test.tsx > fills the composer from an example question and starts a new query from history 120ms
+ ✓ src/features/playground/index.test.tsx > loads more snapshots for the composer 226ms
+
+ Test Files  3 passed (3)
+      Tests  22 passed (22)
+   Start at  00:04:53
+   Duration  4.65s (transform 557ms, setup 405ms, import 746ms, tests 4.32s, environment 1.42s)

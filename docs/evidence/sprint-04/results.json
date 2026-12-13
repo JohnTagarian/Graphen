@@ -1,0 +1,357 @@
+{
+ "documents-crud": {
+  "status": "passed",
+  "failure": "",
+  "errors": [],
+  "steps": [
+   {
+    "file": "documents-crud-01-select-document.png",
+    "label": "select-document",
+    "note": "Master list on the left, selected document with versions on the right"
+   },
+   {
+    "file": "documents-crud-02-edit-details-dialog.png",
+    "label": "edit-details-dialog",
+    "note": "Rename = edit the display title; the document ID stays immutable"
+   },
+   {
+    "file": "documents-crud-03-renamed.png",
+    "label": "renamed",
+    "note": "Title, description and tags saved through a durable job"
+   },
+   {
+    "file": "documents-crud-04-delete-version-confirm.png",
+    "label": "delete-version-confirm",
+    "note": "Blast radius listed; Cancel is focused"
+   },
+   {
+    "file": "documents-crud-05-version-deleted.png",
+    "label": "version-deleted",
+    "note": "v1 removed; current v2 kept"
+   },
+   {
+    "file": "documents-crud-06-deactivate-confirm.png",
+    "label": "deactivate-confirm",
+    "note": ""
+   },
+   {
+    "file": "documents-crud-07-deactivated.png",
+    "label": "deactivated",
+    "note": "Removed from the current corpus, data kept"
+   },
+   {
+    "file": "documents-crud-08-search-by-title.png",
+    "label": "search-by-title",
+    "note": "Search matches the new display title"
+   },
+   {
+    "file": "documents-crud-09-delete-document-confirm.png",
+    "label": "delete-document-confirm",
+    "note": "Danger dialog: what will be removed, Deactivate instead, type the ID"
+   },
+   {
+    "file": "documents-crud-10-document-deleted.png",
+    "label": "document-deleted",
+    "note": "Document removed from the list"
+   },
+   {
+    "file": "documents-crud-11-import-drawer.png",
+    "label": "import-drawer",
+    "note": "Upload → preview chunks → name the version → import"
+   },
+   {
+    "file": "documents-crud-12-imported-and-activated.png",
+    "label": "imported-and-activated",
+    "note": "New document imported and activated"
+   },
+   {
+    "file": "documents-crud-13-snapshot-label.png",
+    "label": "snapshot-label",
+    "note": "Snapshot labels are editable inline"
+   }
+  ],
+  "seconds": 30,
+  "viewport": "1440x900",
+  "video": "footage/documents-crud.webm"
+ },
+ "graph-explorer": {
+  "status": "passed",
+  "failure": "",
+  "errors": [],
+  "steps": [
+   {
+    "file": "graph-explorer-01-overview.png",
+    "label": "overview",
+    "note": "Insights rail + WebGL canvas (round nodes, size = degree, colour = type)"
+   },
+   {
+    "file": "graph-explorer-02-pan-zoom.png",
+    "label": "pan-zoom",
+    "note": "Pan by dragging the background, zoom with the wheel"
+   },
+   {
+    "file": "graph-explorer-03-select-entity.png",
+    "label": "select-entity",
+    "note": "Inspector: metrics, relations grouped by type, evidence with source links"
+   },
+   {
+    "file": "graph-explorer-04-drag-pin.png",
+    "label": "drag-pin",
+    "note": "Only the dragged node moved and is pinned (Release pins enabled: true)"
+   },
+   {
+    "file": "graph-explorer-05-communities.png",
+    "label": "communities",
+    "note": "Louvain communities computed in the browser"
+   },
+   {
+    "file": "graph-explorer-06-filter-person.png",
+    "label": "filter-person",
+    "note": "Clicking a type in the rail filters the canvas to that type"
+   },
+   {
+    "file": "graph-explorer-07-expand.png",
+    "label": "expand",
+    "note": "Double-click expands neighbours (merged without duplicates). Before: Showing 11 entities and 0 links. → Added 4 entities and 4 relationships around Natthaya Boonsri."
+   },
+   {
+    "file": "graph-explorer-08-search.png",
+    "label": "search",
+    "note": "Search finds entities on the canvas and in the corpus"
+   }
+  ],
+  "seconds": 29,
+  "viewport": "1440x900",
+  "video": "footage/graph-explorer.webm"
+ },
+ "document-inspector": {
+  "status": "passed",
+  "failure": "",
+  "errors": [],
+  "steps": [
+   {
+    "file": "document-inspector-01-chunk.png",
+    "label": "chunk",
+    "note": "Chunk text with extracted facts as a table"
+   }
+  ],
+  "seconds": 4,
+  "viewport": "1440x900",
+  "video": "footage/document-inspector.webm"
+ },
+ "playground": {
+  "status": "passed",
+  "failure": "",
+  "errors": [],
+  "steps": [
+   {
+    "file": "playground-01-empty.png",
+    "label": "empty",
+    "note": "History rail, thread with example questions, docked composer"
+   },
+   {
+    "file": "playground-02-saved-run.png",
+    "label": "saved-run",
+    "note": "Saved run: question, metadata, answer with citation chips, evidence panel"
+   },
+   {
+    "file": "playground-03-citation.png",
+    "label": "citation",
+    "note": "A citation chip selects its chunk in the evidence panel"
+   },
+   {
+    "file": "playground-04-facts.png",
+    "label": "facts",
+    "note": "Extracted facts as a table, not JSON"
+   },
+   {
+    "file": "playground-05-sources.png",
+    "label": "sources",
+    "note": ""
+   },
+   {
+    "file": "playground-06-new-run.png",
+    "label": "new-run",
+    "note": "New run executed by the worker (fixture model, no provider call)"
+   },
+   {
+    "file": "playground-07-delete-run-confirm.png",
+    "label": "delete-run-confirm",
+    "note": ""
+   },
+   {
+    "file": "playground-08-run-deleted.png",
+    "label": "run-deleted",
+    "note": "Removed from history; the job stays in Activity"
+   }
+  ],
+  "seconds": 13,
+  "viewport": "1440x900",
+  "video": "footage/playground.webm"
+ },
+ "console-pages": {
+  "status": "passed",
+  "failure": "",
+  "errors": [],
+  "steps": [
+   {
+    "file": "console-pages-01-overview.png",
+    "label": "overview",
+    "note": ""
+   },
+   {
+    "file": "console-pages-02-activity.png",
+    "label": "activity",
+    "note": ""
+   },
+   {
+    "file": "console-pages-03-impact.png",
+    "label": "impact",
+    "note": ""
+   },
+   {
+    "file": "console-pages-04-setup.png",
+    "label": "setup",
+    "note": ""
+   },
+   {
+    "file": "console-pages-05-developer.png",
+    "label": "developer",
+    "note": ""
+   },
+   {
+    "file": "console-pages-06-activity-detail.png",
+    "label": "activity-detail",
+    "note": "Job list + selected job detail with saved receipt"
+   }
+  ],
+  "seconds": 14,
+  "viewport": "1440x900",
+  "video": null
+ },
+ "responsive-768": {
+  "status": "passed",
+  "failure": "",
+  "errors": [],
+  "steps": [
+   {
+    "file": "responsive-768-01-overview.png",
+    "label": "overview",
+    "note": ""
+   },
+   {
+    "file": "responsive-768-02-documents.png",
+    "label": "documents",
+    "note": ""
+   },
+   {
+    "file": "responsive-768-03-explorer.png",
+    "label": "explorer",
+    "note": ""
+   },
+   {
+    "file": "responsive-768-04-playground.png",
+    "label": "playground",
+    "note": ""
+   }
+  ],
+  "seconds": 11,
+  "viewport": "768x1024",
+  "video": null
+ },
+ "responsive-390": {
+  "status": "passed",
+  "failure": "",
+  "errors": [],
+  "steps": [
+   {
+    "file": "responsive-390-01-overview.png",
+    "label": "overview",
+    "note": ""
+   },
+   {
+    "file": "responsive-390-02-documents.png",
+    "label": "documents",
+    "note": ""
+   },
+   {
+    "file": "responsive-390-03-explorer.png",
+    "label": "explorer",
+    "note": ""
+   },
+   {
+    "file": "responsive-390-04-playground.png",
+    "label": "playground",
+    "note": ""
+   }
+  ],
+  "seconds": 11,
+  "viewport": "390x844",
+  "video": null
+ },
+ "suggestions": {
+  "status": "passed",
+  "failure": "",
+  "errors": [],
+  "steps": [
+   {
+    "file": "suggestions-01-import-existing-ids.png",
+    "label": "import-existing-ids",
+    "note": "Focusing Document ID lists existing documents with title, current version and version count"
+   },
+   {
+    "file": "suggestions-02-import-filtered.png",
+    "label": "import-filtered",
+    "note": "Typing filters by ID or title; arrow keys highlight a suggestion"
+   },
+   {
+    "file": "suggestions-03-import-auto-version.png",
+    "label": "import-auto-version",
+    "note": "Choosing an existing ID fills the next free version (v1, v2 exist → v3)"
+   },
+   {
+    "file": "suggestions-04-import-new-id.png",
+    "label": "import-new-id",
+    "note": "A new ID gets v1; the automatic version follows the ID until you edit it"
+   },
+   {
+    "file": "suggestions-05-import-duplicate-version.png",
+    "label": "import-duplicate-version",
+    "note": "An existing version is rejected before submitting, with the next free label"
+   },
+   {
+    "file": "suggestions-06-edit-title-ideas.png",
+    "label": "edit-title-ideas",
+    "note": "Title suggestions come from the opening lines of the document (ALL-CAPS also offered in title case)"
+   },
+   {
+    "file": "suggestions-07-edit-tag-ideas.png",
+    "label": "edit-tag-ideas",
+    "note": "Tag suggestions: tags already used on other documents, most used first"
+   },
+   {
+    "file": "suggestions-08-snapshot-label-ideas.png",
+    "label": "snapshot-label-ideas",
+    "note": "Snapshot label: one built from the document, version and date, plus labels used before"
+   },
+   {
+    "file": "suggestions-09-playground-earlier-questions.png",
+    "label": "playground-earlier-questions",
+    "note": "Composer offers earlier questions that contain what you type"
+   },
+   {
+    "file": "suggestions-10-impact-id-and-questions.png",
+    "label": "impact-id-and-questions",
+    "note": "Question set ID follows the name; question text offers questions asked in the Playground"
+   },
+   {
+    "file": "suggestions-11-setup-base-url.png",
+    "label": "setup-base-url",
+    "note": "Base URL suggestions for the chosen provider (nothing is saved until Save candidate)"
+   }
+  ],
+  "seconds": 17,
+  "viewport": "1440x900",
+  "video": "footage/suggestions.webm"
+ }
+}

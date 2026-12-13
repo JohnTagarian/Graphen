@@ -1,0 +1,19 @@
+/* Setup: settings sections with an explanation column and a fields column. Tokens only. */
+.set-page { max-inline-size: 1040px; }
+.set-progress { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-5); padding: 0; list-style: none; counter-reset: set-step; }
+.set-progress li { display: inline-flex; align-items: center; gap: var(--space-2); padding: 4px 10px 4px 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: var(--text-sm); counter-increment: set-step; }
+.set-progress li::before { content: counter(set-step); display: grid; inline-size: 20px; block-size: 20px; place-items: center; border-radius: 50%; color: var(--muted); background: var(--hover); font-weight: 600; font-size: var(--text-xs); }
+.set-progress li[data-state="current"] { border-color: var(--accent); }
+.set-progress li[data-state="current"]::before { color: var(--on-accent); background: var(--accent); }
+.set-progress li[data-state="done"]::before { color: var(--success); background: var(--success-tint); }
+.set-progress-state { color: var(--muted); }
+.set-section { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); gap: var(--space-3) var(--space-8); }
+.set-intro h2 { margin-block-end: var(--space-1); }
+.set-intro p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.set-fields { display: grid; gap: var(--space-3); max-inline-size: 40rem; }
+.set-fields p { margin: 0; }
+.set-narrow { flex: 0 1 8rem !important; }
+.set-locked { margin: 0; }
+.set-passed { color: var(--success); font-weight: 500; }
+.set-actions { display: flex; justify-content: flex-end; padding-block: var(--space-4); border-block-start: 1px solid var(--border); }
+@media (max-width: 60rem) { .set-section { grid-template-columns: 1fr; } }

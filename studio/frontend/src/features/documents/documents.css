@@ -1,0 +1,109 @@
+/* Documents workbench (Sprint 4). Tokens only; layout primitives come from style.css. */
+.doc-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Workbench: optional operations strip above the master/detail split. */
+.workbench.doc-workbench { display: flex; flex-direction: column; }
+.doc-workbench > .doc-split { flex: 1; min-block-size: 0; block-size: auto; --split-start: 360px; --split-end: 0px; }
+@media (max-width: 63.999rem) { .doc-workbench > .doc-split { --split-start: 260px; } }
+
+.doc-ops { flex: none; padding: var(--space-2) var(--space-4); border-block-end: 1px solid var(--border); background: var(--surface-2); }
+.doc-ops ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.doc-op { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-3); row-gap: 2px; }
+.doc-op-actions { display: flex; align-items: center; gap: var(--space-2); }
+.doc-op-label { color: var(--heading); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-op .job { min-inline-size: 0; padding-block: 2px; background: var(--surface); }
+.doc-op-receipt { grid-column: 2 / -1; color: var(--muted); font-size: var(--text-sm); }
+
+/* Master list */
+.doc-search { padding: var(--space-2) var(--space-4); border-block-end: 1px solid var(--border); }
+.doc-search input { inline-size: 100%; }
+.doc-list { flex: 1; margin: 0; padding: 0; list-style: none; }
+.doc-option { display: grid; gap: 2px; padding: 10px var(--space-4); border-block-end: 1px solid var(--border); cursor: pointer; }
+.doc-option:hover { background: var(--hover); }
+.doc-option[aria-selected="true"] { background: var(--selected); box-shadow: inset 2px 0 var(--accent); }
+.doc-option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.doc-option-top { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; }
+.doc-option-title { flex: 1; min-inline-size: 0; overflow: hidden; color: var(--heading); font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.doc-option-id { overflow: hidden; color: var(--muted); font: 400 var(--text-sm)/1.4 var(--font-mono); white-space: nowrap; text-overflow: ellipsis; }
+.doc-option-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); color: var(--muted); font-size: var(--text-sm); }
+.doc-pager { position: sticky; inset-block-end: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-block-start: auto; padding: var(--space-2) var(--space-4); border-block-start: 1px solid var(--border); background: var(--surface); }
+
+/* Detail header */
+.doc-head { flex: none; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-5); padding: var(--space-4) var(--space-5); border-block-end: 1px solid var(--border); }
+.doc-head-main { display: grid; flex: 1 1 20rem; gap: var(--space-1); min-inline-size: 0; }
+.doc-head-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.doc-head-title h2 { font-size: var(--text-lg); }
+.doc-head-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.doc-description { max-inline-size: 72ch; margin: var(--space-1) 0 0; color: var(--text); font-size: var(--text-prose); white-space: pre-wrap; }
+.doc-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-1) 0 0; padding: 0; list-style: none; }
+.doc-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+/* Tabs content */
+.doc-detail > .tab-panel { padding: var(--space-4) var(--space-5) var(--space-6); }
+.doc-tab { display: grid; gap: var(--space-3); }
+.doc-tab-intro { max-inline-size: 80ch; margin: 0; }
+.doc-tab-note { margin: 0; }
+.doc-tab-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
+.doc-tab-toolbar .spacer { flex: 1; }
+.doc-row-actions { flex-wrap: nowrap; justify-content: flex-end; gap: var(--space-1); }
+/* The source file name sits under the version label (one column fewer, so actions fit at tablet widths). */
+.doc-version-cell .cell-sub { max-inline-size: 16rem; }
+@media (max-width: 63.999rem) {
+  .doc-version-cell .cell-sub { max-inline-size: 10rem; }
+}
+.doc-pager-inline { justify-content: flex-start; }
+
+.doc-capture { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2); }
+.doc-capture .field { inline-size: 16rem; }
+.doc-label-view { display: flex; align-items: center; gap: var(--space-2); }
+.doc-rename { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.doc-rename .suggest { inline-size: 14rem; }
+.doc-rename input { min-block-size: var(--control-sm); }
+.doc-rename-error { flex-basis: 100%; margin: 0; font-size: var(--text-sm); }
+
+.doc-alternative { justify-content: space-between; }
+
+/* Edit details dialog */
+dialog.doc-edit-dialog { inline-size: min(34rem, calc(100vw - 2rem)); }
+.doc-tags-field { display: grid; gap: 4px; }
+.doc-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.doc-chips .tag { gap: 2px; padding-inline-end: 2px; }
+.doc-chip-remove { inline-size: 18px; min-block-size: 18px; padding: 0; border: 0; border-radius: 3px; color: var(--muted); background: transparent; }
+.doc-chip-remove:not(:disabled):hover { color: var(--danger); background: var(--danger-tint); }
+
+/* Import drawer */
+.doc-drawer-body { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.doc-drawer-body > .tab-panel { flex: 1; min-block-size: 0; padding: var(--space-5); overflow: auto; }
+.doc-steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: doc-step; }
+.doc-step { position: relative; display: grid; gap: var(--space-2); padding: 0 0 var(--space-5) 40px; counter-increment: doc-step; }
+.doc-step::before { content: counter(doc-step); position: absolute; inset-block-start: -2px; inset-inline-start: 0; display: grid; inline-size: 24px; block-size: 24px; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--muted); background: var(--surface); font: 600 var(--text-sm)/1 var(--font-body); }
+.doc-step:not(:last-of-type)::after { content: ""; position: absolute; inset-block: 26px 4px; inset-inline-start: 12px; border-inline-start: 1px solid var(--border); }
+.doc-step[data-state="current"]::before { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
+.doc-step[data-state="done"]::before { border-color: var(--success); color: var(--success); background: var(--success-tint); }
+.doc-step h3, .doc-step-title { color: var(--heading); font-size: var(--text-prose); font-weight: 600; line-height: 1.4; }
+.doc-step[data-state="todo"] .doc-step-title { color: var(--muted); }
+.doc-step > .field-hint { margin: 0; }
+.doc-step-error { padding-inline-start: 40px; }
+.doc-upload-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2); }
+.doc-upload-row label { flex: 1 1 16rem; }
+.doc-upload-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); margin: 0; font-size: var(--text-sm); }
+.doc-preview-meta { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.doc-chunks { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.doc-chunks li { display: grid; gap: 4px; }
+.doc-chunk-meta { color: var(--muted); font: 400 var(--text-xs)/1.4 var(--font-mono); }
+.doc-chunks pre { max-block-size: 16rem; overflow: auto; }
+.doc-import-form .row { align-items: flex-start; }
+.doc-acks { padding: var(--space-2) var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--warning-tint); }
+.doc-cost { font-weight: 500; }
+.doc-file-name { display: block; max-inline-size: 18rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+@media (max-width: 47.999rem) {
+  .workbench.doc-workbench { display: block; }
+  .doc-head { padding: var(--space-4); }
+  .doc-detail > .tab-panel { padding: var(--space-4); }
+}
+
+/* Narrow detail pane (tablet and phone): row actions wrap instead of pushing the table wider than the pane. */
+@media (max-width: 63.999rem) {
+  .doc-row-actions { flex-wrap: wrap; }
+}

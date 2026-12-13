@@ -1,0 +1,119 @@
+/* Playground workbench (Sprint 4, D4). Feature classes are prefixed pg-; colours, type and spacing come from style.css tokens. */
+.pg-split { --split-start: 280px; --split-end: 380px; }
+.pg-sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pg-clamp { display: -webkit-box; justify-self: stretch; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+
+/* ---------- History rail ---------- */
+.pg-history .pg-history-toggle { display: none; }
+.pg-history-filter { padding: var(--space-2) var(--space-3); border-block-end: 1px solid var(--border); }
+.pg-history-filter input { inline-size: 100%; min-block-size: var(--control-sm); font-size: var(--text-sm); }
+.pg-history-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; padding: var(--space-3) var(--space-4); color: var(--muted); font-size: var(--text-sm); }
+.pg-history-status[role="alert"] { color: var(--danger); }
+.pg-history .list-item { gap: var(--space-1); }
+.pg-history .list-item .title { font-weight: 500; line-height: 1.4; }
+.pg-history-row { position: relative; }
+.pg-history-row > .list-item { padding-inline-end: calc(var(--control-sm) + var(--space-3)); }
+.pg-history-row > .menu-anchor { position: absolute; inset-block-start: var(--space-2); inset-inline-end: var(--space-2); }
+.pg-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.pg-history-more { padding: var(--space-3) var(--space-4); }
+.pg-history-more button { inline-size: 100%; }
+
+/* ---------- Thread ---------- */
+.pg-center { overflow: hidden; }
+.pg-thread { flex: 1 1 auto; min-block-size: 0; overflow: auto; }
+.pg-thread:focus-visible { outline-offset: -2px; }
+.pg-thread-inner { display: grid; gap: var(--space-4); max-inline-size: 52rem; margin-inline: auto; padding: var(--space-5) var(--space-6) var(--space-6); }
+.pg-turn { display: grid; gap: var(--space-3); }
+.pg-turn-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-block-size: var(--control-sm); }
+.pg-turn-head .spacer { flex: 1; }
+.pg-turn-title { color: var(--muted); font: 600 var(--text-xs)/1.4 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+.pg-question { margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--heading); background: var(--surface-2); font-size: var(--text-prose); font-weight: 500; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pg-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--text-sm); }
+.pg-meta > div { display: flex; gap: var(--space-1); min-inline-size: 0; max-inline-size: 100%; }
+.pg-meta dt { color: var(--muted); }
+.pg-meta dd { min-inline-size: 0; margin: 0; color: var(--text); }
+.pg-meta code { display: inline-block; max-inline-size: 18ch; overflow: hidden; vertical-align: bottom; white-space: nowrap; text-overflow: ellipsis; }
+.pg-result { display: grid; gap: var(--space-3); padding-block-start: var(--space-4); border-block-start: 1px solid var(--border); }
+.pg-result > p { margin: 0; }
+.pg-result h3 { font-size: var(--text-prose); }
+.answer.pg-answer { white-space: normal; }
+.pg-answer > * { margin: 0; }
+.pg-answer > * + * { margin-block-start: var(--space-3); }
+.pg-answer p, .pg-answer li { white-space: pre-line; }
+.pg-answer :is(ul, ol) { padding-inline-start: 1.25rem; }
+.pg-answer li + li { margin-block-start: var(--space-1); }
+.citation.pg-citation[data-active] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.pg-cite-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin: 0; font-size: var(--text-sm); }
+.pg-cite-row > .muted { margin-inline-end: var(--space-1); }
+.pg-examples { display: grid; justify-items: center; gap: var(--space-2); margin-block-start: var(--space-2); }
+.pg-examples button { max-inline-size: 100%; white-space: normal; text-align: center; }
+
+/* ---------- Composer (docked) ---------- */
+.pg-composer { flex: none; padding: var(--space-3) var(--space-6) var(--space-4); border-block-start: 1px solid var(--border); background: var(--surface); }
+.pg-composer-inner { display: grid; gap: var(--space-2); max-inline-size: 52rem; margin-inline: auto; }
+.pg-composer-inner > p { margin: 0; }
+.pg-composer textarea { min-block-size: calc(2lh + 14px); max-block-size: min(40vh, calc(12lh + 18px)); font-size: var(--text-prose); }
+@supports (field-sizing: content) {
+  .pg-composer textarea { field-sizing: content; resize: none; }
+}
+.pg-controls, .pg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.pg-actions .spacer { flex: 1; }
+.pg-actions > .pg-hint:first-child { flex: 1 1 100%; }
+.pg-field { display: flex; flex-direction: row; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-sm); font-weight: 500; }
+.pg-field :is(select, input) { min-block-size: var(--control-sm); color: var(--text); font-size: var(--text-sm); }
+.pg-field select { max-inline-size: 16rem; }
+.pg-field input[type="number"] { inline-size: 4.5rem; }
+.pg-hint { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.pg-hint kbd { padding: 0 4px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--surface-2); font-size: var(--text-xs); }
+.pg-hint [data-over], .pg-invalid { color: var(--danger); font-weight: 600; }
+.pg-allow { font-size: var(--text-sm); }
+
+/* ---------- Evidence panel ---------- */
+.pg-evidence { overflow: hidden; }
+.pg-chunk-head { gap: var(--space-1); }
+.pg-chunk-line { display: flex; align-items: baseline; gap: var(--space-2); inline-size: 100%; min-inline-size: 0; }
+.pg-chunk-meta { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: var(--space-2); min-inline-size: 0; color: var(--muted); font-size: var(--text-sm); }
+.pg-score { flex: none; font: var(--text-xs)/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+.pg-excerpt { color: var(--text); font-size: var(--text-sm); }
+.pg-chunk[data-open-chunk] > .list-item { background: var(--selected); box-shadow: inset 2px 0 var(--accent); }
+.pg-chunk-body { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); background: var(--surface); box-shadow: inset 2px 0 var(--accent); }
+.pg-chunk-body p { margin: 0; }
+.pg-chunk-text { max-block-size: 24rem; padding: var(--space-3); overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); font-size: var(--text-ui); line-height: 1.6; }
+.pg-subhead { margin-block-end: var(--space-1); color: var(--muted); font: 600 var(--text-xs)/1.4 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+.pg-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.pg-chunk-body p.pg-note { margin-block-end: var(--space-2); }
+.pg-occurrences { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.pg-occurrences li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.pg-occurrences button { max-inline-size: 100%; font-family: var(--font-mono); white-space: normal; text-align: start; }
+.pg-verified { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.pg-verified pre { max-block-size: 16rem; overflow: auto; background: var(--surface); }
+.pg-facts, .pg-sources { font-size: var(--text-sm); }
+.pg-facts td, .pg-sources td { padding: 6px var(--space-3); vertical-align: top; overflow-wrap: anywhere; }
+.pg-facts tbody tr:first-child > td { border-block-end: 0; }
+.pg-facts tbody:not(:last-of-type) tr:last-child > td { border-block-end: 1px solid var(--border); }
+.pg-facts tbody:hover > tr { background: var(--hover); }
+.pg-facts tbody:hover > tr.selected, .pg-facts tr.selected { background: var(--selected); }
+.pg-facts .pg-fact-evidence { padding-block-start: 0; color: var(--text); }
+.pg-fact-evidence q { margin-inline-end: var(--space-1); }
+.pg-relation { font-size: var(--text-xs); overflow-wrap: anywhere; }
+.pg-relation-note { font-family: var(--font-body); }
+.pg-source-id { color: var(--heading); font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- Medium screens: evidence moves under the thread ---------- */
+@media (max-width: 89.999rem) {
+  .pg-split { --split-start: 248px; --split-end: 340px; }
+}
+@media (min-width: 48rem) and (max-width: 71.999rem) {
+  .pg-split { --split-start: 232px; grid-template-columns: var(--split-start) minmax(0, 1fr); grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+  .pg-history { grid-row: 1 / span 2; }
+  .pg-evidence { grid-column: 2; border-block-start: 1px solid var(--border); }
+}
+
+/* ---------- Narrow screens: history (collapsed) above, thread, then evidence ---------- */
+@media (max-width: 47.999rem) {
+  .pg-history .pg-history-toggle { display: inline-flex; }
+  .pg-history:not([data-open]) .pg-history-body { display: none; }
+  .pg-center, .pg-thread, .pg-evidence, .pg-evidence > .tab-panel { overflow: visible; }
+  .pg-thread-inner { padding: var(--space-4); }
+  .pg-composer { position: sticky; inset-block-end: 0; z-index: 3; padding: var(--space-3) var(--space-4); }
+}

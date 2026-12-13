@@ -34,7 +34,11 @@ async function checked(response:Response):Promise<Response>{
   return response;
 }
 export const api={
-  async request<T>(path:string,options:RequestInit={}):Promise<T>{return (await checked(await responseFor(path,options))).json() as Promise<T>},
+  async request<T>(path:string,options:RequestInit={}):Promise<T>{
+    const response=await checked(await responseFor(path,options));
+    // 204 No Content (e.g. DELETE /queries/{id}) has no JSON body.
+    return (response.status===204?undefined:await response.json()) as T;
+  },
   async download(path:string,filename:string,options:RequestInit={}):Promise<void>{
     const response=await checked(await responseFor(path,options));
     const url=URL.createObjectURL(await response.blob());const anchor=document.createElement('a');

@@ -38,3 +38,25 @@ it('can page to older sets and reports',async()=>{
  fireEvent.click(screen.getByRole('button',{name:'Next reports'}));
  await waitFor(()=>expect(api.request).toHaveBeenCalledWith('/reports?limit=50&offset=50'));
 });
+
+it('derives the question set ID from its name and offers questions asked in the Playground',async()=>{
+ vi.mocked(api.request).mockImplementation(async path=>path.startsWith('/question-sets')?{items:[{id:'hr-checks',name:'HR checks',revision:2,questions:[],options:{tool:'graph',agent:'none',top_k:5}}]}
+  :path.startsWith('/queries?')?{items:[{id:'r1',result:{question:'Who approves leave?'}}]}:{items:[]});
+ render(<Impact ready/>);
+ await screen.findByRole('option',{name:'HR checks · revision 2'});
+ const name=screen.getByLabelText('Question set name'),id=screen.getByRole('combobox',{name:'Question set ID'});
+ fireEvent.change(name,{target:{value:'Leave Rules 2026'}});
+ expect(id).toHaveValue('leave-rules-2026');
+ fireEvent.change(name,{target:{value:'HR checks'}});
+ expect(id).toHaveValue('hr-checks');
+ expect(screen.getByText(/Question set hr-checks already exists/)).toBeInTheDocument();
+ expect(id).toHaveAttribute('aria-invalid','true');
+ fireEvent.change(id,{target:{value:'custom'}});fireEvent.change(name,{target:{value:'Other'}});
+ expect(id).toHaveValue('custom');
+ const text=screen.getByRole('combobox',{name:'Question 1 text'});
+ fireEvent.focus(text);
+ fireEvent.click(await screen.findByRole('option',{name:'Who approves leave?'}));
+ expect(text).toHaveValue('Who approves leave?');
+ fireEvent.click(screen.getByRole('button',{name:'Add question'}));
+ expect(screen.getByLabelText('Question 2 ID')).toHaveValue('q2');
+});

@@ -1,4 +1,4 @@
-import {act, fireEvent, render, screen} from '@testing-library/react';
+import {act, fireEvent, render, screen, within} from '@testing-library/react';
 import {beforeEach, expect, it, vi} from 'vitest';
 import {api} from '../../api';
 import {Inspector} from './Inspector';
@@ -74,4 +74,29 @@ it('recovers from an invalid index without querying an unintended occurrence',as
   expect(inspect).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button',{name:'Open first chunk'}));
   expect(await screen.findByRole('heading',{name:'Chunk 1'})).toBeVisible();
+});
+
+it('lays out facts as a table with evidence, neighbouring context and links back to Graph Explorer',async()=>{
+  history.replaceState(null,'','/#Inspector?document_id=A%2BB&version=old&index=21');
+  const assertion={head:'Ada',relation:'MET',tail:'Grace',relation_description:'Met in person',evidence_quote:'Ada met Grace'};
+  catalog(async()=>({total:30,items:[
+    {...chunk,input_index:20,text:'Earlier text ends here'},
+    {...chunk,input_index:21,text:'Ada met Grace at noon',assertions:[assertion]},
+    {...chunk,input_index:22,text:'Later text starts here'},
+  ]}));
+  const {container}=render(<Inspector/>);
+  expect(await screen.findByRole('heading',{name:'Chunk 22'})).toBeVisible();
+  expect(screen.getByText('End of chunk 21')).toBeVisible();
+  expect(screen.getByText('…Earlier text ends here')).toBeVisible();
+  expect(screen.getByText('Start of chunk 23')).toBeVisible();
+  const table=screen.getByRole('table');
+  expect(within(table).getAllByRole('columnheader').map(cell=>cell.textContent)).toEqual(['Head','Relation','Tail']);
+  const evidence=within(table).getByRole('button',{name:'Show evidence: Ada MET Grace'});
+  expect(evidence).toHaveAttribute('aria-pressed','true');
+  expect(container.querySelector('mark')).toHaveTextContent('Ada met Grace');
+  expect(screen.getByText('Ada met Grace',{selector:'blockquote'})).toBeVisible();
+  fireEvent.click(screen.getByRole('button',{name:/Ada.*Person/}));
+  expect(evidence).toHaveAttribute('aria-pressed','false');
+  expect(screen.getByRole('link',{name:'Show Ada in Graph Explorer'})).toHaveAttribute('href','#Explorer?name=Ada&kind=Person');
+  expect(screen.getByRole('complementary',{name:'Extracted facts'})).toBeVisible();
 });

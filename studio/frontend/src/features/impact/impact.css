@@ -1,0 +1,33 @@
+/* Impact: saved reports rail + editor/run/report detail. Tokens only. */
+.imp-split { --split-start: 300px; --split-end: 0px; }
+.imp-rail .empty { padding-block: var(--space-6); }
+.imp-report-list { flex: 1; }
+.imp-report-meta { display: flex; align-items: center; gap: var(--space-2); }
+.imp-report-meta code { font-size: var(--text-xs); }
+.imp-pager { position: sticky; inset-block-end: 0; display: flex; justify-content: space-between; gap: var(--space-2); margin-block-start: auto; padding: var(--space-2) var(--space-4); border-block-start: 1px solid var(--border); background: var(--surface-2); }
+.imp-body { max-inline-size: 1100px; padding: var(--space-5) var(--space-6) var(--space-8); }
+.imp-body > .lead { margin-block-end: var(--space-4); }
+.imp-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2); margin-block-end: var(--space-4); }
+.imp-toolbar label { min-inline-size: 16rem; }
+.imp-form { display: grid; gap: var(--space-3); }
+.imp-questions { display: grid; gap: 0; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); list-style: none; }
+.imp-questions > li { display: grid; grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); padding: var(--space-3); border-block-end: 1px solid var(--border); }
+.imp-questions > li:last-child { border-block-end: 0; }
+.imp-questions > li > button { align-self: end; }  /* labels and fields line up at the top; Remove sits at the bottom */
+.imp-frozen { margin-block-start: var(--space-3); }
+.imp-report { display: grid; gap: var(--space-3); }
+.imp-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; }
+.imp-meta dt { color: var(--muted); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.imp-meta dd { margin: 0; overflow-wrap: anywhere; }
+.imp-progress { margin: 0; font-weight: 600; }
+.imp-item { display: grid; gap: var(--space-2); padding-block-start: var(--space-4); border-block-start: 1px solid var(--border); }
+.imp-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.imp-side { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.imp-side + .imp-side { border-inline-start: 1px solid var(--border); }
+.imp-side p { margin: 0; }
+@media (max-width: 47.999rem) {
+  .imp-body { padding: var(--space-4); }
+  .imp-questions > li { grid-template-columns: 1fr; }
+}
+/* Name and derived ID side by side; the ID hint must not push the name field down. */
+.imp-ident-row { align-items: flex-start; }

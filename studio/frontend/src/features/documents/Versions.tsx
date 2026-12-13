@@ -1,13 +1,110 @@
-import {useEffect,useState} from 'react';
-import {api,submit} from '../../api';
-import {JobView} from '../../JobView';
-type Doc={document_id:string,current_version:string|null};
-type Version={document_id:string,version:string,status:string,manifest_id:string,source:Record<string,unknown>};
-export function Versions({revision=0}:{revision?:number}){
- const [documents,setDocuments]=useState<Doc[]>([]),[selected,setSelected]=useState(''),[versions,setVersions]=useState<Version[]>([]),[offset,setOffset]=useState(0),[versionOffset,setVersionOffset]=useState(0),[refresh,setRefresh]=useState(0),[job,setJob]=useState(''),[error,setError]=useState(''),[confirm,setConfirm]=useState<{document_id:string,version:string,expected_current:string|null}>(),[busy,setBusy]=useState(false),[label,setLabel]=useState('');
- useEffect(()=>{let active=true;void api.request<{items:Doc[]}>('/documents?limit=50&offset='+offset).then(v=>{if(active)setDocuments(v.items)}).catch(e=>{if(active)setError(String(e))});return()=>{active=false}},[offset,refresh,revision]);
- useEffect(()=>{if(!selected){setVersions([]);return}let active=true;void api.request<{items:Version[]}>('/document-versions?'+new URLSearchParams({document_id:selected,limit:'50',offset:String(versionOffset)})).then(v=>{if(active)setVersions(v.items)}).catch(e=>{if(active)setError(String(e))});return()=>{active=false}},[selected,versionOffset,refresh,revision]);
- async function activate(){if(!confirm)return;setBusy(true);setError('');try{const ref=await submit<{job_id:string}>('/activations',confirm);setJob(ref.job_id);setConfirm(undefined)}catch(e){setError(String(e))}finally{setBusy(false)}}
- async function capture(){setBusy(true);setError('');try{const ref=await submit<{job_id:string}>('/snapshots',{label:label||null});setJob(ref.job_id)}catch(e){setError(String(e))}finally{setBusy(false)}}
- return <section><div className="row"><h2>Corpus versions</h2><button onClick={()=>{setError('');setRefresh(r=>r+1)}}>Refresh corpus</button></div><p className="muted">Ready and current are independent. IDs are sorted lexically; their labels do not imply a date.</p>{error&&<p role="alert">{error}</p>}<div className="table-scroll" role="region" aria-label="Document catalog" tabIndex={0}><table aria-label="Corpus documents"><thead><tr><th scope="col">DOCUMENT</th><th scope="col">CURRENT VERSION</th><th scope="col">ACTION</th></tr></thead><tbody>{documents.map(d=><tr key={d.document_id}><th scope="row">{d.document_id}</th><td>{d.current_version??'No current version'}</td><td><button onClick={()=>{setSelected(d.document_id);setVersionOffset(0)}}>Versions for {d.document_id}</button></td></tr>)}</tbody></table></div>{documents.length===0&&<p>No imported documents yet.</p>}<button disabled={offset===0} onClick={()=>setOffset(Math.max(0,offset-50))}>Previous documents</button><button disabled={documents.length<50} onClick={()=>setOffset(offset+50)}>Next documents</button>{selected&&<><h2>Versions · {selected}</h2><div className="table-scroll" role="region" aria-label="Document versions" tabIndex={0}><table aria-label="Saved document versions"><thead><tr><th scope="col">VERSION</th><th scope="col">SDK STATUS</th><th scope="col">CURRENT</th><th scope="col">ACTION</th></tr></thead><tbody>{versions.map(v=>{const current=documents.find(d=>d.document_id===v.document_id)?.current_version??null;return <tr key={v.version}><th scope="row">{v.version}</th><td>{v.status}</td><td>{current===v.version?'Current':'—'}</td><td><button disabled={v.status!=='ready'||current===v.version||busy} onClick={()=>setConfirm({document_id:v.document_id,version:v.version,expected_current:current})}>Activate {v.version}</button>{v.status==='ready'&&<> <a href={'#Inspector?'+new URLSearchParams({document_id:v.document_id,version:v.version})}>Inspect {v.version}</a></>}</td></tr>})}</tbody></table></div><button disabled={versionOffset===0} onClick={()=>setVersionOffset(Math.max(0,versionOffset-50))}>Previous versions</button><button disabled={versions.length<50} onClick={()=>setVersionOffset(versionOffset+50)}>Next versions</button></>}{confirm&&<section className="panel"><h2>Confirm current version</h2><p>Activate {confirm.version} for {confirm.document_id}. Expected current: <strong>{confirm.expected_current??'none'}</strong>.</p><p className="muted">If another tab changes current, this activation fails. Refresh and confirm again explicitly.</p><button className="primary" disabled={busy} onClick={()=>void activate()}>Confirm activation</button><button onClick={()=>setConfirm(undefined)}>Cancel activation</button></section>}<section className="panel"><h2>Capture current snapshot</h2><p className="muted">Save an exact corpus selection for later queries and before/after reports.</p><label>Snapshot label (optional)<input value={label} onChange={e=>setLabel(e.target.value)} maxLength={200}/></label><button disabled={busy} onClick={()=>void capture()}>Capture snapshot</button></section>{job&&<JobView key={job} jobId={job} onUpdate={value=>{if(['completed','failed'].includes(value.state))setRefresh(r=>r+1)}}/>}</section>
+import {useId, useState} from 'react';
+import {submit} from '../../api';
+import {describeError} from '../../JobView';
+import {ConfirmDialog, EmptyState, RelativeTime, StatusBadge} from '../../ui';
+import {HistoryNote, SnapshotImpact} from './Lifecycle';
+import {type DocumentSummary, type JobRef, type SnapshotState, type Track, type VersionRecord} from './shared';
+
+export const VERSION_PAGE = 50;
+
+function chunkCount(version: VersionRecord) {
+  return Array.isArray(version.outcomes) && version.outcomes.length ? version.outcomes.length : null;
+}
+
+/** Versions of one document: activate (compare-and-set on the expected current), inspect, delete a non-current version. */
+export function VersionsTab({document, versions, error, offset, onOffset, snapshots, track}: {
+  document: DocumentSummary, versions?: VersionRecord[], error: string, offset: number, onOffset: (offset: number) => void,
+  snapshots: SnapshotState, track: Track,
+}) {
+  const noteId = useId();
+  const [activating, setActivating] = useState<{version: string, expected_current: string | null}>();
+  const [deleting, setDeleting] = useState<VersionRecord>();
+  const [busy, setBusy] = useState(false), [dialogError, setDialogError] = useState('');
+  const current = document.current_version;
+  const id = document.document_id;
+  const total = Math.max(document.version_count ?? 0, (versions?.length ?? 0) + offset);
+  const showCreated = !!versions?.some(version => version.created_at);
+
+  async function activate() {
+    if (!activating) return;
+    setBusy(true); setDialogError('');
+    try {
+      const ref = await submit<JobRef>('/activations', {document_id: id, version: activating.version, expected_current: activating.expected_current});
+      track({jobId: ref.job_id, kind: 'activate', document_id: id, version: activating.version, label: `Activate ${id} · ${activating.version}`});
+      setActivating(undefined);
+    } catch (cause) { setDialogError(describeError(cause)); } finally { setBusy(false); }
+  }
+  async function remove() {
+    if (!deleting) return;
+    setBusy(true); setDialogError('');
+    try {
+      const ref = await submit<JobRef>('/deletions', {document_id: id, version: deleting.version, expected_current: null}, `deletion:${id}:${deleting.version}`);
+      track({jobId: ref.job_id, kind: 'delete-version', document_id: id, version: deleting.version, label: `Delete ${id} · ${deleting.version}`});
+      setDeleting(undefined);
+    } catch (cause) { setDialogError(describeError(cause)); } finally { setBusy(false); }
+  }
+  function close() { setActivating(undefined); setDeleting(undefined); setDialogError(''); }
+
+  return <div className="doc-tab">
+    <p className="muted small doc-tab-intro">Ready and current are independent: a ready version is used by queries on the current corpus only after you activate it. Version labels are sorted as text and do not imply a date.</p>
+    {error && <p role="alert">{error}</p>}
+    {versions && versions.length === 0 && offset === 0 && !error ? <EmptyState title="No versions yet">Its first import has not created a version yet.</EmptyState> :
+      <div className="table-scroll">
+        <table aria-label={`Versions of ${id}`}>
+          <thead><tr>
+            <th scope="col">Version</th><th scope="col">State</th><th scope="col" className="num">Chunks</th>
+            {showCreated && <th scope="col">Created</th>}
+            <th scope="col"><span className="doc-sr">Actions</span></th>
+          </tr></thead>
+          <tbody>{(versions ?? []).map(version => {
+            const isCurrent = current === version.version;
+            const ready = version.status === 'ready';
+            const source = typeof version.source?.original_name === 'string' ? version.source.original_name : '';
+            const chunks = chunkCount(version);
+            return <tr key={version.version}>
+              <th scope="row" className="doc-version-cell"><code>{version.version}</code>
+                {source && <span className="cell-sub truncate" title={source}>{source}</span>}</th>
+              <td>{isCurrent ? <StatusBadge state="current">Current</StatusBadge> : ready ? <StatusBadge state="inactive">Inactive</StatusBadge> : <StatusBadge state={version.status}>{version.status}</StatusBadge>}</td>
+              <td className="num">{chunks == null ? <span className="muted">—</span> : chunks.toLocaleString('en')}</td>
+              {showCreated && <td><RelativeTime value={version.created_at}/></td>}
+              <td className="actions"><span className="cluster doc-row-actions">
+                <button type="button" className="sm" aria-label={`Activate ${version.version}`} disabled={!ready || isCurrent || busy}
+                  onClick={() => { setDialogError(''); setActivating({version: version.version, expected_current: current ?? null}); }}>Activate</button>
+                {ready && <a className="action sm" aria-label={`Inspect ${version.version}`}
+                  href={'#Inspector?' + new URLSearchParams({document_id: id, version: version.version, index: '0'})}>Inspect</a>}
+                <button type="button" className="sm danger-outline" aria-label={`Delete version ${version.version}`} disabled={isCurrent || busy}
+                  aria-describedby={isCurrent ? noteId : undefined} title={isCurrent ? 'The current version cannot be deleted' : undefined}
+                  onClick={() => { setDialogError(''); setDeleting(version); }}>Delete</button>
+              </span></td>
+            </tr>;
+          })}</tbody>
+        </table>
+      </div>}
+    {current && <p id={noteId} className="field-hint doc-tab-note">The current version ({current}) cannot be deleted. Activate another version or deactivate the document first.</p>}
+    {(offset > 0 || (versions?.length ?? 0) >= VERSION_PAGE) && <div className="cluster doc-pager-inline">
+      <button type="button" className="sm" disabled={offset === 0} onClick={() => onOffset(Math.max(0, offset - VERSION_PAGE))}>Previous versions</button>
+      <button type="button" className="sm" disabled={(versions?.length ?? 0) < VERSION_PAGE} onClick={() => onOffset(offset + VERSION_PAGE)}>Next versions</button>
+    </div>}
+
+    <ConfirmDialog open={!!activating} title="Confirm current version" confirmLabel="Confirm activation" busy={busy} error={dialogError}
+      onCancel={close} onConfirm={() => void activate()}>
+      {activating && <>
+        <p>Activate <strong>{activating.version}</strong> for <strong>{id}</strong>. Expected current: <strong>{activating.expected_current ?? 'none'}</strong>.</p>
+        <p className="muted small">Queries on the current corpus will use this version. If another tab changes the current version first, this activation fails; refresh and confirm again.</p>
+      </>}
+    </ConfirmDialog>
+    <ConfirmDialog open={!!deleting} tone="danger" title={`Delete version ${deleting?.version ?? ''} of ${id}?`} confirmLabel="Delete version" busy={busy} error={dialogError}
+      onCancel={close} onConfirm={() => void remove()}>
+      {deleting && <>
+        <p>This permanently deletes version <strong>{deleting.version}</strong> and cannot be undone. It is not current, so queries on the current corpus already ignore it. It removes:</p>
+        <ul className="impact-list">
+          <li>Version {deleting.version} and its chunk occurrences</li>
+          <li>Chunks and extracted facts that no other version uses, and entities left without a mention</li>
+          <SnapshotImpact snapshots={snapshots} document_id={id} version={deleting.version}/>
+          {total <= 1 && <li>The document <strong>{id}</strong> itself, because this is its last version</li>}
+        </ul>
+        <HistoryNote/>
+      </>}
+    </ConfirmDialog>
+  </div>;
 }

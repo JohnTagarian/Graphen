@@ -1,0 +1,17 @@
+/* Overview dashboard (Sprint 4, D5). Tokens only. */
+.ov-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ov-summary { display: grid; gap: var(--space-3); }
+.ov-next { justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.ov-next-text { display: grid; gap: 2px; min-inline-size: 0; flex: 1 1 24rem; }
+.ov-next-text strong { font-size: var(--text-prose); }
+
+.ov-health { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-5); margin: 0; padding: var(--space-2) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); list-style: none; font-size: var(--text-sm); }
+.ov-health li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ov-health-label { color: var(--muted); }
+.ov-health-more { margin-inline-start: auto; }
+.ov-failures { margin: 0; }
+
+.ov-recent { align-items: start; }
+.ov-name { max-inline-size: 22rem; font-weight: 500; }
+.ov-name a { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ov-id { color: var(--muted); font-size: var(--text-xs); }

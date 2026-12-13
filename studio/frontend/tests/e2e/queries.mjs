@@ -19,7 +19,7 @@ try{
  await page.getByLabel('Query snapshot').selectOption(v2.snapshot_id);
  assert.notEqual(oldSnapshot,v2.snapshot_id);await page.getByText(/pump-v1.pdf · Page 1/).waitFor();
  await page.screenshot({path:output+'/02-form-scope-does-not-rewrite-answer.png',fullPage:true});
- await page.getByLabel('Retrieval').selectOption('vector');await page.getByLabel('Output').selectOption('chunks');await ask();
+ await page.getByRole('group',{name:'Retrieval'}).getByRole('radio',{name:'Vector',exact:true}).check();await page.getByLabel('Output').selectOption('chunks');await ask();
  await page.getByRole('button',{name:'pump · v2 · input 0',exact:true}).waitFor();await page.getByRole('button',{name:'pump · v2 · input 0',exact:true}).click();await page.getByText(/pump-v2.pdf · Page 2/).waitFor();
  await page.screenshot({path:output+'/03-explicit-v2-vector-page2.png',fullPage:true});
  const runId=new URL(page.url()).searchParams.get('run');const run=await (await context.request.get(origin+'/api/v1/queries/'+runId)).json();const chunk=run.result.chunks[0];const occurrence=chunk.sources[0];

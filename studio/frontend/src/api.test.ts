@@ -18,3 +18,8 @@ it('clears a definitively rejected request so corrected input can use a fresh ke
  const keys:string[]=[];vi.stubGlobal('fetch',vi.fn(async(url:string,init:RequestInit={})=>{if(url.endsWith('/session'))return json({csrf_token:'token'});keys.push(new Headers(init.headers).get('Idempotency-Key')!);return keys.length===1?json({error:{code:'VALIDATION_ERROR',message:'bad'}},422):json({job_id:'new'})}));
  const {submit}=await import('./api');await expect(submit('/queries',{question:''})).rejects.toThrow();await submit('/queries',{question:'corrected'});expect(keys[0]).not.toBe(keys[1]);
 });
+it('resolves an empty 204 response without parsing JSON and sends the CSRF token on DELETE',async()=>{
+ const seen:RequestInit[]=[];vi.stubGlobal('fetch',vi.fn(async(url:string,init:RequestInit={})=>{if(url.endsWith('/session'))return json({csrf_token:'token'});seen.push(init);return new Response(null,{status:204})}));
+ const {api}=await import('./api');await expect(api.request('/queries/run-1',{method:'DELETE'})).resolves.toBeUndefined();
+ expect(new Headers(seen[0].headers).get('X-CSRF-Token')).toBe('token');
+});

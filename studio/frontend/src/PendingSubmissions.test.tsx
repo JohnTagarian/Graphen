@@ -1,6 +1,8 @@
 import {render,screen,fireEvent} from '@testing-library/react';
 import {vi,it,expect} from 'vitest';
 import {App} from './App';
+// The Explorer's WebGL canvas is unrelated to this flow and cannot load in jsdom.
+vi.mock('./features/explore/GraphExplorer',()=>({GraphExplorer:()=>null}));
 it('lets the user resolve an unconfirmed submission and open its accepted job',async()=>{
  sessionStorage.clear();history.replaceState(null,'','/#Overview');
  sessionStorage.setItem('pending:/queries',JSON.stringify({key:'00000000-0000-4000-8000-000000000001',path:'/queries',method:'POST',body:{question:'original question'},action:'/queries'}));

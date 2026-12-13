@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Graphen · Versioned GraphRAG</title>
+  <desc id="desc">Connected entities on three stacked snapshots. Trace answers to sources and compare document versions.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="0.3">
+      <stop stop-color="#090c20"/><stop offset=".63" stop-color="#171947"/><stop offset="1" stop-color="#0b1132"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#6657ff" stop-opacity=".58"/><stop offset="1" stop-color="#473cf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".85" y2="1">
+      <stop stop-color="#979dff" stop-opacity=".77"/><stop offset=".46" stop-color="#5148dc" stop-opacity=".76"/><stop offset="1" stop-color="#262282" stop-opacity=".94"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#797fff"/><stop offset=".55" stop-color="#ddfbff"/><stop offset="1" stop-color="#6cf6df"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cbd5ff" opacity=".21"/></pattern>
+    <g id="pane">
+      <path d="M-220 5 Q-232 0 -220 -5 L-12 -94 Q0 -99 12 -94 L220 -5 Q232 0 220 5 L12 94 Q0 99 -12 94Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+      <path d="M-222 6  -12 96 Q0 101 12 96 L222 6" fill="none" stroke="#899aff" stroke-width="4" opacity=".55"/>
+      <g stroke="#e7eaff" fill="none" stroke-width="1.8">
+        <path d="M-170 2 -89 -34 -22 4 76 -42 149 -4 55 36 -22 4 -80 42Z M-89 -34 5 -62 76 -42M-80 42 3 66 55 36M-22 4 149 -4" opacity=".6"/>
+        <path d="M-170 2 -22 4 55 36 149 -4" stroke="#85ffea" stroke-width="4"/>
+      </g>
+      <g fill="#fafaff">
+        <circle cx="-89" cy="-34" r="8"/><circle cx="5" cy="-62" r="5"/><circle cx="76" cy="-42" r="10"/>
+        <circle cx="-80" cy="42" r="6"/><circle cx="3" cy="66" r="4"/>
+      </g>
+      <g fill="#66ffe5" stroke="#163876" stroke-width="3">
+        <circle cx="-170" cy="2" r="9"/><circle cx="55" cy="36" r="10"/><circle cx="149" cy="-4" r="8"/>
+        <circle cx="-22" cy="4" r="15"/>
+      </g>
+      <circle cx="-22" cy="4" r="22" fill="none" stroke="#86ffeb" opacity=".64"/>
+    </g>
+  </defs>
+  <rect width="1280" height="400" fill="url(#night)"/>
+  <ellipse cx="958" cy="207" rx="428" ry="350" fill="url(#aura)"/>
+  <rect x="600" width="680" height="400" fill="url(#dots)"/>
+  <g transform="translate(954 122)">
+    <use xlink:href="#pane" y="156" opacity=".45"/>
+    <use xlink:href="#pane" y="78" opacity=".78"/>
+    <use xlink:href="#pane"/>
+    <path d="M-170 14v145M55 49v144M149 7v146" stroke="#90ffef" stroke-width="2" stroke-dasharray="4 6" opacity=".86"/>
+  </g>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="74" y="89" fill="#84fbe4" font-size="18" font-weight="bold" letter-spacing="4">VERSIONED GRAPHRAG</text>
+    <text x="66" y="207" fill="#fafaff" font-size="112" font-weight="bold" letter-spacing="-6">Graphen</text>
+    <text x="74" y="278" fill="#e0e4ff" font-size="29">Trace answers to their sources.</text>
+    <text x="74" y="320" fill="#e0e4ff" font-size="29">See what changed between versions.</text>
+  </g>
+</svg>

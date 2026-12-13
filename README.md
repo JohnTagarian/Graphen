@@ -1,188 +1,143 @@
-# Graphen SDK
+![Graphen — Versioned GraphRAG. Trace answers to their sources. See what changed between versions.](docs/assets/graphen.svg)
 
-Graphen is a Python GraphRAG SDK on Neo4j for teams building enterprise RAG applications. Your application prepares document chunks; Graphen extracts entities and assertions, stores immutable document versions, retrieves evidence, and compares answers across corpus snapshots.
+# Graphen
 
-The graph backbone uses HippoRAG-inspired retrieval with GDS Personalized PageRank. Vector retrieval and the existing Agent modes remain available. Sprint 1 adds **version-aware retrieval** and **Answer Impact Reports**. The SDK remains the domain engine; optional Studio adds local document parsing and a browser workflow. Hosted service, enterprise access control, notifications and automatic question selection remain out of scope.
+**Which answers change when a document changes?** Graphen lets you run the same questions against two versions of your knowledge base, compare the answers, and open the passages behind each result.
 
-## Local Studio alpha
+Use **Graphen Studio** to explore documents and test questions in a browser. Use the **Python SDK** to build those workflows into your application. Both use Neo4j and support graph and vector retrieval.
 
-From this checkout, with Linux Docker Engine and Compose v2:
+[Quickstart](#quickstart) · [Use cases](#use-cases) · [Demo footage](#demo-footage) · [Hands-on tutorial](#hands-on-tutorial) · [Python SDK](#python-sdk) · [Deployment](#deployment)
+
+**Tags** &nbsp; `GraphRAG` `Knowledge Graph` `Neo4j` `Python 3.11+` `Document Versioning` `Answer Evaluation`
+
+> **Alpha · 0.1.0a0** — Studio runs locally on Linux with Docker Compose. Use a dedicated workspace and sample data for your first evaluation.
+
+## Use cases
+
+| When you need to… | Try this in Graphen | What to check |
+| --- | --- | --- |
+| Review a contract amendment | Run an **Impact** report on the original and revised terms. | Which amounts or required approvals changed? |
+| Investigate a support answer | Open a **Playground** citation in **Document Inspector**. | Does the quoted passage support the answer? Which version supplied it? |
+| Connect records across teams | Expand a vehicle, vendor or customer in **Graph Explorer**. | Which documents mention the same entity? |
+| Publish a policy revision | Import a new version in **Documents** and inspect it before activation. | Does the old policy stay current until you switch versions? |
+
+## Demo footage
+
+### Explore a knowledge graph
+
+Select an entity, switch from entity types to communities, then expand its neighborhood. Open an edge to inspect the supporting text.
+
+[![Graph Explorer showing entity selection, communities and expanded neighbors](docs/assets/explore.gif)](docs/evidence/sprint-04/footage/graph-explorer.webm)
+
+### Follow an answer back to the source
+
+Open a saved run and select a citation. Review the ranked text, extracted facts and source occurrences, then inspect the original chunk.
+
+[![Playground citation, facts, sources and Document Inspector views](docs/assets/evidence.gif)](docs/evidence/sprint-04/footage/playground.webm)
+
+The GIFs show selected screens from a local demo with fictional data and deterministic model substitutes. Use the recordings below to see the interactions. Download the WebM files if your browser does not preview them.
+
+| Workflow | Recording | Still image |
+| --- | --- | --- |
+| Edit metadata, manage versions and capture snapshots | [Documents](docs/evidence/sprint-04/footage/documents-crud.webm) | [Snapshot labels](docs/evidence/sprint-04/after/documents-crud-13-snapshot-label.png) |
+| Reuse IDs, suggest versions and add tags | [Field suggestions](docs/evidence/sprint-04/footage/suggestions.webm) | [Version suggestion](docs/evidence/sprint-04/after/suggestions-03-import-auto-version.png) |
+| Discover connected entities | [Graph Explorer](docs/evidence/sprint-04/footage/graph-explorer.webm) | [Communities](docs/evidence/sprint-04/after/graph-explorer-05-communities.png) |
+| Review answers and evidence | [Playground](docs/evidence/sprint-04/footage/playground.webm) | [Citation](docs/evidence/sprint-04/after/playground-03-citation.png) |
+| Check a passage in context | [Document Inspector](docs/evidence/sprint-04/footage/document-inspector.webm) | [Source chunk](docs/evidence/sprint-04/after/document-inspector-01-chunk.png) |
+
+## Quickstart
+
+Install Docker Engine and Compose v2 on Linux. The Studio containers include the Python and frontend dependencies. The first build and embedding model download require internet access and disk space.
 
 ```bash
+git clone https://github.com/JohnTagarian/Graphen.git
+cd Graphen
 docker compose -f studio.compose.yaml up -d --build
+docker compose -f studio.compose.yaml ps
 ```
 
-Open **http://127.0.0.1:17300**. Setup → upload/preview/import → activate a version → ask and inspect evidence → compare chosen questions across snapshots → export for SDK use. No new host Python/Node environment required. [Hands-on quickstart](docs/studio-quickstart.md) · [Validation and limits](docs/sprint-02-validation.md) · [Test reports and footage](docs/evidence/sprint-02/README.md).
+Open [Graphen Studio](http://127.0.0.1:17300) and go to [Setup](docs/evidence/sprint-04/after/console-pages-04-setup.png).
 
-## Install and prepare a workspace
+1. Choose a provider and enter your model ID and API key. The default English embedding model fits the sample documents. Choose your embedding model before initialization because it stays fixed for the workspace.
+2. Select **Save candidate**, allow the test request, then select **Test provider**.
+3. Select **Initialize workspace**. Wait for the workspace to become ready. Check [Activity](docs/evidence/sprint-04/after/console-pages-02-activity.png) if a job fails.
 
-Requirements: Python 3.11+, Docker Engine with Compose v2 for a managed database, and an LLM API for extraction and generated answers. The ingestion extra includes Sentence Transformers/PyTorch; model downloads require internet and disk space.
+**Data and cost** — Provider tests, extraction, generated answers and comparisons can incur charges. A remote provider may receive document text and questions. Use data you have permission to share. Direct chunk retrieval uses local embeddings.
 
-From this repository:
+## Hands-on tutorial
+
+### Compare two service agreements
+
+Meridian Quay is a fictional logistics company. Its service agreement changes the credit for a temperature excursion. You can check the calculation against the source documents.
+
+1. In **Documents**, import the [master agreement](examples/meridian-corpus/documents/MQL-AGR-014__v1.txt), [service terms v1](examples/meridian-corpus/documents/MQL-SLA-009__v1.txt) and [approval rules v1](examples/meridian-corpus/documents/MQL-APM-002__v1.txt) one at a time. Select **Upload file** → **Prepare preview**, then review the chunks.
+2. Split each filename at `__`. For `MQL-SLA-009__v1.txt`, enter document ID `MQL-SLA-009` and version `v1`. Allow extraction and select **Import document**. When each version is **Ready**, activate it. Capture a snapshot labeled `Original terms` after all three are current.
+3. Open **Playground**, select **Graph** and **Answer**, and run the question below. Inspect the citations for the monthly fee, credit rate and approval threshold.
+
+   > For one new eligible SFD temperature excursion with no other credits this month, how much is the service credit in THB and who must approve it?
+
+4. Import [service terms v2](examples/meridian-corpus/documents/MQL-SLA-009__v2.txt) and [approval rules v2](examples/meridian-corpus/documents/MQL-APM-002__v2.txt) using the same IDs. Check the suggested versions. Activate both and capture `Revised terms`.
+5. In [Impact](docs/evidence/sprint-04/after/console-pages-03-impact.png), create a question set with the same question. Select the original and revised snapshots as **Before** and **After**, allow comparisons and run the report.
+
+| Reference answer | Original terms | Revised terms |
+| --- | --- | --- |
+| Service credit | THB 2,400,000 × 5% = **120,000** | THB 2,400,000 × 7.5% = **180,000** |
+| Approval | COO Natthaya Boonsri | COO and Pichit Wongsawat jointly |
+
+These are expected answers from the documents. Model output can vary. Check the evidence even if the amount looks right. Impact reruns only the questions you select and reports changes in evidence, wording and meaning separately.
+
+### Organize documents with tags
+
+In **Documents** → **Edit details**, give the agreement a readable title and add tags such as `logistics` and `contracts`. Studio suggests existing tags as you type. Search by title or ID. Editing the title keeps the document ID stable across versions.
+
+### Investigate an incident
+
+Import and activate the [asset register](examples/meridian-corpus/documents/MQL-REG-001__v1.txt) and [vendor notes](examples/meridian-corpus/documents/MQL-VND-018__v1.txt). Search **Graph Explorer** for `RF-17`. Follow the maintenance vendor and look for a second truck. Check the source for **RF-12** and distinguish a promised inspection from a completed one.
+
+[All sample files](examples/meridian-corpus/documents/) · [More questions and answer keys (Thai)](examples/meridian-corpus/README.md)
+
+## Python SDK
+
+For a standalone application, use Python 3.11+ and supply your own chunks. From the repository root, create a separate demo workspace.
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -e '.[ingestion]'
-# Optional for agent="deepagent":
-python -m pip install -e '.[ingestion,deepagents]'
-graphen init ./hr-workspace
+graphen init ./hr-workspace --http-port 18474 --bolt-port 18687
 ```
 
-Package version: `0.1.0a0`. This repository is an alpha; the instructions do not assume it has been published to a package index.
-
-`graphen init` creates `graphen.yaml`, `compose.yaml`, `.env`, and `.gitignore`. New workspaces enable `versioning.enabled: true`. Default HTTP/Bolt ports are 17474/17687; use `--http-port` and `--bolt-port` with available ports if needed.
-
-Before the first setup, choose `embedding.model`, `embedding.revision`, and matching `embedding.dimension` in `graphen.yaml`. The default is `BAAI/bge-base-en-v1.5`, 768 dimensions. Choose an appropriate multilingual model for multilingual data. The embedding fingerprint is fixed for a workspace.
-
-Add an LLM configuration using your provider's model ID:
-
-```yaml
-llm:
-  provider: openai  # openai | openai-compatible | openrouter
-  model: YOUR_MODEL_ID
-  api_key_key: OPENAI_API_KEY
-  # base_url: https://your-provider.example/v1
-```
-
-For `openai-compatible` or `openrouter`, supply `base_url`. Add `OPENAI_API_KEY=your-secret` to the workspace `.env`; keep it out of Git. Never embed credentials in the base URL. Start the database:
+[Configure the embedding model and LLM](docs/sdk-guide.md#install-and-prepare-a-workspace) in `hr-workspace/graphen.yaml` and store your key in the workspace `.env`. The example uses a separate Bolt port so Studio can stay running.
 
 ```bash
 graphen db up --workspace ./hr-workspace
-```
-
-This checks Neo4j/APOC/GDS and waits for required indexes. For an existing dedicated Neo4j database, configure `database.uri`, `database.name`, `database.user`, and `database.password_key`, then run `graphen db setup --workspace ./hr-workspace`. The database must be empty or carry matching SDK metadata and provide APOC/GDS; setup does not create a Neo4j database.
-
-## Versioned document lifecycle
-
-This is a **hypothetical HR policy**, not an actual employment policy. Your application supplies chunks, document IDs, version labels, and JSON source metadata. Labels such as `v1` have no ordering semantics.
-
-```python
-from graphen_sdk import Engine, Question, QueryOptions
-
-with Engine.from_config("./hr-workspace/graphen.yaml") as engine:
-    prepared = engine.ingest_document(
-        document_id="hr-policy", version="v1",
-        chunks=["Annual leave allowance is 10 days."],
-        source={"uri": "hr-policy/v1.txt"},
-    )
-    if prepared.version_record.status != "ready":
-        raise RuntimeError(prepared.to_dict())
-    engine.activate_document("hr-policy", "v1", expected_current=None)
-
-    engine.create_question_set(
-        "hr-core", name="Core HR questions",
-        questions=[Question(id="annual-leave", text="How many days of annual leave are allowed?")],
-        options=QueryOptions(tool="graph", agent="none", top_k=5),
-    )
-    prepared = engine.ingest_document(
-        document_id="hr-policy", version="v2",
-        chunks=["Annual leave allowance is 15 days."],
-        source={"uri": "hr-policy/v2.txt"},
-    )
-    if prepared.version_record.status != "ready":
-        raise RuntimeError(prepared.to_dict())
-
-    # Ingesting v2 alone has not changed current retrieval: this still uses v1.
-    old = engine.query("Annual leave allowance?", tool="graph")
-    receipt = engine.activate_document("hr-policy", "v2", expected_current="v1")
-    current = engine.query("Annual leave allowance?", tool="graph", output="answer")
-    historical = engine.query(
-        "Annual leave allowance?", tool="graph", snapshot_id=receipt.before_snapshot_id,
-    )
-    report = engine.impact_report(
-        question_set_id="hr-core",
-        before_snapshot=receipt.before_snapshot_id,
-        after_snapshot=receipt.after_snapshot_id,
-    )
-    print(report.id, report.state, report.counters)
-    for item in report.items:
-        print(item.question.id, item.evidence_changed, item.answer_text_changed,
-              item.semantic_change, item.execution_status)
-```
-
-The complete runnable example is [examples/versioned_hr.py](examples/versioned_hr.py):
-
-```bash
 python examples/versioned_hr.py ./hr-workspace
 ```
 
-Use a dedicated demo workspace. The example selects v1 and then v2 explicitly. It consumes LLM calls for extraction, answer generation, and semantic comparison when answer text differs.
-
-A document version is immutable: retrying the same manifest is idempotent; changing its text, source, or pipeline identity requires a new version label. Inspect `prepared.version_record.outcomes` for failures. Retry the same input after fixing a transient failure; saved extraction can be reused. A failed/incomplete version cannot activate and leaves the current pointer intact. A conflicting `expected_current` raises `VersionConflict`; refresh the current snapshot and decide which version the application intends to activate. Versioning is manual, with no effective-date selection or temporal reasoning.
-
-## Retrieval and source references
-
-`engine.query(question, tool="vector", agent="none", output="chunks", top_k=10)` is the default. Select `tool="graph"` for graph retrieval. Agent choices are `none`, `task_specific`, and `deepagent`; answer generation uses `output="answer"`. Agent modes require `top_k >= retrieval.agent.max_planned_tasks` (default 3). Chunk-only direct retrieval does not call an LLM; it still encodes the query locally.
-
-Queries capture current document versions once. `versions={"hr-policy": "v1"}` overrides selected documents and pins the current versions of the others. `snapshot_id=...` selects a complete historical corpus; it cannot be combined with `versions`. Unknown or incomplete versions raise typed errors, with no fallback to current data. An empty selected corpus returns `no_evidence`.
-
-Inspect `result.snapshot_id`, `result.settings_fingerprint`, and `chunk.sources`. Each source includes `occurrence_id`, `document_id`, `version`, `input_index`, and the supplied metadata. Identical text from two documents may share one retrieval artifact while retaining both source occurrences. Generated citations refer to IDs in `result.chunks`; source references let the application map those IDs back to a version. No evidence returns `status="no_evidence"` and answer `"Do not Answer"`.
-
-Versioned vector ranking computes exact cosine similarity over eligible artifacts before applying top-k. Graph seeds, relation hints, and PPR projections use the same selected corpus. Projections are cached per Engine with bounded capacity (`versioning.projection_cache_size`, default 4). A query needing another snapshot raises `WorkspaceBusy` when every cache slot is in use; retry after existing queries finish. Full eligible scans and snapshot graph projections have costs that grow with corpus size; this alpha does not promise a production scale or latency SLA.
-
-## Question sets and reports
-
-The application team chooses questions worth tracking: critical policies, frequently asked questions, or prior failures. The SDK checks exactly the registered questions; it does not discover every possible impacted question.
-
-`create_question_set` is idempotent for identical content. Use `replace_question_set("hr-core", questions=[...], expected_revision=1)` to create a new immutable revision. Omitted name/options preserve the previous values. `get_question_set(id, revision=1)` reads history; `list_question_sets(limit=100, offset=0)` pages through latest revisions. Retrieval options are frozen in each revision.
-
-`impact_report` is blocking and sequential. It pins the question revision (latest by default, or `question_set_revision=1`), both snapshots, and one query/model configuration; it reruns both sides. Budget for up to two answer runs per question plus a semantic verifier call when text differs, and extra Agent calls if enabled. `impact.max_questions` defaults to 1000; oversized sets fail before execution and are never silently truncated.
-
-Each item separates evidence, ranking, answer text, availability, and semantic changes. The semantic verifier returns `changed`, `equivalent`, or `uncertain`; it is an LLM judgment, not causal proof or a calibrated confidence score. Identical normalized answer text skips the verifier. A source/version change still counts as an evidence change even if the answer stays identical. Query failures and malformed/failed verifier calls are execution errors, not unaffected answers. Counters use mutually exclusive affected/unaffected/uncertain/errors categories, with errors taking precedence; inspect individual flags for all observed changes.
-
-Report states: `complete` means every item executed successfully (valid semantic uncertainty is allowed), `partial` means some execution errors, and `failed` means all items failed. Each item is persisted before the next question. Interrupted processes can leave a readable `running` report; there is no automatic resume. A fresh call creates a new report ID. `ReportPersistenceError.report_id` identifies an execution whose storage failed; inspect persisted state after recovery.
-
-```python
-with Engine.from_config("./hr-workspace/graphen.yaml") as engine:
-    saved = engine.get_report(report_id)  # use an ID returned by impact_report
-    summaries = engine.list_reports(question_set_id="hr-core", limit=20, offset=0)
-```
-
-Reports preserve their questions, options, source snapshots, actual answers, and settings after Engine restart and question-set edits. They compare fresh executions; LLM variation is possible even for the same snapshot. They neither update old chat messages nor send notifications. Applications decide how to show or act on the result.
-
-## Existing legacy workspaces
-
-Existing configs with no `versioning` section retain legacy schema v2 and `engine.ingest(["text chunk", ...])`, followed by `engine.query(...)`. Legacy queries require a finalized searchable revision. Versioned APIs require schema v3 and explicitly enabled versioning. Do not toggle the flag on an existing populated workspace: schema/mode mismatches are rejected. Automatic migration, deletion, and version garbage collection are outside Sprint 1; create a separate versioned workspace and reingest instead.
-
-Custom ingestion adapters remain supported. When passing a custom extractor to `ingest_document`, provide a stable `extraction_identity` that changes when extraction behavior changes; embeddings must match the workspace dimension. Check per-item outcomes rather than assuming every input succeeded.
-
-## Validation and database lifecycle
-
-Run SDK tests with `PYTHONPATH=src python -m pytest tests -q`. Disposable Neo4j integration and installed-wheel acceptance require Docker: `PYTHONPATH=src python -m pytest tests/integration --run-neo4j -q`. Tests use deterministic external model doubles; live paid-model evaluation is separate. The existing SemiGraph retrieval benchmark is the user-confirmed baseline and is not rerun by this Sprint's SDK acceptance tests.
-
-Stop a managed database with `graphen db down --workspace ./hr-workspace`; its volume is retained. Restart with `graphen db up --workspace ./hr-workspace`.
-
-See the [approved design](docs/superpowers/specs/2026-11-16-graphen-sprint-01-design.md) and [Sprint scope](docs/sprint-01-scope.md) for requirements and exclusions.
-
-## Explore stored knowledge (Sprint 3)
-
-After setup, import and activate a version. In Studio open **Graph Explorer** to
-search by name or entity type, choose a snapshot, filter relationships, and
-follow a neighbor. **Inspect source** opens the exact document version and
-chunk. Documents → Versions → Inspect also works before activation for ready
-versions. Select a fact to highlight its verified quote.
+The [example](examples/versioned_hr.py) changes a fictional leave allowance from 10 to 15 days and prints the source versions and report counters. To inspect the current evidence afterward, run this in Python.
 
 ```python
 from graphen_sdk import Engine
 
 with Engine.from_config("./hr-workspace/graphen.yaml") as engine:
-    # Pin all reads to the same saved snapshot when comparing results.
-    scope = {}  # or {"snapshot_id": saved_id}
-    print(engine.graph_statistics(**scope))
-    page = engine.explore_graph(q="leave", limit=20, **scope)
-    if page["focus"]:
-        entity = page["focus"]
-        links = engine.explore_graph(name=entity["name"], kind=entity["type"], **scope)
-        for edge in links["edges"][:1]:
-            source = engine.inspect_document(
-                edge["document_id"], edge["version"], offset=edge["input_index"], limit=1
-            )
-            print(source["items"][0]["text"])
+    result = engine.query("Annual leave allowance?", tool="graph", output="chunks")
+    for chunk in result.chunks:
+        for source in chunk.sources:
+            print(source.document_id, source.version, source.input_index)
 ```
 
-These reads require an initialized, versioned workspace and do not call a model.
-Search matches a case-insensitive substring. Use `entity_type` for the result
-list and `relation` for the focused neighborhood. Page entities or chunks with
-`limit` (1–100) and `offset`. Each focus returns at most 40 assertion sources.
-One assertion may have several occurrences. UI chunk numbers start at 1 and
-SDK input indices start at 0. [Architecture](docs/architecture/graphen-studio/sprint-03/design.md)
-· [Sprint 3 evidence](docs/evidence/sprint-03/index.html)
+[SDK guide](docs/sdk-guide.md) · [Retrieval options](docs/sdk-guide.md#retrieval-and-source-references) · [Report semantics](docs/sdk-guide.md#question-sets-and-reports) · [Legacy workspaces](docs/sdk-guide.md#existing-legacy-workspaces)
+
+## Deployment
+
+- **Access** — Studio serves one local workspace on loopback. Keep it private. The alpha has no multi-user access controls or production latency guarantees.
+- **Retention** — Deactivate a document to preserve history. Permanent deletion also removes snapshots that selected the deleted version. Saved reports may then point to unavailable sources.
+- **Ports** — Studio uses HTTP `17300` and Bolt `17687`. Override them with `GRAPHEN_STUDIO_PORT` and `GRAPHEN_STUDIO_BOLT_PORT`. See the [Studio setup guide (Thai)](docs/studio-quickstart.md) for examples.
+- **Shutdown** — Run the relevant command from the repository root. Both keep the database volumes.
+
+```bash
+docker compose -f studio.compose.yaml down
+graphen db down --workspace ./hr-workspace
+```
+
+[Validation instructions](docs/sdk-guide.md#validation-and-database-lifecycle) · [Browser results](docs/evidence/sprint-04/results.json) · [Studio design](docs/architecture/graphen-studio/sprint-04/design.md) · [Glossary](GLOSSARY.md)

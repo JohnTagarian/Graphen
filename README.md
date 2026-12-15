@@ -25,17 +25,17 @@ Use **Graphen Studio** to explore documents and test questions in a browser. Use
 
 ### Explore a knowledge graph
 
-Select an entity, switch from entity types to communities, then expand its neighborhood. Open an edge to inspect the supporting text.
+Select an entity under **Most connected**, drag its node to pin it, then switch to **Community** to see how the graph groups related entities.
 
-[![Graph Explorer showing entity selection, communities and expanded neighbors](docs/assets/explore.gif)](docs/evidence/sprint-04/footage/graph-explorer.webm)
+[![Graph Explorer walkthrough showing how to select, pin and color a node by community](docs/assets/explore.gif)](docs/evidence/sprint-04/footage/graph-explorer.webm)
 
 ### Follow an answer back to the source
 
-Open a saved run and select a citation. Review the ranked text, extracted facts and source occurrences, then inspect the original chunk.
+Open a saved answer and click a citation to highlight its passage. Switch between **Facts** and **Sources** to see the extracted relationships and the document versions behind them.
 
-[![Playground citation, facts, sources and Document Inspector views](docs/assets/evidence.gif)](docs/evidence/sprint-04/footage/playground.webm)
+[![Playground walkthrough showing how to follow a citation and review facts and source versions](docs/assets/evidence.gif)](docs/evidence/sprint-04/footage/playground.webm)
 
-The GIFs show selected screens from a local demo with fictional data and deterministic model substitutes. Use the recordings below to see the interactions. Download the WebM files if your browser does not preview them.
+Click either animation for the full recording. The zoom panels and pointer highlights are editing overlays. The local demo uses fictional data and deterministic model substitutes. Download the WebM files if your browser does not preview them.
 
 | Workflow | Recording | Still image |
 | --- | --- | --- |
